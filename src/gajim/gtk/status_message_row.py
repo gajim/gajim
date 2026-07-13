@@ -111,4 +111,4 @@ class StatusMessageSelectorRow(Adw.EntryRow, EventHelper):  # ty: ignore[invalid
             return
 
         client = app.get_client(self._account)
-        self.set_text(client.status_message)
+        self.set_text(client.user_status_message)

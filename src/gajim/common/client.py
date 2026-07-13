@@ -20,14 +20,17 @@ from nbxmpp.namespaces import Namespace
 from nbxmpp.protocol import JID
 
 from gajim.common import app
+from gajim.common import ged
 from gajim.common import modules
 from gajim.common import passwords
 from gajim.common.client_modules import ClientModules
 from gajim.common.const import ClientState
 from gajim.common.const import SimpleClientState
 from gajim.common.const import StartupState
+from gajim.common.dbus.system_dnd import DoNotDisturbListener
 from gajim.common.events import AccountConnected
 from gajim.common.events import AccountDisconnected
+from gajim.common.events import DndChanged
 from gajim.common.events import MessageNotSent
 from gajim.common.events import Notification
 from gajim.common.events import PasswordRequired
@@ -82,11 +85,15 @@ class Client(Observable, ClientModules):
 
         self._state = ClientState.DISCONNECTED
         self._status_sync_on_resume = False
+        self._automatic_status_enabled = True
+
         self._status = "online"
         self._status_message = ""
-        self._idle_status = "online"
-        self._idle_status_enabled = True
-        self._idle_status_message = ""
+
+        self._auto_status = "online"
+        self._auto_status_message = ""
+        self._idle_time_active = False
+
         self._host_meta_request: FileTransfer | None = None
 
         self._reconnect = True
@@ -113,6 +120,9 @@ class Client(Observable, ClientModules):
             "notify::connectivity", self._network_status_changed
         )
 
+        app.ged.register_event_handler("dnd-changed", ged.CORE, self._on_dnd_changed)
+        app.settings.connect_signal("auto_dnd", self._on_auto_dnd_changed)
+
     def _set_state(self, state: ClientState) -> None:
         self._log.info("State: %s", repr(state))
         self._state = state
@@ -131,12 +141,16 @@ class Client(Observable, ClientModules):
 
     @property
     def status(self) -> str:
-        return self._status
+        status, _, _ = self.get_presence_state()
+        return status
 
     @property
     def status_message(self) -> str:
-        if self._idle_status_active():
-            return self._idle_status_message
+        _, status_message, _ = self.get_presence_state()
+        return status_message
+
+    @property
+    def user_status_message(self) -> str:
         return self._status_message
 
     @property
@@ -205,7 +219,6 @@ class Client(Observable, ClientModules):
         self.connection = client
 
     def _on_resume_failed(self, _client: NBXMPPClient, _signal_name: str) -> None:
-
         self._log.info("Resume failed")
         self.notify("resume-failed")
 
@@ -476,10 +489,9 @@ class Client(Observable, ClientModules):
         return jid
 
     def change_status(self, show: str, message: str) -> None:
-        if not message:
-            message = ""
+        self._log.info("Change status: (%s, %r)", show, message)
 
-        self._idle_status_enabled = show == "online"
+        self._automatic_status_enabled = show == "online"
         self._status_message = message
 
         if show != "offline":
@@ -701,49 +713,73 @@ class Client(Observable, ClientModules):
             GLib.source_remove(self._reconnect_timer_source)
             self._reconnect_timer_source = None
 
+    def _get_dnd_state(self) -> tuple[str, str] | None:
+        if not DoNotDisturbListener().inhibited:
+            return None
+
+        return "dnd", ""
+
+    def _get_idle_state(self) -> tuple[str, str] | None:
+        idle_enabled = app.settings.get("autoaway") or app.settings.get("autoxa")
+        if not idle_enabled:
+            return None
+
+        state = IdleMonitor.state.value
+        if state not in ("away", "xa"):
+            return None
+
+        idle_status_message = get_idle_status_message(state, self._status_message)
+        return state, idle_status_message
+
+    def _determine_automatic_status(self) -> tuple[str, str, bool]:
+        # Returns idle_status, idle_status_message, idle_time_active
+        if dnd_state := self._get_dnd_state():
+            return *dnd_state, False
+
+        elif idle_state := self._get_idle_state():
+            return *idle_state, True
+
+        else:
+            return "online", "", False
+
+    def _on_dnd_changed(self, event: DndChanged) -> None:
+        self._update_status()
+
+    def _on_auto_dnd_changed(
+        self,
+        _value: bool,
+        _setting: str,
+        _account: str | None,
+        _jid: JID | None,
+    ) -> None:
+        self._update_status()
+
     def _idle_state_changed(self, monitor: IdleMonitorManager) -> None:
-        state = monitor.state.value
-
-        if monitor.is_awake():
-            self._idle_status = state
-            self._idle_status_message = ""
-            self._update_status()
-            return
-
-        if not app.settings.get(f"auto{state}"):  # type: ignore
-            return
-
-        if (state in ("away", "xa") and self._status == "online") or (
-            state == "xa" and self._idle_status == "away"
-        ):
-            self._idle_status = state
-            self._idle_status_message = get_idle_status_message(
-                state, self._status_message
-            )
-            self._update_status()
+        self._update_status()
 
     def _update_status(self) -> None:
-        if not self._idle_status_enabled:
+        self._auto_status, self._auto_status_message, self._idle_time_active = (
+            self._determine_automatic_status()
+        )
+        self._log.info(
+            "Automatic status changed: (%s, %r, %s)",
+            self._auto_status,
+            self._auto_status_message,
+            self._idle_time_active,
+        )
+
+        if not self._automatic_status_enabled:
+            self._log.info("Automatic status disabled because of user override")
             return
 
-        self._status = self._idle_status
         if self._state.is_available:
             self.update_presence()
         else:
             self._status_sync_on_resume = True
 
-    def _idle_status_active(self) -> bool:
-        if not IdleMonitor.is_available():
-            return False
-
-        if not self._idle_status_enabled:
-            return False
-
-        return self._idle_status != "online"
-
     def get_presence_state(self) -> tuple[str, str, bool]:
-        if self._idle_status_active():
-            return self._idle_status, self._idle_status_message, True
+        if self._auto_status != "online" and self._automatic_status_enabled:
+            return self._auto_status, self._auto_status_message, self._idle_time_active
         return self._status, self._status_message, False
 
     @staticmethod
@@ -772,6 +808,9 @@ class Client(Observable, ClientModules):
 
         monitor = Gio.NetworkMonitor.get_default()
         monitor.disconnect(self._network_monitor_id)
+
+        app.ged.remove_event_handler("dnd-changed", ged.CORE, self._on_dnd_changed)
+        app.settings.disconnect_signals(self)
 
         self._client.destroy()
         modules.unregister_modules(self)

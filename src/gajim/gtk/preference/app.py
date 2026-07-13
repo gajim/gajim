@@ -15,6 +15,7 @@ from gajim.common import app
 from gajim.common import configpaths
 from gajim.common import ged
 from gajim.common.const import THRESHOLD_OPTIONS
+from gajim.common.dbus.system_dnd import DoNotDisturbListener
 from gajim.common.events import StyleChanged
 from gajim.common.events import ThemeUpdate
 from gajim.common.i18n import _
@@ -602,9 +603,20 @@ class AutomaticStatusGroup(GajimPreferencesGroup):
                 props={"subpage": "auto-extended-away"},
             ),
         ]
-
         for setting in settings:
             self.add_setting(setting)
+
+        if sys.platform not in ("win32", "darwin"):
+            self.add_setting(
+                Setting(
+                    SettingKind.SWITCH,
+                    _("Auto DND"),
+                    SettingType.CONFIG,
+                    "auto_dnd",
+                    desc=_('Follow the "Do Not Disturb" mode of the system'),
+                    enabled_func=DoNotDisturbListener().is_supported,
+                )
+            )
 
     @staticmethod
     def _get_auto_away() -> bool:

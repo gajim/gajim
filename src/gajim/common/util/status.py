@@ -103,7 +103,7 @@ def get_idle_status_message(
         idle_time = app.settings.get("autoxatime")
 
     if not message:
-        return status_message
+        return ""
 
     message = message.replace("$S", "%(status)s")
     message = message.replace("$T", "%(time)s")

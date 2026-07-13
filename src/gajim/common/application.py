@@ -30,6 +30,7 @@ from gajim.common import passwords
 from gajim.common.cert_store import CertificateStore
 from gajim.common.client import Client
 from gajim.common.commands import ChatCommands
+from gajim.common.dbus.system_dnd import DoNotDisturbListener
 from gajim.common.events import AccountCreated
 from gajim.common.events import AccountDisabled
 from gajim.common.events import AccountDisconnected
@@ -111,6 +112,8 @@ class CoreApplication(ged.EventHelper):
 
         # from gajim.common.call_manager import CallManager
         # app.call_manager = CallManager()
+
+        DoNotDisturbListener()
 
         from gajim.gtk.audio_player import AudioPlayer
 
