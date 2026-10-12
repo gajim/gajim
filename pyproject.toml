@@ -35,7 +35,7 @@ dependencies = [
   "pycairo>=1.16.0",
   "PyGObject>=3.53.0",
   "pyobjc; platform_system == 'Darwin'",
-  "pysequoia>=0.1.33",
+  "pysequoia>=0.1.37",
   "pystray; platform_system == 'Windows'",
   "qrcode>=7.3.1",
   "SQLAlchemy>=2.0.0",
