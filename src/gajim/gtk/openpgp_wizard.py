@@ -10,7 +10,6 @@ from typing import overload
 
 import logging
 
-import pysequoia as pys
 from gi.repository import GObject
 from gi.repository import Gtk
 
@@ -139,7 +138,9 @@ class OpenPGPWizard(Assistant):
                         self._encrypted_backup_bytes, password, fingerprint
                     )
                 except MultipleSecretKeysImportError as error:
-                    self.get_page("choose-secret-key").set_certs(error.get_certs())
+                    self.get_page("choose-secret-key").set_fingerprints(
+                        error.get_fingerprints()
+                    )
                     self.show_page("choose-secret-key")
 
                 except Exception as error:
@@ -391,8 +392,6 @@ class ChooseSecretKeyPage(AssistantPage):
         self.title = _("Choose Secret Key")
         self.complete = False
 
-        self._certs: list[pys.Cert] = []
-
         self._connect(self._listbox, "row-selected", self._on_row_selected)
 
     def _on_row_selected(
@@ -410,11 +409,10 @@ class ChooseSecretKeyPage(AssistantPage):
         label = cast(FingerprintLabel, row.get_child())
         return label.get_fingerprint()
 
-    def set_certs(self, certs: list[pys.Cert]) -> None:
+    def set_fingerprints(self, fingerprints: list[str]) -> None:
         container_remove_all(self._listbox)
-        self._certs = certs
-        for cert in certs:
-            self._listbox.append(FingerprintLabel(cert))
+        for fingerprint in fingerprints:
+            self._listbox.append(FingerprintLabel(fingerprint))
 
 
 @Gtk.Template(string=get_ui_string("openpgp/success.ui"))
@@ -451,15 +449,15 @@ class SuccessPage(AssistantPage):
 
 
 class FingerprintLabel(Gtk.Label):
-    def __init__(self, cert: pys.Cert) -> None:
+    def __init__(self, fingerprint: str) -> None:
         super().__init__()
-        self._cert = cert
-        self.set_label(format_fingerprint(cert.fingerprint, "OpenPGP", wrap=True))
+        self._fingerprint = fingerprint
+        self.set_label(format_fingerprint(fingerprint, "OpenPGP", wrap=True))
         self.add_css_class("p-6")
         self.add_css_class("monospace")
 
     def get_fingerprint(self) -> str:
-        return self._cert.fingerprint
+        return self._fingerprint
 
 
 class ErrorPage(AssistantErrorPage):

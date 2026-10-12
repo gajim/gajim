@@ -13,6 +13,7 @@ from typing import Literal
 
 import datetime as dt
 from collections.abc import Generator
+from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -257,7 +258,9 @@ class OMEMO(BaseModule, CryptoModule):
             public_key=identity_key,
         )
 
-    def get_public_keys(self, jid: JID, *, is_groupchat: bool) -> list[PublicKeyData]:
+    def get_public_keys(
+        self, jid: JID, *, is_groupchat: bool
+    ) -> Sequence[PublicKeyData]:
         identity_infos = self._backend.get_identity_infos(
             str(jid),
             only_active=is_groupchat,

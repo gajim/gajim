@@ -9,10 +9,8 @@ import logging
 from collections.abc import Iterable
 from pathlib import Path
 
-import pysequoia as pys
 import sqlalchemy as sa
 from nbxmpp.protocol import JID
-from pysequoia import packet as pyspacket
 from sqlalchemy.engine import Engine
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
@@ -23,6 +21,7 @@ from gajim.common import configpaths
 from gajim.common.const import Trust
 from gajim.common.const import VALUE_MISSING
 from gajim.common.const import ValueMissingT
+from gajim.common.modules.openpgp_backend import OpenPGPPublicKeyData
 from gajim.common.storage.base import AlchemyStorage
 from gajim.common.storage.base import timeit
 from gajim.common.storage.base import with_session
@@ -78,14 +77,13 @@ class OpenPGPStorage(AlchemyStorage):
     @with_session
     @timeit
     def store_secret_key(
-        self, session: Session, account: str, key: pys.Cert, backup_password: str | None
+        self, session: Session, account: str, key: bytes, backup_password: str | None
     ) -> None:
-        assert key.secrets is not None
 
         fk_account_pk = self._get_account_pk(session, account)
         secret = mod.Secret(
             fk_account_pk=fk_account_pk,
-            key=bytes(key.secrets),
+            key=key,
             backup_password=backup_password,
         )
         log.info("Store secret key for %s", fk_account_pk)
@@ -115,23 +113,10 @@ class OpenPGPStorage(AlchemyStorage):
 
     @with_session
     @timeit
-    def get_secret_key(
-        self, session: Session, account: str
-    ) -> tuple[mod.Secret, dt.datetime] | None:
-
+    def get_secret_key(self, session: Session, account: str) -> mod.Secret | None:
         fk_account_pk = self._get_account_pk(session, account)
         stmt = sa.select(mod.Secret).where(mod.Secret.fk_account_pk == fk_account_pk)
-        if row := session.scalar(stmt):
-            date = None
-            pile = pyspacket.PacketPile.from_bytes(row.key)
-            for packet in pile:
-                if packet.tag == pyspacket.Tag.SecretKey:
-                    if date := packet.key_created:
-                        break
-
-            return row, date or dt.datetime(1990, 1, 1, tzinfo=dt.UTC)
-
-        return None
+        return session.scalar(stmt)
 
     @with_session
     @timeit
@@ -139,23 +124,19 @@ class OpenPGPStorage(AlchemyStorage):
         self,
         session: Session,
         account: str,
-        jid: JID,
-        cert: pys.Cert,
-        trust: Trust,
+        public_key: OpenPGPPublicKeyData,
     ) -> None:
 
         fk_account_pk = self._get_account_pk(session, account)
 
-        fingerprint = cert.fingerprint.upper()
-
         public = mod.Public(
             fk_account_pk=fk_account_pk,
-            remote_jid=jid,
-            key=cert,
-            fingerprint=fingerprint,
-            trust=trust,
+            remote_jid=public_key.address,
+            key=public_key.to_bytes(),
+            fingerprint=public_key.fingerprint,
+            trust=public_key.trust,
         )
-        log.info("Store public key for %s, %s, %s", jid, fingerprint, trust)
+        log.info("Store public key for %s", public_key)
         session.add(public)
 
         try:
@@ -229,33 +210,6 @@ class OpenPGPStorage(AlchemyStorage):
         stmt = stmt.values(last_seen=last_seen)
         session.execute(stmt)
 
-    def get_public_key_from_secret(
-        self, account: str, jid: JID, cert: pys.Cert
-    ) -> mod.Public:
-
-        return mod.Public(
-            fk_account_pk=0,
-            remote_jid=jid,
-            key=cert,
-            fingerprint=cert.fingerprint.upper(),
-            trust=Trust.VERIFIED,
-        )
-
-    @with_session
-    @timeit
-    def get_public_key(
-        self, session: Session, account: str, jid: JID, fingerprint: str
-    ) -> mod.Public | None:
-
-        fk_account_pk = self._get_account_pk(session, account)
-
-        stmt = sa.select(mod.Public).where(
-            mod.Public.fk_account_pk == fk_account_pk,
-            mod.Public.remote_jid == jid,
-            mod.Public.fingerprint == fingerprint.upper(),
-        )
-        return session.scalar(stmt)
-
     @with_session
     @timeit
     def get_public_keys(
@@ -266,7 +220,7 @@ class OpenPGPStorage(AlchemyStorage):
         *,
         trust: list[Trust] | None = None,
         only_active: bool = True,
-    ) -> list[mod.Public]:
+    ) -> list[OpenPGPPublicKeyData]:
 
         fk_account_pk = self._get_account_pk(session, account)
 
@@ -280,7 +234,8 @@ class OpenPGPStorage(AlchemyStorage):
         if only_active:
             stmt = stmt.where(mod.Public.active == only_active)
 
-        return list(session.scalars(stmt).all())
+        public_keys = list(session.scalars(stmt).all())
+        return [OpenPGPPublicKeyData.from_model(public) for public in public_keys]
 
     @with_session
     @timeit

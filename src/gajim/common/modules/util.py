@@ -14,6 +14,7 @@ from typing import TypeVar
 import datetime as dt
 import logging
 from collections.abc import Callable
+from collections.abc import Sequence
 from dataclasses import dataclass
 from functools import partial
 from functools import wraps
@@ -153,7 +154,7 @@ class CryptoModule(Protocol):
 
     def get_public_keys(
         self, jid: JID, *, is_groupchat: bool
-    ) -> list[PublicKeyData]: ...
+    ) -> Sequence[PublicKeyData]: ...
 
     def set_public_key_trust(
         self, public_key_data: PublicKeyData, trust: Trust

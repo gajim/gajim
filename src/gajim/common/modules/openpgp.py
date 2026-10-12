@@ -14,10 +14,8 @@ import subprocess
 from base64 import b64encode
 from collections.abc import Generator
 from collections.abc import Sequence
-from dataclasses import dataclass
 from pathlib import Path
 
-import pysequoia as pys
 from nbxmpp import Node
 from nbxmpp import StanzaMalformed
 from nbxmpp.client import Client as nbxmppClient
@@ -39,7 +37,6 @@ from nbxmpp.structs import PGPPublicKey
 from nbxmpp.structs import StanzaHandler
 from nbxmpp.task import Task
 
-import gajim.common.storage.openpgp.models as mod
 from gajim.common import app
 from gajim.common import configpaths
 from gajim.common import ged
@@ -58,6 +55,10 @@ from gajim.common.modules.contacts import GroupchatContact
 from gajim.common.modules.contacts import GroupchatParticipant
 from gajim.common.modules.message_util import get_chat_type_and_direction
 from gajim.common.modules.message_util import get_message_timestamp
+from gajim.common.modules.openpgp_backend import NoSecretKeyImportError
+from gajim.common.modules.openpgp_backend import OpenPGPPublicKeyData
+from gajim.common.modules.openpgp_backend import PySequoiaBackend
+from gajim.common.modules.openpgp_backend import SecretCert
 from gajim.common.modules.util import as_task
 from gajim.common.modules.util import CryptoModule
 from gajim.common.modules.util import event_node
@@ -66,7 +67,6 @@ from gajim.common.storage.archive.const import ChatDirection
 from gajim.common.structs import OutgoingMessage
 from gajim.common.util.decorators import cache_with_ttl
 from gajim.common.util.decorators import event_filter
-from gajim.common.util.text import format_fingerprint
 
 NOT_ENCRYPTED_TAGS = [
     ("no-store", Namespace.HINTS),
@@ -80,41 +80,22 @@ NOT_ENCRYPTED_TAGS = [
 BACKUP_PASSWORD_ALPHABET: Final = "123456789ABCDEFGHIJKLMNPQRSTUVWXYZ"  # noqa: S105
 
 
-class NoSecretKeyFound(Exception):
-    def __init__(self) -> None:
-        super().__init__(_("No secret key found"))
-
-
-class NoSecretKeyImportError(Exception):
-    def __init__(self) -> None:
-        super().__init__(_("Imported key is not a secret key"))
-
-
 class SecretKeyExpirationImportError(Exception):
     def __init__(self) -> None:
         super().__init__(_("Imported key has expiration date"))
 
 
 class MultipleSecretKeysImportError(Exception):
-    def __init__(self, secret_certs: list[pys.Cert]) -> None:
-        self._secret_certs = secret_certs
+    def __init__(self, fingerprints: list[str]) -> None:
+        self._fingerprints = fingerprints
 
-    def get_certs(self) -> list[pys.Cert]:
-        return self._secret_certs
-
-
-class BackupDecryptionError(Exception):
-    def __init__(self) -> None:
-        super().__init__(_("Unable to decrypt the backup with this password"))
+    def get_fingerprints(self) -> list[str]:
+        return self._fingerprints
 
 
 class EncryptionTestImportError(Exception):
     def __init__(self) -> None:
         super().__init__(_("Unable to use this key for encrypting messages"))
-
-
-class DecryptionFailed(Exception):
-    pass
 
 
 def prepare_stanza(stanza: Node, payload: list[Node | str]) -> None:
@@ -143,16 +124,16 @@ def delete_nodes(stanza: Node, name: str, namespace: str | None = None) -> None:
 
 
 def find_remote_key(
-    public_rows: Sequence[mod.Public], fingerprint: str
-) -> mod.Public | None:
-    for public in public_rows:
-        if public.fingerprint == fingerprint:
-            return public
+    public_keys: Sequence[OpenPGPPublicKeyData], fingerprint: str
+) -> OpenPGPPublicKeyData | None:
+    for key in public_keys:
+        if key.fingerprint == fingerprint:
+            return key
 
 
 def find_cert_with_fpr(
-    certs: list[pys.Cert], fingerprint: str | None
-) -> pys.Cert | None:
+    certs: list[SecretCert], fingerprint: str | None
+) -> SecretCert | None:
     if fingerprint is None:
         return certs[0]
 
@@ -160,23 +141,6 @@ def find_cert_with_fpr(
         if cert.fingerprint == fingerprint:
             return cert
     return None
-
-
-@dataclass
-class OpenPGPPublicKeyData(PublicKeyData):
-    @classmethod
-    def from_public(cls, public: mod.Public) -> OpenPGPPublicKeyData:
-        return cls(
-            active=public.active,
-            address=public.remote_jid,
-            label=public.label,
-            last_seen=public.last_seen,
-            fingerprint=public.fingerprint,
-            trust=Trust(public.trust),
-        )
-
-    def pretty_fingerprint(self, wrap: bool = True) -> str:
-        return format_fingerprint(self.fingerprint, "OpenPGP", wrap=wrap)
 
 
 class OpenPGP(BaseModule, CryptoModule):
@@ -211,8 +175,9 @@ class OpenPGP(BaseModule, CryptoModule):
         )
 
         self._own_jid = self._client.jid
-        self._secret_cert = None
         self._backup_password = None
+
+        self._backend = PySequoiaBackend(self._own_jid, self._log)
 
         self._load_secret_keys()
         self._migrate_secret_keys()
@@ -228,19 +193,13 @@ class OpenPGP(BaseModule, CryptoModule):
             self.check_secret_key_backup()
 
     def _load_secret_keys(self) -> None:
-        if row := app.storage.openpgp.get_secret_key(self._account):
-            secret, self._secret_key_date = row
-            self._secret_cert = pys.Cert.from_bytes(secret.key)
+        if secret := app.storage.openpgp.get_secret_key(self._account):
+            secret_cert = self._backend.set_secret_cert(secret.key)
             self._backup_password = secret.backup_password
-
-            self._log.info(
-                "Found secret key: %s, %s",
-                self._secret_cert.fingerprint.upper(),
-                self._secret_key_date,
-            )
+            self._log.info("Found secret key: %s", secret_cert.fingerprint)
 
     def _migrate_secret_keys(self) -> None:
-        if self._secret_cert is not None:
+        if self._backend.has_secret_cert:
             return
 
         plugin_data_path = (
@@ -266,26 +225,22 @@ class OpenPGP(BaseModule, CryptoModule):
             return
 
         try:
-            certs = pys.Cert.split_bytes(result)
+            secret_certs = self._backend.secret_certs_from_bytes(result)
         except Exception as error:
             self._log.warning("Failed to convert keys to certs: %s", error)
             return
 
-        for cert in certs:
-            user_ids = set(map(str, cert.user_ids))
-            if self._own_jid.to_iri() not in user_ids:
+        for secret_cert in secret_certs:
+            public_cert = secret_cert.get_public_key()
+            if self._own_jid.to_iri() not in public_cert.user_ids:
                 continue
 
-            if not cert.has_secret_keys:
-                continue
-
-            assert cert.secrets is not None
             backup_password = self.generate_backup_password()
             app.storage.openpgp.store_secret_key(
-                self._account, cert, backup_password=backup_password
+                self._account, secret_cert.to_bytes(), backup_password=backup_password
             )
             self._log.info(
-                "Successfully migrated secret key: %s", cert.fingerprint.upper()
+                "Successfully migrated secret key: %s", secret_cert.fingerprint
             )
             self._load_secret_keys()
             break
@@ -297,20 +252,19 @@ class OpenPGP(BaseModule, CryptoModule):
             self.set_public_key()
 
     def secret_key_exists(self) -> bool:
-        return self._secret_cert is not None
+        return self._backend.has_secret_cert
 
     def generate_key(self) -> None:
-        assert self._secret_cert is None
-        cert = pys.Cert.generate(
-            self._own_jid.to_iri(), profile=pys.Profile.RFC4880, validity_seconds=None
-        )
-        assert cert.secrets is not None
+        if self._backend.has_secret_cert:
+            raise ValueError("Secret key already exists")
+
+        secret_cert = self._backend.generate_cert(self._own_jid.to_iri())
 
         backup_password = self.generate_backup_password()
         app.storage.openpgp.store_secret_key(
-            self._account, cert, backup_password=backup_password
+            self._account, secret_cert.to_bytes(), backup_password=backup_password
         )
-        self._log.info("Generated key %s", cert.fingerprint.upper())
+        self._log.info("Generated key: %s", secret_cert.fingerprint)
         self._load_secret_keys()
         self.set_public_key()
         self.request_keylist()
@@ -320,16 +274,7 @@ class OpenPGP(BaseModule, CryptoModule):
         return self._backup_password
 
     def test_backup_password(self, data: bytes, password: str) -> None:
-        try:
-            decrypted = pys.decrypt(data, passwords=[password])
-        except Exception:
-            raise BackupDecryptionError
-
-        if decrypted.bytes is None:
-            raise BackupDecryptionError
-
-        pys.Cert.split_bytes(decrypted.bytes)
-
+        self._backend.secret_certs_from_bytes(data, password)
         self._backup_password = password
         app.storage.openpgp.store_secret_key_backup_password(self._account, password)
         self.check_secret_key_backup()
@@ -340,56 +285,47 @@ class OpenPGP(BaseModule, CryptoModule):
         backup_password: str | None = None,
         fingerprint: str | None = None,
     ) -> None:
-        if self._secret_cert is not None:
+        if self._backend.has_secret_cert:
             raise ValueError("A secret key already exists")
 
         if isinstance(data, str):
             data = data.encode()
 
-        if backup_password is not None:
-            decrypted = pys.decrypt(data, passwords=[backup_password])
-            if decrypted.bytes is None:
-                raise NoSecretKeyImportError
+        try:
+            secret_certs = self._backend.secret_certs_from_bytes(data, backup_password)
+        except Exception as error:
+            self._log.error("Unable to import secret key: %s", error)
+            raise NoSecretKeyImportError
 
-            data = decrypted.bytes
-
-        secret_certs = pys.Cert.split_bytes(data)
         self._log.info("Certs in import data: %s", secret_certs)
 
         if len(secret_certs) > 1 and not fingerprint:
-            raise MultipleSecretKeysImportError(secret_certs)
+            raise MultipleSecretKeysImportError([c.fingerprint for c in secret_certs])
 
-        cert = find_cert_with_fpr(secret_certs, fingerprint)
-        if cert is None:
+        secret_cert = find_cert_with_fpr(secret_certs, fingerprint)
+        if secret_cert is None:
             raise NoSecretKeyImportError
 
-        if not cert.has_secret_keys:
-            self._log.warning(
-                "Found public key in secret key backup: %s", cert.fingerprint
-            )
-            raise NoSecretKeyImportError
-
-        if cert.expiration is not None:
+        public_cert = secret_cert.get_public_key()
+        if public_cert.expiration_date is not None:
             raise SecretKeyExpirationImportError
 
-        assert cert.secrets is not None
+        our_user_id = self._own_jid.to_iri()
+        if our_user_id not in public_cert.user_ids:
+            secret_cert = secret_cert.add_user_id(our_user_id)
 
         try:
-            pys.encrypt(b"", recipients=[cert], signer=cert.secrets.signer())
-        except Exception:
+            self._backend.test_encryption(secret_cert)
+        except Exception as error:
+            self._log.error("Encryption test failed: %s", error)
             raise EncryptionTestImportError
 
-        user_ids = set(map(str, cert.user_ids))
-        if self._own_jid.to_iri() not in user_ids:
-            cert = cert.add_user_id(
-                value=self._own_jid.to_iri(), certifier=cert.secrets.certifier()
-            )
-
-        assert cert.secrets is not None
         if not backup_password:
             backup_password = self.generate_backup_password()
 
-        app.storage.openpgp.store_secret_key(self._account, cert, backup_password)
+        app.storage.openpgp.store_secret_key(
+            self._account, secret_cert.to_bytes(), backup_password
+        )
         self._load_secret_keys()
         self.set_public_key()
         self.request_keylist()
@@ -398,15 +334,12 @@ class OpenPGP(BaseModule, CryptoModule):
     def set_public_key(self) -> None:
         self._log.info("Publish public key")
 
-        assert self._secret_cert is not None
-        # Make sure we dont accidentally publish the secret key
-        public_cert = pys.Cert.from_bytes(bytes(self._secret_cert))
-        assert not public_cert.has_secret_keys
+        secret_cert = self._backend.get_secret_cert()
 
         self._nbxmpp("OpenPGP").set_public_key(
-            bytes(public_cert),
-            self._secret_cert.fingerprint.upper(),
-            self._secret_key_date.timestamp(),
+            secret_cert.get_public_key().to_bytes(),
+            secret_cert.fingerprint,
+            secret_cert.creation_date.timestamp(),
         )
 
     def request_public_key(self, jid: JID, fingerprint: str) -> None:
@@ -429,35 +362,43 @@ class OpenPGP(BaseModule, CryptoModule):
 
         self._log.info("Received public key: %s", fingerprint)
 
-        try:
-            cert = pys.Cert.from_bytes(result.key)
-        except Exception:
-            self._log.exception("Unable to parse public key")
-            return
-
-        user_ids = set(map(str, cert.user_ids))
-        if result.jid.to_iri() not in user_ids:
-            self._log.warning(
-                "Ignore public key because of invalid user id: %s, user ids: %s",
-                cert.fingerprint.upper(),
-                user_ids,
-            )
-            return
-
         trust = Trust.UNDECIDED
         if app.settings.get_account_setting(self._account, "openpgp_blind_trust"):
             trust = Trust.BLIND
 
-        app.storage.openpgp.store_public_key(self._account, result.jid, cert, trust)
+        try:
+            public_key = OpenPGPPublicKeyData.from_bytes(result.key, result.jid, trust)
+        except Exception:
+            self._log.exception("Unable to parse public key")
+            return
+
+        if public_key.fingerprint != fingerprint:
+            self._log.error(
+                "Mismatched fingerprint on parsed public key %s != %s",
+                public_key.fingerprint,
+                fingerprint,
+            )
+            return
+
+        if result.jid.to_iri() not in public_key.user_ids:
+            self._log.warning(
+                "Ignore public key because of invalid user id: %s, user ids: %s",
+                public_key.fingerprint,
+                public_key.user_ids,
+            )
+            return
+
+        app.storage.openpgp.store_public_key(self._account, public_key)
 
     def set_keylist(self, keylist: list[PGPKeyMetadata] | None = None) -> None:
         if keylist is None:
-            assert self._secret_cert is not None
+            secret_cert = self._backend.get_secret_cert()
+
             keylist = [
                 PGPKeyMetadata(
                     self._own_jid,
-                    self._secret_cert.fingerprint.upper(),
-                    self._secret_key_date.timestamp(),
+                    secret_cert.fingerprint,
+                    secret_cert.creation_date.timestamp(),
                 )
             ]
 
@@ -497,7 +438,7 @@ class OpenPGP(BaseModule, CryptoModule):
             keylist = cast(list[PGPKeyMetadata] | None, task.finish())
         except (StanzaError, MalformedStanzaError) as error:
             self._log.error("Keylist query failed: %s", error)
-            if self._own_jid.bare_match(jid) and self._secret_cert is not None:
+            if self._own_jid.bare_match(jid) and self._backend.has_secret_cert:
                 self.set_keylist()
             return
 
@@ -509,15 +450,17 @@ class OpenPGP(BaseModule, CryptoModule):
     ) -> tuple[set[str], bool]:
         own_fpr_found = False
         active_fprs: set[str] = set()
+
+        secret_cert = None
+        if self._backend.has_secret_cert:
+            secret_cert = self._backend.get_secret_cert()
+
         for key in keylist:
             if not key.fingerprint.isupper():
                 self._log.warning("lower-cased fingerprint: %s", key.fingerprint)
                 continue
 
-            if (
-                self._secret_cert is not None
-                and self._secret_cert.fingerprint.upper() == key.fingerprint
-            ):
+            if secret_cert is not None and secret_cert.fingerprint == key.fingerprint:
                 # Remove own fingerprint from the list
                 own_fpr_found = True
                 continue
@@ -570,13 +513,13 @@ class OpenPGP(BaseModule, CryptoModule):
             self.request_public_key(from_jid, fingerprint)
 
         if own_keylist and not own_fpr_found:
-            assert self._secret_cert is not None
             self._log.info("Own public key not published")
+            secret_cert = self._backend.get_secret_cert()
             keylist.append(
                 PGPKeyMetadata(
                     self._own_jid,
-                    self._secret_cert.fingerprint.upper(),
-                    self._secret_key_date.timestamp(),
+                    secret_cert.fingerprint,
+                    secret_cert.creation_date.timestamp(),
                 )
             )
             self.set_keylist(keylist)
@@ -635,7 +578,7 @@ class OpenPGP(BaseModule, CryptoModule):
 
         assert properties.openpgp is not None
 
-        if self._secret_cert is None:
+        if not self._backend.has_secret_cert:
             self._log.warning(
                 "Received encrypted message but no secret key is available"
             )
@@ -645,8 +588,6 @@ class OpenPGP(BaseModule, CryptoModule):
 
         remote_jid = properties.remote_jid
         assert remote_jid is not None
-        assert self._secret_cert.secrets is not None
-        assert self._secret_cert.has_secret_keys
 
         signer_jid, direction = self._get_signer_from_message(remote_jid, properties)
         if signer_jid is None:
@@ -658,38 +599,18 @@ class OpenPGP(BaseModule, CryptoModule):
             [signer_jid],
             only_active=False,
         )
-        if self._own_jid == signer_jid:
-            own_public_key = app.storage.openpgp.get_public_key_from_secret(
-                self._account, self._own_jid, self._secret_cert
-            )
-            remote_public_keys.append(own_public_key)
-
-        def _store(_key_id: list[str]) -> list[pys.Cert]:
-            return [public.key for public in remote_public_keys]
 
         try:
-            decrypted = pys.decrypt(
-                bytes=properties.openpgp,
-                decryptor=self._secret_cert.secrets.decryptor(),
-                store=_store,
+            payload, fingerprint = self._backend.decrypt(
+                properties.openpgp,
+                remote_public_keys,
+                from_us=self._own_jid == signer_jid,
             )
         except Exception as error:
             self._log.warning(
                 "Failed to decrypt with signature verification: %s", error
             )
-            try:
-                decrypted = pys.decrypt(
-                    bytes=properties.openpgp,
-                    decryptor=self._secret_cert.secrets.decryptor(),
-                )
-            except Exception as error:
-                self._log.warning(
-                    "Failed to decrypt without signature verification: %s", error
-                )
-                return
-
-        assert decrypted.bytes is not None
-        payload = decrypted.bytes.decode()
+            return
 
         signcrypt = Node(node=payload)
 
@@ -711,18 +632,19 @@ class OpenPGP(BaseModule, CryptoModule):
 
         prepare_stanza(stanza, payload)
 
-        trust = Trust.UNTRUSTED
-        fingerprint = "Unknown"
+        if fingerprint is None:
+            fingerprint = "Unknown"
+            trust = Trust.UNTRUSTED
 
-        if decrypted.valid_sigs:
-            fingerprint = decrypted.valid_sigs[0].certificate.upper()
+        else:
             remote_key = find_remote_key(remote_public_keys, fingerprint)
             if remote_key is None:
+                trust = Trust.UNTRUSTED
                 self._log.warning("Unable to find remote key: %s", fingerprint)
             else:
                 app.storage.openpgp.set_last_seen(
                     self._account,
-                    remote_key.remote_jid,
+                    remote_key.address,
                     fingerprint,
                     get_message_timestamp(properties),
                 )
@@ -856,9 +778,6 @@ class OpenPGP(BaseModule, CryptoModule):
         return bool(public_keys), False
 
     def encrypt_message(self, message: OutgoingMessage) -> None:
-        if self._secret_cert is None:
-            raise NoSecretKeyFound
-
         remote_jid = message.contact.jid
 
         jids = [self._own_jid]
@@ -873,13 +792,10 @@ class OpenPGP(BaseModule, CryptoModule):
             trust=[Trust.VERIFIED, Trust.BLIND],
         )
 
-        recipient_certs = [public.key for public in recipients]
-        recipient_certs.append(self._secret_cert)
-
         self._log.info(
             "Encrypt to %s:\n%s",
             remote_jid,
-            "\n".join([r.fingerprint.upper() for r in recipient_certs]),
+            "\n".join([r.fingerprint for r in recipients]),
         )
 
         payload = create_signcrypt_node(
@@ -887,16 +803,7 @@ class OpenPGP(BaseModule, CryptoModule):
         )
         payload = str(payload).encode("utf8")
 
-        assert self._secret_cert.secrets is not None
-
-        encrypted_payload = pys.encrypt(
-            signer=self._secret_cert.secrets.signer(),
-            recipients=recipient_certs,
-            bytes=payload,
-            armor=False,
-        )
-
-        assert encrypted_payload is not None
+        encrypted_payload = self._backend.encrypt(payload, recipients)
 
         create_message_stanza(
             message.get_stanza(), encrypted_payload, bool(message.get_text())
@@ -905,7 +812,7 @@ class OpenPGP(BaseModule, CryptoModule):
         message.set_encryption(
             EncryptionData(
                 protocol="OpenPGP",
-                key=self._secret_cert.fingerprint.upper(),
+                key=self._backend.get_secret_cert().fingerprint,
                 trust=Trust.VERIFIED,
             )
         )
@@ -917,27 +824,24 @@ class OpenPGP(BaseModule, CryptoModule):
         )
 
     def get_secret_share_uri(self) -> str | None:
-        if self._secret_cert is None or self._backup_password is None:
+        if not self._backend.has_secret_cert or self._backup_password is None:
             return None
 
-        assert self._secret_cert.secrets is not None
-        cert_bytes = bytes(self._secret_cert.secrets)
-        encrypted_key = pys.encrypt(
-            passwords=[self._backup_password], bytes=cert_bytes, armor=False
-        )
+        encrypted_cert = self._backend.encrypt_secret_cert(self._backup_password)
+
         query = (
             "openpgp",
             [
-                ("secret", b64encode(encrypted_key).decode()),
+                ("secret", b64encode(encrypted_cert).decode()),
                 ("password", self._backup_password),
             ],
         )
         return self._own_jid.to_iri(query)
 
     def export_secret_key(self) -> str | None:
-        if self._secret_cert is None:
+        if not self._backend.has_secret_cert:
             return None
-        return str(self._secret_cert.secrets)
+        return self._backend.export_secret_key()
 
     @as_task
     def backup_secret_key(
@@ -945,7 +849,7 @@ class OpenPGP(BaseModule, CryptoModule):
     ) -> Generator[Any, None]:
         _task = yield  # noqa: F841
 
-        if self._secret_cert is None:
+        if not self._backend.has_secret_cert:
             self._log.info("No secret key found, backup not possible")
             return
 
@@ -953,14 +857,12 @@ class OpenPGP(BaseModule, CryptoModule):
         assert self._backup_password is not None
 
         if cert_bytes is None:
-            assert self._secret_cert.secrets is not None
-            cert_bytes = bytes(self._secret_cert.secrets)
+            cert_bytes = self._backend.get_secret_cert().to_bytes()
 
-        encrypted_payload = pys.encrypt(
-            passwords=[self._backup_password], bytes=cert_bytes, armor=False
+        encrypted_cert = self._backend.encrypt_with_password(
+            cert_bytes, self._backup_password
         )
-
-        result = yield self.set_secret_key(encrypted_payload)
+        result = yield self.set_secret_key(encrypted_cert)
         raise_if_error(result)
 
     def remove_backup_from_server(self) -> None:
@@ -1024,60 +926,40 @@ class OpenPGP(BaseModule, CryptoModule):
             return
 
         try:
-            decrypted = pys.decrypt(
-                passwords=[self._backup_password], bytes=encrypted_bytes
+            secret_certs = self._backend.decrypt_secret_certs(
+                encrypted_bytes, self._backup_password
             )
         except Exception as error:
             self._log.warning("Unable to decrypt secret key backup: %s", error)
             app.ged.raise_event(OpenPGPEvent(self._account, type="decryption-error"))
             return
 
-        if decrypted.bytes is None:
-            self._log.warning("No bytes after decryption")
-            self.backup_secret_key()
-            return
-
-        secret_certs = pys.Cert.split_bytes(decrypted.bytes)
         self._log.info("Found certs in server backup: %s", secret_certs)
 
-        assert self._secret_cert is not None
-        assert self._secret_cert.secrets is not None
+        our_secret_cert = self._backend.get_secret_cert()
 
         for cert in secret_certs:
-            if not cert.has_secret_keys:
-                self._log.warning(
-                    "Found public key in secret key backup: %s", cert.fingerprint
-                )
-                continue
-
-            if cert.fingerprint == self._secret_cert.fingerprint:
+            if cert.fingerprint == our_secret_cert.fingerprint:
                 self._log.info("Found our secret key server backup")
                 return
 
+        secret_certs.append(our_secret_cert)
         self._log.info("Secret key not found in server backup")
-        our_cert_bytes = bytes(self._secret_cert.secrets)
-        self.backup_secret_key(decrypted.bytes + our_cert_bytes)
+        self.backup_secret_key(b"".join([cert.to_bytes() for cert in secret_certs]))
 
     def get_our_public_key(self) -> OpenPGPPublicKeyData | None:
-        if self._secret_cert is None:
+        if not self._backend.has_secret_cert:
             return None
 
-        return OpenPGPPublicKeyData(
-            active=True,
-            address=self._own_jid,
-            label=None,
-            last_seen=None,
-            fingerprint=self._secret_cert.fingerprint.upper(),
-            trust=Trust.VERIFIED,
-        )
+        return self._backend.get_secret_cert().get_public_key()
 
-    def get_public_keys(self, jid: JID, *, is_groupchat: bool) -> list[PublicKeyData]:
-
+    def get_public_keys(
+        self, jid: JID, *, is_groupchat: bool
+    ) -> Sequence[PublicKeyData]:
         trust = [Trust.UNDECIDED] if is_groupchat else None
-        public_key_data = app.storage.openpgp.get_public_keys(
+        return app.storage.openpgp.get_public_keys(
             self._account, [jid], trust=trust, only_active=False
         )
-        return [OpenPGPPublicKeyData.from_public(public) for public in public_key_data]
 
     def compose_trust_uri(self, jid: JID) -> str:
         return ""

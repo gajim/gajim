@@ -8,8 +8,6 @@ from typing import Any
 
 import datetime as dt
 
-import pysequoia as pys
-import sqlalchemy as sa
 from nbxmpp import JID
 from sqlalchemy import DateTime
 from sqlalchemy import ForeignKey
@@ -25,24 +23,6 @@ from sqlalchemy.types import TypeEngine
 from gajim.common.storage.base import JIDType
 
 DateTimeSQLite = DateTime().with_variant(DATETIME(truncate_microseconds=True), "sqlite")
-
-
-class CertType(sa.types.TypeDecorator[pys.Cert]):
-    impl = sa.types.BLOB
-    cache_ok = True
-
-    def process_bind_param(self, value: pys.Cert | None, dialect: Any) -> bytes | None:
-        if value is None:
-            return None
-
-        return bytes(value)
-
-    def process_result_value(
-        self, value: bytes | None, dialect: Any
-    ) -> pys.Cert | None:
-        if value is None:
-            return value
-        return pys.Cert.from_bytes(value)
 
 
 class Base(DeclarativeBase):
@@ -87,7 +67,7 @@ class Public(MappedAsDataclass, Base, kw_only=True):
         ForeignKey("account.pk", ondelete="CASCADE")
     )
     remote_jid: Mapped[JID] = mapped_column(JIDType)
-    key: Mapped[pys.Cert] = mapped_column(CertType)
+    key: Mapped[bytes]
     fingerprint: Mapped[str]
     label: Mapped[str | None] = mapped_column(default=None)
     trust: Mapped[int]
