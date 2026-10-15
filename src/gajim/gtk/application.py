@@ -207,6 +207,11 @@ class GajimApplication(Adw.Application, CoreApplication):
         option.short_name = 0
         return [option]
 
+    def _update_idle_intervals(self, *args: Any) -> None:
+        idle.Monitor.set_interval(
+            app.settings.get("autoawaytime") * 60, app.settings.get("autoxatime") * 60
+        )
+
     def _startup(self) -> None:
         if sys.platform in ("win32", "darwin"):
             # Changing the PANGOCAIRO_BACKEND is necessary on Windows/macOS
@@ -234,9 +239,9 @@ class GajimApplication(Adw.Application, CoreApplication):
 
         notification.init()
 
-        idle.Monitor.set_interval(
-            app.settings.get("autoawaytime") * 60, app.settings.get("autoxatime") * 60
-        )
+        self._update_idle_intervals()
+        app.settings.connect_signal("autoawaytime", self._update_idle_intervals)
+        app.settings.connect_signal("autoxatime", self._update_idle_intervals)
 
         from gajim.common.emoji import EmojiData
 
