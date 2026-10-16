@@ -80,6 +80,9 @@ distro = [
 pillow-heif = [
   "pillow-heif",
 ]
+wayland = [
+  "pywayland",
+]
 
 [project.urls]
 homepage = "https://gajim.org"

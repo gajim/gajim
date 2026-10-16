@@ -88,7 +88,7 @@ class Features(GajimAppWindow):
                     "order to set your Status automatically"
                 ),
                 _(
-                    "Requires:\norg.freedesktop.ScreenSaver or\norg.gnome.Mutter.IdleMonitor or\nlibxss"
+                    "Requires:\norg.freedesktop.ScreenSaver or\norg.gnome.Mutter.IdleMonitor or\npywayland (Wayland) or\nlibxss"
                 ),
                 _("No additional requirements"),
                 auto_status_enabled,

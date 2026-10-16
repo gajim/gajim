@@ -54,6 +54,7 @@ thoughts or discuss the news with your groups.
 - [NetworkManager](https://gitlab.freedesktop.org/NetworkManager/NetworkManager) for network lose detection
 - [GeoClue](https://gitlab.freedesktop.org/geoclue/geoclue) for sharing your location
 - [distro](https://pypi.org/project/distro/) to get accurate information about the used operating system (name, version)
+- [pywayland](https://pypi.org/project/pywayland/) for idle detection (automatic status) on Wayland compositors which do not provide it via D-Bus, e.g. KDE Plasma
 
 #### Rich Previews (Images and Voice Messages)
 
