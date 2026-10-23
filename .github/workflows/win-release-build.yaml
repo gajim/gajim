@@ -35,9 +35,11 @@ jobs:
             git
             curl
 
+      - name: Install dependencies
+        run: ./platform/win/build.sh setup
+
       - name: Build Installer
-        run: |
-          ./win/build.sh
+        run: ./platform/win/build.sh build-installer
 
       - name: Get minor version
         id: minor_version
@@ -45,15 +47,15 @@ jobs:
 
       - name: Upload
         run: >-
-          curl -T win/_build_root/Gajim.exe
+          curl -T dist/win/Gajim-Installer.exe
           --ssl-reqd ftp://${{ secrets.ftp_user }}:${{ secrets.ftp_password }}@${{ secrets.ftp_server }}/./downloads/${{ steps.minor_version.outputs.minor_version }}/Gajim-${{ github.ref_name }}.exe
 
       - name: Upload Portable
         run: >-
-          curl -T win/_build_root/Gajim-Portable.exe
+          curl -T dist/win/Gajim-Portable-Installer.exe
           --ssl-reqd ftp://${{ secrets.ftp_user }}:${{ secrets.ftp_password }}@${{ secrets.ftp_server }}/./downloads/${{ steps.minor_version.outputs.minor_version }}/Gajim-${{ github.ref_name }}-Portable.exe
 
       - name: Upload MSIX
         run: >-
-          curl -T win/_build_root/Gajim.msixbundle
+          curl -T dist/win/Gajim.msixbundle
           --ssl-reqd ftp://${{ secrets.ftp_user }}:${{ secrets.ftp_password }}@${{ secrets.ftp_server }}/./downloads/${{ steps.minor_version.outputs.minor_version }}/Gajim-${{ github.ref_name }}.msixbundle
