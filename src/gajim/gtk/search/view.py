@@ -452,3 +452,12 @@ class SearchView(Gtk.Box, SignalManager, EventHelper):
     def set_context(self, account: str | None, jid: JID | None) -> None:
         self._account = account
         self._jid = jid
+
+    def start_search(
+        self, query: str, account: str | None = None, jid: JID | None = None
+    ) -> None:
+        self.set_context(account, jid)
+        self._select_contact(account, jid)
+
+        self._search_entry.set_text(query)
+        self._search(query)

@@ -78,7 +78,6 @@ class ChatPage(Gtk.Paned):
 
     def _add_actions(self):
         actions = [
-            ("focus-search", None, self._on_focus_search),
             ("remove-chat", "as", self._remove_chat),
             ("mark-all-activities-as-read", None, self._mark_all_activities_as_read),
         ]

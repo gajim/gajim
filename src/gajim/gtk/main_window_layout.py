@@ -18,6 +18,7 @@ from gi.repository import Gio
 from gi.repository import GLib
 from gi.repository import GObject
 from gi.repository import Gtk
+from nbxmpp import JID
 
 from gajim.common import app
 from gajim.common.i18n import _
@@ -356,6 +357,10 @@ class MainWindowLayout(SignalManager):
         if not self._resolved.docked_search:
             search_view.select_chat_contact()
         self._show_docked_search()
+
+    def search_history(self, query: str, account: str | None, jid: JID | None) -> None:
+        search_view = self._chat_stack.search_view
+        search_view.start_search(query, account, jid)
 
     def _show_docked_search(self) -> None:
         self._main_stack.show_chat_page()

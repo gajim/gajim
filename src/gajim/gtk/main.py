@@ -37,6 +37,7 @@ from gajim.common.modules.contacts import GroupchatParticipant
 from gajim.common.modules.contacts import ResourceContact
 from gajim.common.storage.archive.const import MessageType
 from gajim.common.storage.archive.models import Message
+from gajim.common.types import ChatContactT
 from gajim.common.util.uri import InvalidUri
 from gajim.common.util.uri import XmppIri
 
@@ -70,7 +71,9 @@ from gajim.gtk.structs import ModerateAllMessagesParam
 from gajim.gtk.structs import ModerateMessageParam
 from gajim.gtk.structs import OccupantParam
 from gajim.gtk.structs import RetractMessageParam
+from gajim.gtk.structs import SearchHistoryParam
 from gajim.gtk.structs import StartChatParam
+from gajim.gtk.universal_search import UniversalSearch
 from gajim.gtk.unread_counter import UnreadCounter
 from gajim.gtk.util.misc import get_ui_string
 from gajim.gtk.util.window import get_app_window
@@ -106,6 +109,7 @@ class MainWindow(Adw.ApplicationWindow, EventHelper):  # ty: ignore[invalid-meth
     _split_view: Adw.OverlaySplitView = Gtk.Template.Child()
     _app_side_bar: AppSideBar = Gtk.Template.Child()
     _main_stack: MainStack = Gtk.Template.Child()
+    _main_window_overlay: Gtk.Overlay = Gtk.Template.Child()
     _toast_overlay: Adw.ToastOverlay = Gtk.Template.Child()
 
     def __init__(self) -> None:
@@ -125,6 +129,11 @@ class MainWindow(Adw.ApplicationWindow, EventHelper):  # ty: ignore[invalid-meth
         self._about_dialog = None
         self._chat_page = self._main_stack.get_chat_page()
         self._unread_counter = UnreadCounter()
+
+        self._universal_search = UniversalSearch()
+        self._universal_search_widget = self._universal_search.get_search_widget()
+        self._main_window_overlay.add_overlay(self._universal_search)
+        self._header_bar.set_title_widget(self._universal_search_widget)
 
         self._prepare_window()
 
@@ -437,6 +446,7 @@ class MainWindow(Adw.ApplicationWindow, EventHelper):  # ty: ignore[invalid-meth
             ("change-subject", self._on_action),
             ("escape", self._on_action),
             ("search-history", self._on_search_history),
+            ("start-history-search", self._on_start_history_search),
             ("close-chat", self._on_action),
             ("restore-chat", self._on_action),
             ("switch-next-chat", self._on_action),
@@ -461,6 +471,7 @@ class MainWindow(Adw.ApplicationWindow, EventHelper):  # ty: ignore[invalid-meth
             ("switch-workspace-7", self._on_action),
             ("switch-workspace-8", self._on_action),
             ("switch-workspace-9", self._on_action),
+            ("focus-search", self._on_action),
             ("increase-app-font-size", self._on_app_font_size_action),
             ("decrease-app-font-size", self._on_app_font_size_action),
             ("reset-app-font-size", self._on_app_font_size_action),
@@ -502,8 +513,15 @@ class MainWindow(Adw.ApplicationWindow, EventHelper):  # ty: ignore[invalid-meth
         if action_name == "escape" and self.layout.close_sidebar_or_search():
             return None
 
+        if action_name == "escape" and self._universal_search.hide_search():
+            return None
+
         chat_stack = self._chat_page.get_chat_stack()
         if action_name == "escape" and chat_stack.process_escape():
+            return None
+
+        if action_name == "focus-search":
+            self._universal_search_widget.grab_focus()
             return None
 
         control = self.get_control()
@@ -813,6 +831,13 @@ class MainWindow(Adw.ApplicationWindow, EventHelper):  # ty: ignore[invalid-meth
     ) -> None:
         self.layout.show_search()
 
+    @actionmethod
+    def _on_start_history_search(
+        self, _action: Gio.SimpleAction, params: SearchHistoryParam
+    ) -> None:
+        self.layout.show_search()
+        self.layout.search_history(params.query, params.account, params.jid)
+
     def _on_close_request(self, _widget: Gtk.ApplicationWindow) -> int:
         if app.settings.get("confirm_on_window_delete"):
             open_window("QuitDialog")
@@ -1104,6 +1129,10 @@ class MainWindow(Adw.ApplicationWindow, EventHelper):  # ty: ignore[invalid-meth
 
     def chat_exists(self, account: str, jid: JID) -> bool:
         return self._chat_page.chat_exists(account, jid)
+
+    def get_active_chat_contact(self) -> ChatContactT | None:
+        control = self.get_control()
+        return control.get_contact()
 
     def get_app_unread_count(self) -> int:
         return self._unread_counter.total

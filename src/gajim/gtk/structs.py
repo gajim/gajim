@@ -70,6 +70,13 @@ class OccupantParam(VariantMixin):
 
 
 @dataclass
+class SearchHistoryParam(VariantMixin):
+    query: str
+    account: Optional[str]  # noqa: UP045
+    jid: Optional[JID]  # noqa: UP045
+
+
+@dataclass
 class ExportHistoryParam(VariantMixin):
     account: str
     jid: Optional[JID]  # noqa: UP007, UP045
