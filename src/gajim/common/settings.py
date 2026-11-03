@@ -298,6 +298,9 @@ class Settings:
         config = self._settings.copy()
         config["accounts"] = self._account_settings
         json_string = json.dumps(config, cls=Encoder, indent=2)
+        # The export can contain passwords, keep it private
+        path.touch(mode=0o600)
+        path.chmod(0o600)
         path.write_text(json_string)
 
     @staticmethod
