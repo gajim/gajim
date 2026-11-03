@@ -47,6 +47,8 @@ class OMEMOStorage(Store):
         self._log = log
         self._account = account
         self._con = sqlite3.connect(db_path, detect_types=sqlite3.PARSE_COLNAMES)
+        # The database contains the OMEMO identity private key
+        db_path.chmod(0o600)
         self._con.row_factory = self._namedtuple_factory
         self.create_db()
         self.migrate_db()
