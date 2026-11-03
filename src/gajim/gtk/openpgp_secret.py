@@ -188,6 +188,9 @@ class SharePage(AssistantPage):
         if exported_key is None or not paths:
             return
 
+        # The exported key is not passphrase protected, keep it private
+        paths[0].touch(mode=0o600)
+        paths[0].chmod(0o600)
         paths[0].write_text(exported_key)
 
         toast = Adw.Toast(
