@@ -99,7 +99,7 @@ class UnlockPage(AssistantPage):
         self._connect(self._password_entry, "changed", self._on_changed)
 
     def _on_changed(self, _password_entry: Gtk.PasswordEntry) -> None:
-        if self._cur_password is None:
+        if not self._cur_password:
             self.set_warning(_("No account password found, unlocking not possible"))
             self.set_complete(False)
             return
@@ -107,6 +107,11 @@ class UnlockPage(AssistantPage):
         self.set_warning(None)
 
     def check_unlock(self) -> bool:
+        if not self._cur_password:
+            # Without a stored password, an empty entry must not unlock
+            self.set_warning(_("No account password found, unlocking not possible"))
+            return False
+
         cur_password = self._password_entry.get_text()
         if cur_password != self._cur_password:
             self.set_warning(_("Password incorrect"))
