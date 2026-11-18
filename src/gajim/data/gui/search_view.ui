@@ -120,9 +120,20 @@
           </object>
         </child>
         <child>
-          <object class="GtkButton" id="close_button">
+          <object class="GtkButton" id="pop_out_button">
             <property name="hexpand">1</property>
             <property name="halign">end</property>
+            <property name="focusable">1</property>
+            <property name="tooltip-text" translatable="yes">Open in Window</property>
+            <child>
+              <object class="GtkImage">
+                <property name="icon-name">lucide-square-arrow-up-right-exit-symbolic</property>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="GtkButton" id="close_button">
             <property name="focusable">1</property>
             <property name="tooltip-text" translatable="yes">Close</property>
             <child>

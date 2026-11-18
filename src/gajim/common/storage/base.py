@@ -20,6 +20,7 @@ import sqlite3
 import sys
 import time
 from collections.abc import Callable
+from collections.abc import Generator
 from collections.abc import Iterator
 from datetime import datetime
 from datetime import UTC
@@ -85,8 +86,10 @@ def with_session(
 
 def with_session_yield_from(
     func: Callable[Concatenate[Any, Session, P], Iterator[R]],
-) -> Callable[Concatenate[Any, P], Iterator[Any]]:
-    def wrapper(self: Any, *args: P.args, **kwargs: P.kwargs) -> Iterator[R]:
+) -> Callable[Concatenate[Any, P], Generator[R, None, None]]:
+    def wrapper(
+        self: Any, *args: P.args, **kwargs: P.kwargs
+    ) -> Generator[R, None, None]:
         with self._create_session() as session, session.begin():
             yield from func(self, session, *args, **kwargs)
 

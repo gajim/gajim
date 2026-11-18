@@ -23,7 +23,6 @@ from gajim.gtk.const import MAX_MESSAGE_LENGTH
 from gajim.gtk.const import MAX_WORD_LENGTH
 from gajim.gtk.menus import get_conv_action_context_menu
 from gajim.gtk.menus import get_uri_context_menu
-from gajim.gtk.util.classes import SignalManager
 from gajim.gtk.util.misc import make_pango_attributes
 from gajim.gtk.util.misc import open_uri
 
@@ -55,7 +54,7 @@ class PlainWidget(Gtk.Box):
         self._text_widget.add_action_phrase(text, nickname)
 
 
-class MessageLabel(Gtk.Label, SignalManager):
+class MessageLabel(Gtk.Label):
     def __init__(self, account: str, selectable: bool) -> None:
         Gtk.Label.__init__(
             self,
@@ -65,45 +64,43 @@ class MessageLabel(Gtk.Label, SignalManager):
             wrap=True,
             wrap_mode=Pango.WrapMode.WORD_CHAR,
         )
-        SignalManager.__init__(self)
-
         self._account = account
 
         self.add_css_class("document")
         self.add_css_class("gajim-conversation-text")
 
-        self._connect(self, "activate-link", self._on_activate_link)
+        self.connect("activate-link", self._on_activate_link)
 
-        gesture_secondary_click = Gtk.GestureClick(button=Gdk.BUTTON_SECONDARY)
-        self._connect(gesture_secondary_click, "pressed", self._on_secondary_clicked)
-        self.add_controller(gesture_secondary_click)
+        secondary_click = Gtk.GestureClick(button=Gdk.BUTTON_SECONDARY)
+        secondary_click.connect("pressed", self._on_secondary_clicked)
+        self.add_controller(secondary_click)
 
         focus_controller = Gtk.EventControllerFocus()
-        self._connect(focus_controller, "enter", self._on_focus_enter)
-        self._connect(focus_controller, "leave", self._on_focus_leave)
+        focus_controller.connect("enter", self._on_focus_enter)
+        focus_controller.connect("leave", self._on_focus_leave)
         self.add_controller(focus_controller)
 
-    def do_unroot(self) -> None:
-        self._disconnect_all()
-        Gtk.Label.do_unroot(self)
-
+    @staticmethod
     def _on_secondary_clicked(
-        self,
         gesture_click: Gtk.GestureClick,
         _n_press: int,
         _x: float,
         _y: float,
     ) -> None:
-        current_uri = self.get_current_uri()
-        selected, start, end = self.get_selection_bounds()
+        label = gesture_click.get_widget()
+        if not isinstance(label, MessageLabel):
+            return
+
+        current_uri = label.get_current_uri()
+        selected, start, end = label.get_selection_bounds()
 
         uri_menu = None
         action_menu = None
         if current_uri:
-            uri_menu = get_uri_context_menu(self._account, parse_uri(current_uri))
+            uri_menu = get_uri_context_menu(label._account, parse_uri(current_uri))
         elif selected:
-            selected_text = self.get_text()[start:end]
-            action_menu = get_conv_action_context_menu(self._account, selected_text)
+            selected_text = label.get_text()[start:end]
+            action_menu = get_conv_action_context_menu(label._account, selected_text)
 
         if uri_menu is None and action_menu is None:
             return
@@ -114,8 +111,7 @@ class MessageLabel(Gtk.Label, SignalManager):
         if action_menu is not None:
             extra_menu.append_section(None, action_menu)
 
-        self.set_extra_menu(extra_menu)
-        return
+        label.set_extra_menu(extra_menu)
 
     def _set_wrap_mode(self, text: str) -> None:
         # Pango needs quadratic time to wrap a very long word with WORD_CHAR,
@@ -163,13 +159,18 @@ class MessageLabel(Gtk.Label, SignalManager):
         text = self._build_link_markup(text, uris)
         self.set_markup(f"<i>{text}</i>")
 
-    def _on_activate_link(self, _label: Gtk.Label, uri: str) -> int:
+    @staticmethod
+    def _on_activate_link(_label: Gtk.Label, uri: str) -> bool:
         puri = parse_uri(uri)
         open_uri(puri)
         return Gdk.EVENT_STOP
 
-    def _on_focus_enter(self, _focus_controller: Gtk.EventControllerFocus) -> None:
-        self.remove_css_class("transparent-selection")
+    @staticmethod
+    def _on_focus_enter(controller: Gtk.EventControllerFocus) -> None:
+        if widget := controller.get_widget():
+            widget.remove_css_class("transparent-selection")
 
-    def _on_focus_leave(self, _focus_controller: Gtk.EventControllerFocus) -> None:
-        self.add_css_class("transparent-selection")
+    @staticmethod
+    def _on_focus_leave(controller: Gtk.EventControllerFocus) -> None:
+        if widget := controller.get_widget():
+            widget.add_css_class("transparent-selection")

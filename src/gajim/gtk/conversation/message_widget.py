@@ -4,6 +4,8 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
+
 from gi.repository import Gdk
 from gi.repository import GLib
 from gi.repository import Gtk
@@ -19,17 +21,16 @@ from gajim.gtk.const import MAX_MESSAGE_LENGTH
 from gajim.gtk.conversation.code_widget import CodeWidget
 from gajim.gtk.conversation.plain_widget import PlainWidget
 from gajim.gtk.conversation.quote_widget import QuoteWidget
-from gajim.gtk.util.classes import SignalManager
+from gajim.gtk.util.misc import check_finalize
 from gajim.gtk.util.misc import container_remove_all
 from gajim.gtk.util.misc import iterate_children
 
 ContentT = ParsingResult | QuoteBlock
 
 
-class MessageWidget(Gtk.Box, SignalManager):
+class MessageWidget(Gtk.Box):
     def __init__(self, account: str, selectable: bool = True) -> None:
         Gtk.Box.__init__(self, orientation=Gtk.Orientation.VERTICAL)
-        SignalManager.__init__(self)
 
         self._account = account
         self._selectable = selectable
@@ -38,10 +39,6 @@ class MessageWidget(Gtk.Box, SignalManager):
         self._nickname = None
         self._original_text = ""
         self._action_phrase_text = ""
-
-    def do_unroot(self) -> None:
-        self._disconnect_all()
-        Gtk.Box.do_unroot(self)
 
     def get_content(self) -> ContentT | None:
         return self._content
@@ -109,15 +106,20 @@ class MessageWidget(Gtk.Box, SignalManager):
                 continue
 
     def _add_read_more_button(self) -> None:
-        link_button = Gtk.LinkButton(label=_("[read more]"), halign=Gtk.Align.START)
-        self._connect(link_button, "activate-link", self._on_read_more)
-        self.append(link_button)
+        button = Gtk.LinkButton(label=_("[read more]"), halign=Gtk.Align.START)
+        button.connect("activate-link", self._on_read_more, self.weak_ref())
+        self.append(button)
 
-    def _on_read_more(self, _button: Gtk.LinkButton) -> bool:
-        self.set_can_focus(False)
-        self.add_with_styling(self._original_text, self._nickname, True)
-        GLib.idle_add(self.set_can_focus, True)
+    @staticmethod
+    def _on_read_more(
+        _button: Gtk.LinkButton, owner: Callable[[], MessageWidget | None]
+    ) -> bool:
+        if widget := owner():
+            widget.set_can_focus(False)
+            widget.add_with_styling(widget._original_text, widget._nickname, True)
+            GLib.idle_add(widget.set_can_focus, True)
         return Gdk.EVENT_STOP
 
     def clear(self) -> None:
+        check_finalize(self, only_children=True)
         container_remove_all(self)

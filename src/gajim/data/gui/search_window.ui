@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <template class="SearchWindow" parent="GajimAppWindow">
+    <property name="content">
+      <object class="AdwToolbarView" id="_toolbar_view">
+        <child type="top">
+          <object class="AdwHeaderBar">
+            <child type="start">
+              <object class="GtkButton" id="_pop_in_button">
+                <property name="icon-name">lucide-square-arrow-down-left-enter-symbolic</property>
+                <property name="tooltip-text" translatable="yes">Back to Main Window</property>
+              </object>
+            </child>
+          </object>
+        </child>
+      </object>
+    </property>
+  </template>
+</interface>

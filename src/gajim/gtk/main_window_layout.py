@@ -22,13 +22,16 @@ from gi.repository import Gtk
 from gajim.common import app
 from gajim.common.i18n import _
 
+from gajim.gtk.search_window import SearchWindow
 from gajim.gtk.util.classes import SignalManager
 
 if TYPE_CHECKING:
     from gajim.common.setting_values import IntSettings
+    from gajim.common.storage.archive.models import Message
 
     from gajim.gtk.main import MainWindow
     from gajim.gtk.main_stack import MainStack
+    from gajim.gtk.search_view import SearchView
 
 log = logging.getLogger("gajim.gtk.main_window_layout")
 
@@ -217,6 +220,7 @@ class MainWindowLayout(SignalManager):
         self._sidebar_button = sidebar_button
         self._chat_page = main_stack.get_chat_page()
         self._chat_stack = self._chat_page.get_chat_stack()
+        self._search_window: SearchWindow | None = None
 
         self._intent = Intent(
             roster_requested=not app.settings.get("hide_groupchat_occupants_list")
@@ -266,6 +270,8 @@ class MainWindowLayout(SignalManager):
         self._connect(self._chat_stack, "content-changed", self.commit)
         search_view = self._chat_stack.search_view
         self._connect(search_view, "hide-search", self.hide_search)
+        self._connect(search_view, "pop-out", self._on_pop_out_search)
+        self._connect(search_view, "message-activated", self._on_message_activated)
 
         for signal in ("notify::position", "notify::max-position"):
             self._connect(self._chat_page, signal, self._on_chat_list_paned)
@@ -339,12 +345,19 @@ class MainWindowLayout(SignalManager):
 
     def show_search(self) -> None:
         search_view = self._chat_stack.search_view
+        if self._search_window is not None:
+            self._search_window.present()
+            search_view.set_focus()
+            return
         contact = self._chat_stack.get_chat_control().get_contact()
         context = (None, None) if contact is None else (contact.account, contact.jid)
         search_view.set_context(*context)
 
         if not self._resolved.docked_search:
             search_view.select_chat_contact()
+        self._show_docked_search()
+
+    def _show_docked_search(self) -> None:
         self._main_stack.show_chat_page()
         self._set(
             docked_search=True,
@@ -421,6 +434,27 @@ class MainWindowLayout(SignalManager):
         self._constraints = constraints
         self._split_view.set_collapsed(constraints.sidebar_collapsed)
         self.commit()
+
+    def _on_message_activated(
+        self, _search_view: SearchView, account: str, message: Message
+    ) -> None:
+        if self._search_window is not None:
+            self._window.present()
+        self._window.scroll_to_message(account, message)
+
+    def _on_pop_out_search(self, *_args: object) -> None:
+        if self._search_window is None:
+            search_view = self._chat_stack.undock_search()
+            self._search_window = SearchWindow(search_view, self._on_search_docked)
+            self.show_chat_stack()
+        self.show_search()
+
+    def _on_search_docked(self, show_docked_search: bool) -> None:
+        self._search_window = None
+        self._chat_stack.dock_search()
+        if show_docked_search:
+            self._window.present()
+            self._show_docked_search()
 
     def _set(self, **changes: object) -> None:
         self._intent = replace(self._intent, **changes)

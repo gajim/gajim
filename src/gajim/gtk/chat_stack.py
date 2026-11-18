@@ -181,6 +181,17 @@ class ChatStack(Gtk.Stack, EventHelper, SignalManager):
     def get_chat_control(self) -> ChatControl:
         return self._chat_control
 
+    def undock_search(self) -> SearchView:
+        search_view = self.search_view
+        self._search_page.remove(search_view)
+        search_view.set_popped_out(True)
+        return search_view
+
+    def dock_search(self) -> None:
+        search_view = self.search_view
+        search_view.set_popped_out(False)
+        self._search_page.append(search_view)
+
     def get_layout_context(self) -> ChatStackContext:
         return ChatStackContext(
             has_content=self._content_page != "empty",

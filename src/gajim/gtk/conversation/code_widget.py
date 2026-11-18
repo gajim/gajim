@@ -2,8 +2,6 @@
 #
 # SPDX-License-Identifier: GPL-3.0-only
 
-from typing import Any
-
 import logging
 
 from gi.repository import Gtk
@@ -15,7 +13,6 @@ from gajim.common.i18n import _
 from gajim.common.styling import PreBlock
 
 from gajim.gtk.clipboard import GajimClipboard
-from gajim.gtk.util.classes import SignalManager
 from gajim.gtk.util.styling import get_source_view_style_scheme
 
 log = logging.getLogger("gajim.gtk.conversation.code_widget")
@@ -23,10 +20,9 @@ log = logging.getLogger("gajim.gtk.conversation.code_widget")
 LANG_MAP: dict[str | None, str | None] = {"python": "python3"}
 
 
-class CodeWidget(Gtk.Box, SignalManager):
+class CodeWidget(Gtk.Box):
     def __init__(self, account: str) -> None:
         Gtk.Box.__init__(self, orientation=Gtk.Orientation.VERTICAL, vexpand=True)
-        SignalManager.__init__(self)
 
         self.add_css_class("code-widget")
 
@@ -38,15 +34,15 @@ class CodeWidget(Gtk.Box, SignalManager):
         self._lang_label = Gtk.Label()
         header.append(self._lang_label)
 
+        self._textview = CodeTextview()
         copy_button = Gtk.Button.new_from_icon_name("lucide-copy-symbolic")
         copy_button.set_tooltip_text(_("Copy code snippet"))
         copy_button.set_halign(Gtk.Align.END)
         copy_button.set_hexpand(True)
-        self._connect(copy_button, "clicked", self._on_copy)
+        copy_button.connect("clicked", self._on_copy, self._textview.get_buffer())
         header.append(copy_button)
         self.append(header)
 
-        self._textview = CodeTextview()
         self._scrolled = Gtk.ScrolledWindow()
         self._scrolled.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.NEVER)
         self._scrolled.set_hexpand(True)
@@ -58,14 +54,10 @@ class CodeWidget(Gtk.Box, SignalManager):
 
         self.append(self._scrolled)
 
-    def do_unroot(self) -> None:
-        self._disconnect_all()
-
-        Gtk.Box.do_unroot(self)
-        app.check_finalize(self)
-
-    def _on_copy(self, _button: Gtk.Button) -> None:
-        GajimClipboard.get_default().set_text(self._textview.get_code())
+    @staticmethod
+    def _on_copy(_button: Gtk.Button, buffer_: Gtk.TextBuffer) -> None:
+        start, end = buffer_.get_bounds()
+        GajimClipboard.get_default().set_text(buffer_.get_text(start, end, False))
 
     def add_content(self, block: PreBlock):
         code, lang = self._prepare_code(block.text)
@@ -101,24 +93,24 @@ class CodeTextview(GtkSource.View):
 
         self._source_manager = GtkSource.LanguageManager.get_default()
 
-        app.ged.register_event_handler(
-            "style-changed", ged.GUI1, self._on_style_changed
+        buffer_ = self.get_buffer()
+        buffer_ref = buffer_.weak_ref()
+
+        def on_style_changed(*_args: object) -> None:
+            buffer = buffer_ref()
+            if not isinstance(buffer, GtkSource.Buffer):
+                return
+
+            style_scheme = get_source_view_style_scheme()
+            if style_scheme is not None:
+                buffer.set_style_scheme(style_scheme)
+
+        dispatcher = app.ged
+        dispatcher.register_event_handler("style-changed", ged.GUI1, on_style_changed)
+        buffer_.weak_ref(
+            dispatcher.remove_event_handler, "style-changed", ged.GUI1, on_style_changed
         )
-
-        style_scheme = get_source_view_style_scheme()
-        if style_scheme is not None:
-            self.get_buffer().set_style_scheme(style_scheme)
-
-    def do_unroot(self) -> None:
-        app.ged.remove_event_handler("style-changed", ged.GUI1, self._on_style_changed)
-
-        GtkSource.View.do_unroot(self)
-        app.check_finalize(self)
-
-    def _on_style_changed(self, *args: Any) -> None:
-        style_scheme = get_source_view_style_scheme()
-        if style_scheme is not None:
-            self.get_buffer().set_style_scheme(style_scheme)
+        on_style_changed()
 
     def set_language(self, language_string: str) -> str:
         lang = self._source_manager.get_language(language_string)
@@ -128,11 +120,6 @@ class CodeTextview(GtkSource.View):
         log.debug("Code snippet lang: %s", lang.get_name())
         self.get_buffer().set_language(lang)
         return lang.get_name()
-
-    def get_code(self) -> str:
-        buffer_ = self.get_buffer()
-        start, end = buffer_.get_bounds()
-        return buffer_.get_text(start, end, False)
 
     def print_code(self, code: str) -> None:
         buffer_ = self.get_buffer()

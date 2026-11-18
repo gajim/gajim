@@ -558,6 +558,7 @@ class SearchViewBuilder(Builder):
     search_entry: Gtk.SearchEntry
     search_button: Gtk.Button
     calendar_button: Gtk.MenuButton
+    pop_out_button: Gtk.Button
     close_button: Gtk.Button
     search_checkbutton: Gtk.CheckButton
     search_filters_box: Gtk.Box
