@@ -44,6 +44,8 @@ from gajim.gtk.util.window import open_window
 
 
 class ActivityPage(Gtk.Stack):
+    __gtype_name__ = "ActivityPage"
+
     __gsignals__ = {
         "page-removed": (GObject.SignalFlags.RUN_LAST, None, (ActivityListItem,)),
         "page-shown": (GObject.SignalFlags.RUN_LAST, None, ()),

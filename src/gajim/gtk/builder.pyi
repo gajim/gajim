@@ -135,11 +135,6 @@ class CallWindowBuilder(Builder):
     volumebutton_minus_button1: Gtk.Button
     dtmf_button: Gtk.MenuButton
 
-class ChatControlBuilder(Builder):
-    control_box: Gtk.Box
-    conv_view_paned: Gtk.Paned
-    conv_view_overlay: Gtk.Overlay
-
 class ChatListRowBuilder(Builder):
     mainbox: Gtk.Box
     account_identifier: Gtk.Box
@@ -744,12 +739,6 @@ def get_builder(
     instance: Any = None,
     widgets: list[str] = ...,
 ) -> CallWindowBuilder: ...  # noqa
-@overload
-def get_builder(
-    file_name: Literal["chat_control.ui"],
-    instance: Any = None,
-    widgets: list[str] = ...,
-) -> ChatControlBuilder: ...  # noqa
 @overload
 def get_builder(
     file_name: Literal["chat_list_row.ui"],

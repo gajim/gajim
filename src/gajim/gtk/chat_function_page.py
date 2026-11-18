@@ -55,6 +55,8 @@ MUC_ERROR_CONDITION_TEXT = {
 
 
 class ChatFunctionPage(Gtk.Box, SignalManager):
+    __gtype_name__ = "ChatFunctionPage"
+
     __gsignals__ = {
         "finish": (GObject.SignalFlags.RUN_LAST, None, (bool,)),
         "message": (GObject.SignalFlags.RUN_LAST, None, (str,)),

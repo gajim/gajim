@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <template class="ChatStack" parent="GtkStack">
+    <property name="hexpand">1</property>
+    <property name="vexpand">1</property>
+    <property name="hhomogeneous">0</property>
+    <property name="vhomogeneous">0</property>
+    <child>
+      <object class="GtkStackPage">
+        <property name="name">empty</property>
+        <property name="child">
+          <object class="GtkBox">
+            <property name="orientation">vertical</property>
+            <property name="spacing">18</property>
+            <property name="valign">center</property>
+            <child>
+              <object class="GtkImage">
+                <property name="icon-name">gajim-symbolic</property>
+                <property name="pixel-size">100</property>
+                <property name="opacity">0.2</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkButton" id="_start_chat_button">
+                <property name="label" translatable="yes">Start Chatting…</property>
+                <property name="halign">center</property>
+                <property name="action-name">app.start-chat</property>
+              </object>
+            </child>
+          </object>
+        </property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkStackPage">
+        <property name="name">activity</property>
+        <property name="child">
+          <object class="ActivityPage" id="_activity_page"/>
+        </property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkStackPage">
+        <property name="name">function</property>
+        <property name="child">
+          <object class="ChatFunctionPage" id="_chat_function_page">
+            <property name="orientation">vertical</property>
+            <property name="spacing">6</property>
+            <property name="halign">center</property>
+            <property name="valign">center</property>
+          </object>
+        </property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkStackPage">
+        <property name="name">controls</property>
+        <property name="child">
+          <object class="GtkOverlay" id="_controls_overlay">
+            <child>
+              <object class="GtkBox">
+                <property name="orientation">vertical</property>
+                <child>
+                  <object class="GtkBox" id="_banner_box">
+                    <property name="orientation">vertical</property>
+                    <child>
+                      <object class="ChatBanner" id="_chat_banner"/>
+                    </child>
+                    <child>
+                      <object class="GtkSeparator">
+                        <property name="margin-start">12</property>
+                        <property name="margin-end">12</property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+                <child>
+                  <object class="ChatControl" id="_chat_control"/>
+                </child>
+              </object>
+            </child>
+            <child type="overlay">
+              <object class="GtkBox" id="_drop_area">
+                <property name="orientation">vertical</property>
+                <property name="spacing">18</property>
+                <property name="visible">0</property>
+                <property name="hexpand">1</property>
+                <property name="vexpand">1</property>
+                <style>
+                  <class name="background"/>
+                </style>
+                <child>
+                  <object class="GtkImage">
+                    <property name="icon-name">lucide-paperclip-symbolic</property>
+                    <property name="vexpand">1</property>
+                    <property name="valign">end</property>
+                    <property name="pixel-size">64</property>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkLabel">
+                    <property name="label" translatable="yes">Drop files here</property>
+                    <property name="max-width-chars">40</property>
+                    <property name="vexpand">1</property>
+                    <property name="valign">start</property>
+                    <style>
+                      <class name="title-3"/>
+                    </style>
+                  </object>
+                </child>
+              </object>
+            </child>
+          </object>
+        </property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkStackPage">
+        <property name="name">search</property>
+        <property name="child">
+          <object class="GtkBox" id="_search_page">
+            <child>
+              <object class="SearchView"/>
+            </child>
+          </object>
+        </property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkEventControllerKey" id="_key_controller"/>
+    </child>
+  </template>
+</interface>

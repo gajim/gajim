@@ -170,7 +170,7 @@
               </object>
             </child>
             <child>
-              <object class="GtkBox">
+              <object class="GtkBox" id="_share_button_box">
                 <style>
                   <class name="linked"/>
                 </style>

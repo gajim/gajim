@@ -1,21 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <interface>
   <requires lib="gtk" version="4.0"/>
-  <object class="GtkBox" id="control_box">
+  <template class="ChatControl" parent="GtkBox">
     <property name="visible">1</property>
     <property name="focusable">1</property>
     <child>
-      <object class="GtkPaned" id="conv_view_paned">
+      <object class="GtkPaned" id="_conv_view_paned">
         <property name="hexpand">1</property>
         <property name="focusable">1</property>
         <property name="resize-end-child">0</property>
         <property name="shrink-end-child">0</property>
         <property name="start-child">
-          <object class="GtkOverlay" id="conv_view_overlay">
+          <object class="GtkBox" id="_conversation_box">
             <property name="hexpand">1</property>
+            <property name="orientation">vertical</property>
+            <child>
+              <object class="AdwToastOverlay" id="_toast_overlay">
+                <property name="vexpand">1</property>
+                <child>
+                  <object class="GtkOverlay" id="_conv_view_overlay">
+                    <property name="hexpand">1</property>
+                  </object>
+                </child>
+              </object>
+            </child>
+          </object>
+        </property>
+        <property name="end-child">
+          <object class="GroupchatRoster" id="_roster">
+            <property name="transition-type">slide-left</property>
           </object>
         </property>
       </object>
     </child>
-  </object>
+  </template>
 </interface>

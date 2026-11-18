@@ -121,6 +121,8 @@
         </child>
         <child>
           <object class="GtkButton" id="close_button">
+            <property name="hexpand">1</property>
+            <property name="halign">end</property>
             <property name="focusable">1</property>
             <property name="tooltip-text" translatable="yes">Close</property>
             <child>

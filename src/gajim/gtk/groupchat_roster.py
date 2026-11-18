@@ -34,6 +34,7 @@ from gajim.common.util.user_strings import get_uf_affiliation
 from gajim.common.util.user_strings import get_uf_role
 
 from gajim.gtk.builder import get_builder
+from gajim.gtk.main_window_layout import ROSTER
 from gajim.gtk.menus import get_groupchat_participant_menu
 from gajim.gtk.structs import AddChatActionParams
 from gajim.gtk.tooltips import GCTooltip
@@ -94,15 +95,10 @@ class GroupchatRoster(Gtk.Revealer, EventHelper):
 
         self._contact_view = GroupchatContactListView()
         self._contact_view.connect("activate", self._on_contact_item_activated)
-        self._contact_view.set_size_request(
-            app.settings.get("groupchat_roster_width"), -1
-        )
+        self._contact_view.set_size_request(ROSTER.minimum, -1)
         self._ui.scrolled.set_child(self._contact_view)
 
-        self.set_reveal_child(not app.settings.get("hide_groupchat_occupants_list"))
         self.connect("notify::reveal-child", self._on_reveal)
-
-        self._narrow = False
 
         self._ui.search_entry.connect("search-changed", self._on_search_changed)
         self._ui.search_entry.connect(
@@ -118,17 +114,10 @@ class GroupchatRoster(Gtk.Revealer, EventHelper):
             transform_to=self._transform_count_to_label,
         )
 
-    def set_narrow(self, narrow: bool) -> None:
-        # When narrow, the roster replaces the message view and should fill the
-        # available width instead of keeping its fixed sidebar width.
-        self._narrow = narrow
-        if narrow:
-            self._contact_view.set_size_request(-1, -1)
-        else:
-            self._contact_view.set_size_request(
-                app.settings.get("groupchat_roster_width"), -1
-            )
-        self.set_hexpand(narrow)
+    def set_mode(self, shown: bool, cover: bool) -> None:
+        self.set_hexpand(cover)
+        self.set_reveal_child(shown)
+        self.set_visible(shown)
 
     @GObject.Property(type=int)
     def total_count(self) -> int:
@@ -139,15 +128,6 @@ class GroupchatRoster(Gtk.Revealer, EventHelper):
         return i18n.ngettext(
             "%(count)s Participant", "%(count)s Participants", count
         ) % {"count": count}
-
-    def _hide_roster(self, hide_roster: bool, *args: Any) -> None:
-        transition = Gtk.RevealerTransitionType.SLIDE_RIGHT
-        if not hide_roster:
-            transition = Gtk.RevealerTransitionType.SLIDE_LEFT
-
-        self.set_transition_type(transition)
-        self.set_reveal_child(not hide_roster)
-        self.set_visible(not hide_roster)
 
     def _on_reveal(self, revealer: Gtk.Revealer, param: Any) -> None:
         if self._contact is None:
@@ -164,23 +144,18 @@ class GroupchatRoster(Gtk.Revealer, EventHelper):
 
         log.info("Clear")
         self._unload_roster()
-        app.settings.disconnect_signals(self)
         self._contact.disconnect_signal(self, "state-changed")
         self._contact = None
 
     def switch_contact(self, contact: types.ChatContactT) -> None:
         self.clear()
 
-        is_groupchat = isinstance(contact, GroupchatContact)
-        hide_roster = app.settings.get("hide_groupchat_occupants_list")
-        self.set_visible(is_groupchat and not hide_roster)
-        if not is_groupchat:
+        if not isinstance(contact, GroupchatContact):
             return
 
         log.info("Switch to %s (%s)", contact.jid, contact.account)
 
         contact.connect("state-changed", self._on_muc_state_changed)
-        app.settings.connect_signal("hide_groupchat_occupants_list", self._hide_roster)
 
         self._contact = contact
 

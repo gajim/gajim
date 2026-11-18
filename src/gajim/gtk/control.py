@@ -14,6 +14,7 @@ import logging
 import time
 from collections.abc import Iterable
 
+from gi.repository import Adw
 from gi.repository import Gio
 from gi.repository import GLib
 from gi.repository import GObject
@@ -42,15 +43,17 @@ from gajim.common.util.user_strings import get_uf_affiliation
 from gajim.common.util.user_strings import get_uf_role
 
 from gajim.gtk.alert import ConfirmationAlertDialog
-from gajim.gtk.builder import get_builder
 from gajim.gtk.conversation.jump_to_end_button import JumpToEndButton
 from gajim.gtk.conversation.message_selection import MessageSelection
 from gajim.gtk.conversation.rows.widgets import MessageRowActions
 from gajim.gtk.conversation.view import ConversationView
 from gajim.gtk.groupchat_roster import GroupchatRoster
 from gajim.gtk.groupchat_state import GroupchatState
+from gajim.gtk.main_window_layout import RosterMode
 from gajim.gtk.structs import actionmethod
 from gajim.gtk.structs import SelectMessageParam
+from gajim.gtk.util.classes import SignalManager
+from gajim.gtk.util.misc import get_ui_string
 
 HistoryRowT = events.ApplicationEvent | Message
 
@@ -60,64 +63,79 @@ REQUEST_MESSAGE_COUNT = 20
 log = logging.getLogger("gajim.gtk.control")
 
 
-class ChatControl(EventHelper):
+@Gtk.Template(string=get_ui_string("chat_control.ui"))
+class ChatControl(Gtk.Box, EventHelper, SignalManager):
+    __gtype_name__ = "ChatControl"
+
+    _conv_view_paned: Gtk.Paned = Gtk.Template.Child()
+    _conversation_box: Gtk.Box = Gtk.Template.Child()
+    _toast_overlay: Adw.ToastOverlay = Gtk.Template.Child()
+    _conv_view_overlay: Gtk.Overlay = Gtk.Template.Child()
+    _roster: GroupchatRoster = Gtk.Template.Child()
+
     def __init__(self) -> None:
+        Gtk.Box.__init__(self)
         EventHelper.__init__(self)
+        SignalManager.__init__(self)
 
         self.handlers: dict[int, Any] = {}
         self._contact = None
         self._client = None
-        self._narrow = False
-
-        self._ui = get_builder("chat_control.ui")
 
         self._set_prepare_for_scroll = False
 
         self._message_row_actions = MessageRowActions()
-        self._ui.conv_view_overlay.add_overlay(self._message_row_actions)
+        self._conv_view_overlay.add_overlay(self._message_row_actions)
 
         self._scrolled_view = ConversationView(
             self._message_row_actions, app.storage.archive
         )
-        self._scrolled_view.connect("notify::at-bottom", self._on_at_bottom_changed)
-        self._scrolled_view.connect("request-history", self._request_history)
-        self._ui.conv_view_overlay.set_child(self._scrolled_view)
+        self._connect(
+            self._scrolled_view, "notify::at-bottom", self._on_at_bottom_changed
+        )
+        self._connect(self._scrolled_view, "request-history", self._request_history)
+        self._conv_view_overlay.set_child(self._scrolled_view)
 
         self._groupchat_state = GroupchatState()
-        self._ui.conv_view_overlay.add_overlay(self._groupchat_state)
+        self._conv_view_overlay.add_overlay(self._groupchat_state)
 
         self._message_selection = MessageSelection()
-        self._message_selection.connect("copy", self._on_selection_copy)
-        self._message_selection.connect("delete", self._on_selection_delete)
-        self._message_selection.connect("cancel", self._on_selection_cancel)
-        self._ui.conv_view_overlay.add_overlay(self._message_selection)
+        self._connect(self._message_selection, "copy", self._on_selection_copy)
+        self._connect(self._message_selection, "delete", self._on_selection_delete)
+        self._connect(self._message_selection, "cancel", self._on_selection_cancel)
+        self._conv_view_overlay.add_overlay(self._message_selection)
 
         self._jump_to_end_button = JumpToEndButton()
-        self._jump_to_end_button.connect("clicked", self._on_jump_to_end)
-        self._ui.conv_view_overlay.add_overlay(self._jump_to_end_button)
-
-        self._roster = GroupchatRoster()
-        self._ui.conv_view_paned.set_end_child(self._roster)
+        self._connect(self._jump_to_end_button, "clicked", self._on_jump_to_end)
+        self._conv_view_overlay.add_overlay(self._jump_to_end_button)
 
         # Used with encryption plugins
         self.sendmessage = False
-
-        self._widget = self._ui.control_box
-
-        app.settings.connect_signal(
-            "hide_groupchat_occupants_list", self._on_hide_roster_setting
-        )
 
         app.ged.register_event_handler(
             "register-actions", ged.GUI1, self._on_register_actions
         )
 
+    def add_message_actions(self, message_actions: Gtk.Widget) -> None:
+        self._conversation_box.append(message_actions)
+
+    def show_toast(self, toast: Adw.Toast) -> bool:
+        if not self._toast_overlay.get_mapped():
+            return False
+
+        self._toast_overlay.add_toast(toast)
+        return True
+
     def _on_register_actions(self, _event: events.RegisterActions) -> None:
-        app.window.get_action("activate-message-selection").connect(
-            "activate", self._on_activate_message_selection
+        self._connect(
+            app.window.get_action("activate-message-selection"),
+            "activate",
+            self._on_activate_message_selection,
         )
-        app.window.get_action("jump-to-message").connect(
-            "activate", self._on_jump_to_message
+        self._connect(
+            app.window.get_action("jump-to-message"),
+            "activate",
+            self._on_jump_to_message,
         )
 
     @property
@@ -132,7 +150,7 @@ class ChatControl(EventHelper):
         return self._contact.account
 
     def get_widget(self) -> Gtk.Box:
-        return self._widget
+        return self
 
     def get_contact(self) -> types.ChatContactT | None:
         return self._contact
@@ -140,19 +158,14 @@ class ChatControl(EventHelper):
     def is_groupchat(self) -> bool:
         return isinstance(self._contact, GroupchatContact)
 
-    def set_narrow(self, narrow: bool) -> None:
-        self._narrow = narrow
-        self._roster.set_narrow(narrow)
-        self._update_roster_layout()
+    @property
+    def roster_paned(self) -> Gtk.Paned:
+        return self._conv_view_paned
 
-    def _on_hide_roster_setting(self, *args: Any) -> None:
-        self._update_roster_layout()
-
-    def _update_roster_layout(self) -> None:
-        # In narrow mode the participant list replaces the message view
-        hide_roster = app.settings.get("hide_groupchat_occupants_list")
-        roster_shown = self.is_groupchat() and not hide_roster
-        self._ui.conv_view_overlay.set_visible(not (self._narrow and roster_shown))
+    def set_roster_mode(self, mode: RosterMode) -> None:
+        cover = mode == RosterMode.COVER
+        self._conversation_box.set_visible(not cover)
+        self._roster.set_mode(mode != RosterMode.HIDDEN, cover)
 
     def is_chat_active(self, account: str, jid: JID | None) -> bool:
         if self._contact is None:
@@ -272,7 +285,6 @@ class ChatControl(EventHelper):
             self._request_history(None, "before")
         self._groupchat_state.switch_contact(contact)
         self._roster.switch_contact(contact)
-        self._update_roster_layout()
 
         self._reset_message_selection()
 
@@ -327,7 +339,7 @@ class ChatControl(EventHelper):
                     muc_data.subject, muc_data.last_subject_timestamp
                 )
 
-        self._widget.set_visible(True)
+        self.set_visible(True)
 
     def _register_events(self) -> None:
         if self.has_events_registered():

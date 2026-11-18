@@ -58,6 +58,7 @@ from gajim.gtk.clipboard import GajimClipboard
 from gajim.gtk.const import MAIN_WIN_ACTIONS
 from gajim.gtk.emoji_chooser import EmojiChooser
 from gajim.gtk.main_stack import MainStack
+from gajim.gtk.main_window_layout import MainWindowLayout
 from gajim.gtk.preview.preview import PreviewWidget
 from gajim.gtk.start_chat import parse_uri
 from gajim.gtk.structs import AccountJidParam
@@ -117,12 +118,7 @@ class MainWindow(Adw.ApplicationWindow, EventHelper):  # ty: ignore[invalid-meth
         self.set_default_icon_name("gajim")
 
         self._startup_finished: bool = False
-        self._chat_list_visible_before_focus: bool = True
-
-        self._restore_search_on_expand = False
-        self._restore_roster_on_expand = False
-        self._restore_chat_list_on_expand = False
-        self._chat_list_was_collapsed = False
+        self._layout: MainWindowLayout | None = None
 
         self._emoji_chooser: EmojiChooser | None = None
         self._about_dialog = None
@@ -138,24 +134,18 @@ class MainWindow(Adw.ApplicationWindow, EventHelper):  # ty: ignore[invalid-meth
         self._about_dialog = AboutDialog()
 
         self._add_actions()
-        self._add_settings_actions()
         self._add_stateful_actions()
         self._connect_actions()
 
         self._app_side_bar.set_chat_page(self._chat_page)
 
-        self._split_view.connect("notify::collapsed", self._on_layout_changed)
-        self._split_view.connect(
-            "notify::show-sidebar", self._on_sidebar_visibility_changed
+        self._layout = MainWindowLayout(
+            self,
+            self._split_view,
+            self._main_stack,
+            self._header_bar,
+            self._back_button,
         )
-        self._main_stack.connect(
-            "notify::chat-list-collapsed", self._on_chat_list_collapsed_changed
-        )
-        self._main_stack.connect("notify::visible-child-name", self._on_layout_changed)
-        self.get_action("chat-list-visible").connect(
-            "notify::state", self._on_layout_changed
-        )
-        self._update_navigation()
 
         self.connect("notify::is-active", self._on_window_active)
         self.connect("close-request", self._on_close_request)
@@ -218,126 +208,10 @@ class MainWindow(Adw.ApplicationWindow, EventHelper):  # ty: ignore[invalid-meth
         assert action is not None
         action.change_state(GLib.Variant("b", value))
 
-    def _on_layout_changed(self, *args: Any) -> None:
-        self._update_navigation()
-
-    def _on_sidebar_visibility_changed(self, *args: Any) -> None:
-        self._update_sidebar_button()
-
-    def _get_chat_list_visible(self) -> bool:
-        if self._get_focus_mode():
-            # The action is forced to False, the layout's state is kept aside
-            return self._chat_list_visible_before_focus
-
-        state = self.get_action("chat-list-visible").get_state()
-        return True if state is None else state.get_boolean()
-
-    def _set_chat_list_visible(self, visible: bool) -> None:
-        # In Focus Mode the chat list stays hidden, no matter what the layout
-        # asks for. Remember the requested state, so that it can be restored
-        # once Focus Mode ends.
-        if self._get_focus_mode():
-            self._chat_list_visible_before_focus = visible
-            return
-
-        self.set_action_state("chat-list-visible", visible)
-
-    def _on_chat_list_collapsed_changed(self, *args: Any) -> None:
-        collapsed = self._main_stack.get_chat_list_collapsed()
-        if collapsed == self._chat_list_was_collapsed:
-            return
-        self._chat_list_was_collapsed = collapsed
-
-        if collapsed:
-            self._restore_search_on_expand = self._chat_page.is_search_active()
-            self._restore_roster_on_expand = not app.settings.get(
-                "hide_groupchat_occupants_list"
-            )
-            self._chat_page.hide_search()
-            app.settings.set("hide_groupchat_occupants_list", True)
-            chat_stack = self._chat_page.get_chat_stack()
-
-            # The chat stack wins over the chat list. Whatever it shows (a chat,
-            # a function page, an activity) stays visible, only the placeholder
-            # gives way to the list.
-            if chat_stack.get_visible_child_name() != "empty":
-                self._restore_chat_list_on_expand = self._get_chat_list_visible()
-                self._set_chat_list_visible(False)
-        else:
-            if self._restore_chat_list_on_expand:
-                self._set_chat_list_visible(True)
-            if self._restore_roster_on_expand:
-                app.settings.set("hide_groupchat_occupants_list", False)
-            if self._restore_search_on_expand:
-                self._chat_page.show_search()
-
-            self._restore_chat_list_on_expand = False
-            self._restore_roster_on_expand = False
-            self._restore_search_on_expand = False
-
-        self._update_navigation()
-
-    def _update_navigation(self) -> None:
-        """Adapt the layout to the current window width.
-
-        Two Adw.Breakpoints (declared in main.ui) drive the state:
-        below 800sp ``_main_stack.chat-list-collapsed`` becomes True, below
-        560sp ``_split_view.collapsed`` becomes True as well. In these narrow
-        bands the chat list and the conversation are shown one at a time, and
-        the header bar provides a sidebar toggle.
-
-        Focus Mode overrides all of this and hides the sidebar rail entirely.
-        """
-        focus_mode = self._get_focus_mode()
-        rail_collapsed = self._split_view.get_collapsed()
-        chat_list_collapsed = self._main_stack.get_chat_list_collapsed()
-
-        state = self.get_action("chat-list-visible").get_state()
-        showing_list = True if state is None else state.get_boolean()
-
-        page = self._main_stack.get_visible_child_name()
-
-        self._chat_page.set_conversation_visible(
-            not chat_list_collapsed or not showing_list
-        )
-
-        self._chat_page.set_narrow(chat_list_collapsed)
-
-        if focus_mode:
-            self._split_view.set_show_sidebar(False)
-        elif not rail_collapsed:
-            self._split_view.set_show_sidebar(True)
-        elif page == "chats":
-            self._split_view.set_show_sidebar(showing_list)
-        elif page == "account":
-            self._split_view.set_show_sidebar(False)
-        else:
-            self._split_view.set_show_sidebar(True)
-
-        self._back_button.set_visible(not focus_mode and rail_collapsed)
-        self._update_sidebar_button()
-
-        # Keep the back button reachable even if the user hid the header bar.
-        if sys.platform not in ("win32", "darwin"):
-            if rail_collapsed:
-                self._header_bar.set_visible(True)
-            else:
-                self._header_bar.set_visible(app.settings.get("show_header_bar"))
-
-    def _update_sidebar_button(self) -> None:
-        if self._split_view.get_show_sidebar():
-            icon_name = "lucide-panel-left-close-symbolic"
-            tooltip = _("Hide Sidebar")
-        else:
-            icon_name = "lucide-panel-left-open-symbolic"
-            tooltip = _("Show Sidebar")
-        self._back_button.set_icon_name(icon_name)
-        self._back_button.set_tooltip_text(tooltip)
-
-    @Gtk.Template.Callback()
-    def _on_back_clicked(self, _button: Gtk.Button) -> None:
-        show_sidebar = self._split_view.get_show_sidebar()
-        self._split_view.set_show_sidebar(not show_sidebar)
+    @property
+    def layout(self) -> MainWindowLayout:
+        assert self._layout is not None
+        return self._layout
 
     def get_unread_counter(self) -> UnreadCounter:
         return self._unread_counter
@@ -550,50 +424,11 @@ class MainWindow(Adw.ApplicationWindow, EventHelper):  # ty: ignore[invalid-meth
             act.set_enabled(enabled)
             self.add_action(act)
 
-    def _add_settings_actions(self) -> None:
-        if sys.platform in ("win32", "darwin"):
-            return
-        action = app.settings.create_action("show_header_bar")
-        action.simple_bind_property(self._header_bar, "visible")
-        self.add_action(action)
-
     def _add_stateful_actions(self) -> None:
         action = Gio.SimpleAction.new_stateful(
             "set-encryption", GLib.VariantType("s"), GLib.Variant("s", "disabled")
         )
-
         self.add_action(action)
-
-        action = Gio.SimpleAction.new_stateful(
-            "chat-list-visible", None, GLib.Variant("b", True)
-        )
-
-        self.add_action(action)
-
-        action = Gio.SimpleAction.new_stateful(
-            "focus-mode", None, GLib.Variant("b", False)
-        )
-        action.connect("notify::state", self._on_focus_mode_changed)
-        self.add_action(action)
-
-    def _get_focus_mode(self) -> bool:
-        state = self.get_action("focus-mode").get_state()
-        return False if state is None else state.get_boolean()
-
-    def _on_focus_mode_changed(self, action: Gio.SimpleAction, _param: Any) -> None:
-        state = action.get_state()
-        assert state is not None
-        if state.get_boolean():
-            chat_list_state = self.get_action("chat-list-visible").get_state()
-            assert chat_list_state is not None
-            self._chat_list_visible_before_focus = chat_list_state.get_boolean()
-            self.set_action_state("chat-list-visible", False)
-        else:
-            self.set_action_state(
-                "chat-list-visible", self._chat_list_visible_before_focus
-            )
-
-        self._update_navigation()
 
     def _connect_actions(self) -> None:
         actions = [
@@ -662,7 +497,7 @@ class MainWindow(Adw.ApplicationWindow, EventHelper):  # ty: ignore[invalid-meth
         action_name = action.get_name()
         log.info("Activate action: %s", action_name)
 
-        if action_name == "escape" and self._chat_page.hide_search():
+        if action_name == "escape" and self.layout.close_sidebar_or_search():
             return None
 
         chat_stack = self._chat_page.get_chat_stack()
@@ -968,9 +803,6 @@ class MainWindow(Adw.ApplicationWindow, EventHelper):  # ty: ignore[invalid-meth
     def _on_chat_selected(self, *args: Any) -> None:
         self._app_side_bar.select_chat()
 
-        if self._main_stack.get_chat_list_collapsed():
-            self._set_chat_list_visible(False)
-
     def _on_clipboard_text_set(self, _gajim_clipboard: GajimClipboard) -> None:
         self.show_toast(Adw.Toast(title=_("Copied to clipboard"), timeout=3))
 
@@ -1154,8 +986,7 @@ class MainWindow(Adw.ApplicationWindow, EventHelper):  # ty: ignore[invalid-meth
         self._app_side_bar.activate_workspace(workspace_id)
         self._main_stack.show_chats(workspace_id)
 
-        self.set_action_state("focus-mode", False)
-        self.set_action_state("chat-list-visible", True)
+        self.layout.show_page_list()
 
     def update_workspace(self, workspace_id: str) -> None:
         self._chat_page.update_workspace(workspace_id)
@@ -1235,10 +1066,10 @@ class MainWindow(Adw.ApplicationWindow, EventHelper):  # ty: ignore[invalid-meth
 
         if not self.is_chat_active(account, message.remote.jid):
             message_type = MessageType(message.type).to_str()
-            app.window.add_chat(account, message.remote.jid, message_type, select=True)
+            self.add_chat(account, message.remote.jid, message_type, select=True)
 
-        if self._main_stack.get_chat_list_collapsed():
-            self._chat_page.hide_search()
+        self._main_stack.show_chat_page()
+        self.layout.show_chat_stack()
 
         control.scroll_to_message(message.pk, message.timestamp)
 
@@ -1258,10 +1089,8 @@ class MainWindow(Adw.ApplicationWindow, EventHelper):  # ty: ignore[invalid-meth
 
     def show_activity_page(self, context_id: str | None = None) -> None:
         self._app_side_bar.show_activity_page()
+        self.layout.show_page_list()
         self._main_stack.show_activity_page(context_id)
-
-        self.set_action_state("focus-mode", False)
-        self.set_action_state("chat-list-visible", True)
 
     def get_control(self) -> ChatControl:
         return self._chat_page.get_control()

@@ -12,6 +12,7 @@ from gi.repository import Adw
 from gi.repository import Gdk
 from gi.repository import Gio
 from gi.repository import GLib
+from gi.repository import GObject
 from gi.repository import Gtk
 from nbxmpp.errors import StanzaError
 from nbxmpp.namespaces import Namespace
@@ -48,90 +49,64 @@ from gajim.gtk.clipboard import ClipboardError
 from gajim.gtk.clipboard import ClipboardResult
 from gajim.gtk.clipboard import GajimClipboard
 from gajim.gtk.control import ChatControl
+from gajim.gtk.main_window_layout import ChatStackContext
+from gajim.gtk.main_window_layout import ResolvedLayout
+from gajim.gtk.main_window_layout import RosterMode
 from gajim.gtk.message_actions_box import MessageActionsBox
 from gajim.gtk.message_input import MessageInputTextView
+from gajim.gtk.search_view import SearchView
 from gajim.gtk.util.classes import SignalManager
 from gajim.gtk.util.misc import allow_send_message
-from gajim.gtk.util.misc import transform_to_inverted_bool
+from gajim.gtk.util.misc import get_ui_string
 from gajim.gtk.util.window import open_window
 
 log = logging.getLogger("gajim.gtk.chatstack")
 
 
+@Gtk.Template(string=get_ui_string("chat_stack.ui"))
 class ChatStack(Gtk.Stack, EventHelper, SignalManager):
     __gtype_name__ = "ChatStack"
 
-    def __init__(self):
-        Gtk.Stack.__init__(self, hexpand=True, vexpand=True)
+    __gsignals__ = {
+        "content-changed": (GObject.SignalFlags.RUN_LAST, None, ()),
+    }
+
+    _activity_page: ActivityPage = Gtk.Template.Child()
+    _chat_function_page: ChatFunctionPage = Gtk.Template.Child()
+    _chat_banner: ChatBanner = Gtk.Template.Child()
+    _chat_control: ChatControl = Gtk.Template.Child()
+    _start_chat_button: Gtk.Button = Gtk.Template.Child()
+    _controls_overlay: Gtk.Overlay = Gtk.Template.Child()
+    _banner_box: Gtk.Box = Gtk.Template.Child()
+    _drop_area: Gtk.Box = Gtk.Template.Child()
+    _search_page: Gtk.Box = Gtk.Template.Child()
+    _key_controller: Gtk.EventControllerKey = Gtk.Template.Child()
+
+    def __init__(self) -> None:
+        Gtk.Stack.__init__(self)
         EventHelper.__init__(self)
         SignalManager.__init__(self)
 
-        self.set_hhomogeneous(False)
-        self.set_vhomogeneous(False)
-
         self._current_contact: ChatContactT | None = None
         self._last_quoted_id: int | None = None
+        self._content_page = "empty"
+        search_view = self._search_page.get_first_child()
+        assert isinstance(search_view, SearchView)
+        self.search_view = search_view
 
-        self.add_named(ChatPlaceholderBox(), "empty")
-
-        self._activity_page = ActivityPage()
+        self._start_chat_button.set_action_target_value(
+            structs.StartChatParam().to_variant()
+        )
         self._connect(self._activity_page, "page-shown", self._on_activity_page_shown)
-        self.add_named(self._activity_page, "activity")
+        self._connect(self._chat_function_page, "finish", self._on_function_finished)
+        self._connect(self._chat_function_page, "message", self._on_function_message)
 
-        self._chat_function_page = ChatFunctionPage()
-        self._chat_function_page.connect("finish", self._on_function_finished)
-        self._chat_function_page.connect("message", self._on_function_message)
-        self.add_named(self._chat_function_page, "function")
-
-        self._chat_banner = ChatBanner()
-        self._chat_control = ChatControl()
         self._message_action_box = MessageActionsBox()
+        self._chat_control.add_message_actions(self._message_action_box)
 
         app.commands.connect("command-error", self._on_command_signal)
         app.commands.connect("command-not-found", self._on_command_signal)
         app.commands.connect("command-result", self._on_command_signal)
-
-        self._banner_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-        self._banner_box.append(self._chat_banner)
-        self._banner_box.append(Gtk.Separator(margin_start=12, margin_end=12))
-
-        # Toasts are shown at the bottom of their overlay. Only wrap the
-        # conversation, so toasts don't cover the message input.
-        self._toast_overlay = Adw.ToastOverlay(
-            child=self._chat_control.get_widget(), vexpand=True
-        )
-
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-        box.append(self._banner_box)
-        box.append(self._toast_overlay)
-        box.append(self._message_action_box)
-
-        dnd_icon = Gtk.Image.new_from_icon_name("lucide-paperclip-symbolic")
-        dnd_icon.set_vexpand(True)
-        dnd_icon.set_valign(Gtk.Align.END)
-        dnd_icon.set_pixel_size(64)
-
-        dnd_label = Gtk.Label(
-            label=_("Drop files here"),
-            max_width_chars=40,
-            vexpand=True,
-            valign=Gtk.Align.START,
-        )
-        dnd_label.add_css_class("title-3")
-
-        self._drop_area = Gtk.Box(
-            orientation=Gtk.Orientation.VERTICAL,
-            spacing=18,
-            visible=False,
-            hexpand=True,
-            vexpand=True,
-        )
-        self._drop_area.add_css_class("background")
-        self._drop_area.append(dnd_icon)
-        self._drop_area.append(dnd_label)
-
-        overlay = Gtk.Overlay(child=box)
-        overlay.add_overlay(self._drop_area)
 
         # TODO: support dnd for contacts (MUC invitations)
 
@@ -146,13 +121,8 @@ class ChatStack(Gtk.Stack, EventHelper, SignalManager):
         self._connect(drop_target, "drop", self._on_file_drop)
         self._connect(drop_target, "enter", self._on_drag_enter)
         self._connect(drop_target, "leave", self._on_drag_leave)
-        overlay.add_controller(drop_target)
-
-        controller = Gtk.EventControllerKey()
-        self._connect(controller, "key-pressed", self._on_key_pressed)
-        self.add_controller(controller)
-
-        self.add_named(overlay, "controls")
+        self._controls_overlay.add_controller(drop_target)
+        self._connect(self._key_controller, "key-pressed", self._on_key_pressed)
 
         self.register_events(
             [
@@ -164,12 +134,6 @@ class ChatStack(Gtk.Stack, EventHelper, SignalManager):
                 ("feature-discovered", ged.GUI1, self._on_feature_discovered),
             ]
         )
-
-    def do_unroot(self) -> None:
-        Gtk.Stack.do_unroot(self)
-        self._disconnect_all()
-        self.unregister_events()
-        app.check_finalize(self)
 
     def _on_register_actions(self, _event: events.RegisterActions) -> None:
         actions = [
@@ -197,23 +161,14 @@ class ChatStack(Gtk.Stack, EventHelper, SignalManager):
         for action in actions:
             action = app.window.lookup_action(action)
             assert action is not None
-            action.connect("activate", self._on_action)
-
-        focus_action = app.window.lookup_action("focus-mode")
-        assert focus_action is not None
-        focus_action.bind_property(
-            "state",
-            self._banner_box,
-            "visible",
-            transform_to=transform_to_inverted_bool,
-        )
+            self._connect(action, "activate", self._on_action)
 
     def _get_current_contact(self) -> ChatContactT:
         assert self._current_contact is not None
         return self._current_contact
 
     def process_escape(self) -> bool:
-        if self.get_visible_child_name() == "function":
+        if self._content_page == "function":
             self._chat_function_page.process_escape()
             return True
 
@@ -225,9 +180,27 @@ class ChatStack(Gtk.Stack, EventHelper, SignalManager):
     def get_chat_control(self) -> ChatControl:
         return self._chat_control
 
-    def set_narrow(self, narrow: bool) -> None:
-        self._chat_banner.set_narrow(narrow)
-        self._chat_control.set_narrow(narrow)
+    def get_layout_context(self) -> ChatStackContext:
+        return ChatStackContext(
+            has_content=self._content_page != "empty",
+            roster_available=self._content_page == "controls"
+            and isinstance(self._current_contact, GroupchatContact),
+        )
+
+    def apply_layout(self, resolved: ResolvedLayout) -> None:
+        self.set_visible_child_name(
+            "search" if resolved.docked_search else self._content_page
+        )
+        self._banner_box.set_visible(resolved.chat_banner)
+        self._chat_banner.set_narrow(resolved.narrow)
+        self._chat_banner.set_roster_open(resolved.roster_mode != RosterMode.HIDDEN)
+        self._chat_control.set_roster_mode(resolved.roster_mode)
+
+    def _show_page(self, name: str) -> None:
+        self._content_page = name
+        if self.get_visible_child_name() != "search":
+            self.set_visible_child_name(name)
+        self.emit("content-changed")
 
     def get_message_action_box(self) -> MessageActionsBox:
         return self._message_action_box
@@ -236,13 +209,10 @@ class ChatStack(Gtk.Stack, EventHelper, SignalManager):
         return self._message_action_box.get_message_input()
 
     def show_toast(self, toast: Adw.Toast) -> bool:
-        # Returns False if no chat is shown, so the toast can be shown
-        # elsewhere
-        if not self.get_mapped() or self.get_visible_child_name() != "controls":
+        if self.get_visible_child_name() != "controls":
             return False
 
-        self._toast_overlay.add_toast(toast)
-        return True
+        return self._chat_control.show_toast(toast)
 
     def show_chat(self, account: str, jid: JID) -> None:
         # Store (preserve) primary clipboard and restore it after switching
@@ -327,7 +297,7 @@ class ChatStack(Gtk.Stack, EventHelper, SignalManager):
                         return
 
         self.set_transition_type(Gtk.StackTransitionType.NONE)
-        self.set_visible_child_name("controls")
+        self._show_page("controls")
 
         app.plugin_manager.extension_point("switch_contact", self._current_contact)
 
@@ -353,10 +323,10 @@ class ChatStack(Gtk.Stack, EventHelper, SignalManager):
     def show_activity_page(self, context_id: str | None = None) -> None:
         if not context_id:
             self._activity_page.show_default_page()
-        self.set_visible_child_name("activity")
+        self._show_page("activity")
 
     def _on_activity_page_shown(self, _activity_page: ActivityPage) -> None:
-        self.set_visible_child_name("activity")
+        self._show_page("activity")
 
     def _on_room_password_required(
         self, _contact: GroupchatContact, _signal_name: str
@@ -635,7 +605,7 @@ class ChatStack(Gtk.Stack, EventHelper, SignalManager):
         pass
 
     def _on_action(self, action: Gio.SimpleAction, param: GLib.Variant | None) -> None:
-        if self.get_visible_child_name() != "controls":
+        if self._content_page != "controls":
             return
 
         action_name = action.get_name()
@@ -894,19 +864,19 @@ class ChatStack(Gtk.Stack, EventHelper, SignalManager):
             self._current_contact, function_mode, data, files
         )
         self.set_transition_type(Gtk.StackTransitionType.SLIDE_UP_DOWN)
-        self.set_visible_child_name("function")
+        self._show_page("function")
 
     def _on_function_finished(
         self, function_page: ChatFunctionPage, close_control: bool
     ) -> None:
         if close_control:
             self._close_control()
-            self.set_visible_child_name("empty")
+            self._show_page("empty")
             self.set_transition_type(Gtk.StackTransitionType.NONE)
             function_page.reset()
             return
 
-        self.set_visible_child_name("controls")
+        self._show_page("controls")
         self.set_transition_type(Gtk.StackTransitionType.NONE)
         function_page.reset()
         app.window.activate_action("win.input-focus")
@@ -1008,7 +978,7 @@ class ChatStack(Gtk.Stack, EventHelper, SignalManager):
             self._current_contact.disconnect_all_from_obj(self)
 
         self._last_quoted_id = None
-        self.set_visible_child_name("empty")
+        self._show_page("empty")
         self._chat_banner.clear()
         self._message_action_box.clear()
         self._chat_control.clear()
@@ -1018,21 +988,3 @@ class ChatStack(Gtk.Stack, EventHelper, SignalManager):
     ) -> None:
         is_error = signal_name != "command-result"
         self._chat_control.add_command_output(text, is_error)
-
-
-class ChatPlaceholderBox(Gtk.Box):
-    def __init__(self):
-        Gtk.Box.__init__(self, orientation=Gtk.Orientation.VERTICAL, spacing=18)
-        self.set_valign(Gtk.Align.CENTER)
-        image = Gtk.Image.new_from_icon_name("gajim-symbolic")
-        image.set_pixel_size(100)
-        image.set_opacity(0.2)
-        self.append(image)
-
-        button = Gtk.Button(
-            label=_("Start Chatting…"),
-            halign=Gtk.Align.CENTER,
-            action_name="app.start-chat",
-            action_target=structs.StartChatParam().to_variant(),
-        )
-        self.append(button)

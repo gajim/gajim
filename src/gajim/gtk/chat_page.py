@@ -17,8 +17,6 @@ from gi.repository import Gtk
 from nbxmpp import JID
 
 from gajim.common import app
-from gajim.common import ged
-from gajim.common.events import RegisterActions
 from gajim.common.i18n import _
 from gajim.common.modules.contacts import BareContact
 from gajim.common.modules.contacts import GroupchatContact
@@ -30,7 +28,7 @@ from gajim.gtk.chat_list import ChatList
 from gajim.gtk.chat_list_header import ChatListHeader
 from gajim.gtk.chat_list_stack import ChatListStack
 from gajim.gtk.chat_stack import ChatStack
-from gajim.gtk.search_view import SearchView
+from gajim.gtk.main_window_layout import CHAT_LIST
 from gajim.gtk.util.misc import get_ui_string
 
 if TYPE_CHECKING:
@@ -43,12 +41,11 @@ log = logging.getLogger("gajim.gtk.chat_page")
 class ChatPage(Gtk.Paned):
     __gtype_name__ = "ChatPage"
 
+    _chat_list_column: Gtk.Grid = Gtk.Template.Child()
     _chat_list_header: ChatListHeader = Gtk.Template.Child()
     _chat_stack: ChatStack = Gtk.Template.Child()
     _list_scrolled: Gtk.ScrolledWindow = Gtk.Template.Child()
     _list_stack: Gtk.Stack = Gtk.Template.Child()
-    _search_revealer: Gtk.Revealer = Gtk.Template.Child()
-    _search_view: SearchView = Gtk.Template.Child()
     _chat_list_stack: ChatListStack = Gtk.Template.Child()
     _activity_list: ActivityListView = Gtk.Template.Child()
 
@@ -59,11 +56,9 @@ class ChatPage(Gtk.Paned):
     def __init__(self):
         Gtk.Paned.__init__(self)
 
-        self.set_position(app.settings.get("chat_handle_position"))
+        self._chat_list_column.set_size_request(CHAT_LIST.minimum, -1)
 
-        self._restore_occupants_list = False
         self._startup_finished: bool = False
-        self._narrow = False
         self._closed_chat_memory: list[tuple[str, JID, str]] = []
 
         self._chat_control = self._chat_stack.get_chat_control()
@@ -76,25 +71,11 @@ class ChatPage(Gtk.Paned):
 
         activity_page = self._chat_stack.get_child_by_name("activity")
         assert isinstance(activity_page, ActivityPage)
+        activity_page.connect("page-shown", self._on_activity_page_shown)
         self._activity_list.set_search_entry(search_entry)
         self._activity_list.set_page(activity_page)
 
         self._add_actions()
-
-        app.ged.register_event_handler(
-            "register-actions", ged.GUI1, self._on_register_actions
-        )
-
-    def _on_register_actions(self, _event: RegisterActions) -> None:
-        def _transform_to_bool(binding: GObject.Binding, value: GLib.Variant) -> bool:
-            return value.unpack()
-
-        start_child = self.get_start_child()
-        assert start_child is not None
-        action = app.window.get_action("chat-list-visible")
-        action.bind_property(
-            "state", start_child, "visible", transform_to=_transform_to_bool
-        )
 
     def _add_actions(self):
         actions = [
@@ -124,31 +105,9 @@ class ChatPage(Gtk.Paned):
     def get_activity_list(self) -> ActivityListView:
         return self._activity_list
 
-    def set_narrow(self, narrow: bool) -> None:
-        self._narrow = narrow
-        self._chat_stack.set_narrow(narrow)
-        self._update_search_layout()
-
-    def _update_search_layout(self) -> None:
-        searching = self._search_revealer.get_reveal_child()
-        self._search_revealer.set_hexpand(self._narrow and searching)
-        self._chat_stack.set_visible(not (self._narrow and searching))
-
-    def set_conversation_visible(self, visible: bool) -> None:
-        end_child = self.get_end_child()
-        assert end_child is not None
-        end_child.set_visible(visible)
-        if not visible:
-            self.hide_search()
-
-    @Gtk.Template.Callback()
-    def _on_handle_position_notify(self, paned: Gtk.Paned, *args: Any) -> None:
-        position = paned.get_position()
-        app.settings.set("chat_handle_position", position)
-
-    @Gtk.Template.Callback()
-    def _on_search_hide(self, *args: Any) -> None:
-        self.hide_search()
+    def set_columns(self, chat_list: bool, chat_stack: bool) -> None:
+        self._chat_list_column.set_visible(chat_list)
+        self._chat_stack.set_visible(chat_stack)
 
     @Gtk.Template.Callback()
     def _on_chat_selected(
@@ -156,26 +115,16 @@ class ChatPage(Gtk.Paned):
     ) -> None:
         self._chat_stack.show_chat(account, jid)
 
-        if (
-            not self._search_revealer.get_reveal_child()
-            and self._restore_occupants_list
-            and self._chat_control.is_groupchat()
-        ):
-            # GroupchatRoster was hidden by Search initially, but Search was
-            # afterwards closed in a 1:1 chat. Only restore GroupchatRoster if
-            # a group chat was selected.
-            app.settings.set("hide_groupchat_occupants_list", False)
-            self._restore_occupants_list = False
+        app.window.layout.show_chat_stack()
 
-        if self._search_revealer.get_reveal_child():
-            self._search_view.set_context(account, jid)
+        self._chat_stack.search_view.set_context(account, jid)
 
         self.emit("chat-selected", workspace_id, account, jid)
 
     @Gtk.Template.Callback()
     def _on_chat_unselected(self, _chat_list_stack: ChatListStack) -> None:
         self._chat_stack.clear()
-        self._search_view.set_context(None, None)
+        self._chat_stack.search_view.set_context(None, None)
 
     def _on_focus_search(
         self, _action: Gio.SimpleAction, _param: Literal[None]
@@ -183,28 +132,13 @@ class ChatPage(Gtk.Paned):
         search_entry = self._chat_list_header.get_search_entry()
         search_entry.grab_focus()
 
+    def _on_activity_page_shown(self, _activity_page: ActivityPage) -> None:
+        app.window.layout.show_chat_stack()
+
     def _on_search_history(
         self, _action: Gio.SimpleAction, _param: Literal[None]
     ) -> None:
-        self.show_search()
-
-    def is_search_active(self) -> bool:
-        return self._search_revealer.get_reveal_child()
-
-    def show_search(self) -> None:
-        contact = self._chat_control.get_contact()
-        if contact is not None:
-            self._search_view.set_context(contact.account, contact.jid)
-
-        if not app.settings.get("hide_groupchat_occupants_list"):
-            # Hide group chat roster in order to make some space horizontally.
-            # Store state to be able to restore it when hiding search.
-            self._restore_occupants_list = True
-            app.settings.set("hide_groupchat_occupants_list", True)
-
-        self._search_revealer.set_reveal_child(True)
-        self._search_view.set_focus()
-        self._update_search_layout()
+        app.window.layout.show_search()
 
     def _mark_all_activities_as_read(
         self, _action: Gio.SimpleAction, _param: Literal[None]
@@ -388,18 +322,3 @@ class ChatPage(Gtk.Paned):
 
     def get_control(self) -> ChatControl:
         return self._chat_control
-
-    def hide_search(self) -> bool:
-        if self._search_revealer.get_reveal_child():
-            self._search_revealer.set_reveal_child(False)
-            self._update_search_layout()
-
-            if self._restore_occupants_list and self._chat_control.is_groupchat():
-                # Restore GroupchatRoster only if a group chat is selected
-                # currently. If this condition isn' satisfied, it is checked
-                # again as soon as a chat is selected in _on_chat_selected.
-                app.settings.set("hide_groupchat_occupants_list", False)
-                self._restore_occupants_list = False
-
-            return True
-        return False

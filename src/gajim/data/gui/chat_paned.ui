@@ -2,13 +2,11 @@
 <interface>
   <requires lib="gtk" version="4.0"/>
   <template class="ChatPage" parent="GtkPaned">
-    <property name="shrink-start-child">1</property>
-    <property name="resize-start-child">1</property>
+    <property name="shrink-start-child">0</property>
+    <property name="resize-start-child">0</property>
     <property name="focusable">1</property>
-    <property name="position">250</property>
-    <property name="position-set">1</property>
     <property name="start-child">
-      <object class="GtkGrid">
+      <object class="GtkGrid" id="_chat_list_column">
         <property name="vexpand">1</property>
         <child>
           <object class="ChatListHeader" id="_chat_list_header">
@@ -71,33 +69,11 @@
       </object>
     </property>
     <property name="end-child">
-      <object class="GtkGrid">
-        <child>
-          <object class="ChatStack" id="_chat_stack">
-            <layout>
-              <property name="column">0</property>
-              <property name="row">0</property>
-            </layout>
-          </object>
-        </child>
-        <child>
-          <object class="GtkRevealer" id="_search_revealer">
-            <property name="hexpand-set">true</property>
-            <property name="transition-type">3</property>
-            <property name="child">
-              <object class="SearchView" id="_search_view">
-                <property name="width-request">250</property>
-                <signal name="hide-search" handler="_on_search_hide"/>
-              </object>
-            </property>
-            <layout>
-              <property name="column">1</property>
-              <property name="row">0</property>
-            </layout>
-          </object>
-        </child>
+      <object class="ChatStack" id="_chat_stack">
+        <style>
+          <class name="chat-stack"/>
+        </style>
       </object>
     </property>
-    <signal name="notify::position" handler="_on_handle_position_notify"/>
   </template>
 </interface>

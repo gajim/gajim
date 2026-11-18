@@ -69,6 +69,7 @@ class SearchView(Gtk.Box, SignalManager, EventHelper):
         self._results_iterator: Iterator[Message] | None = None
 
         self._search_params_changed = True
+        self._last_search_string = ""
         self._first_date: dt.datetime | None = None
         self._last_date: dt.datetime | None = None
 
@@ -116,12 +117,6 @@ class SearchView(Gtk.Box, SignalManager, EventHelper):
         )
         self._connect(self._ui.results_scrolled, "edge-reached", self._on_edge_reached)
         self._connect(self._ui.results_listbox, "row-activated", self._on_row_activated)
-
-    def do_unroot(self) -> None:
-        self._disconnect_all()
-        self.unregister_events()
-        Gtk.Box.do_unroot(self)
-        app.check_finalize(self)
 
     def _on_account_state(self, _event: Any) -> None:
         self._clear()
@@ -443,22 +438,26 @@ class SearchView(Gtk.Box, SignalManager, EventHelper):
 
         self._ui.calendar.select_day(convert_py_to_glib_datetime(date))
 
-    @staticmethod
-    def _on_row_activated(_listbox: SearchView, row: ResultRow) -> None:
+    def _on_row_activated(self, _listbox: Gtk.ListBox, row: ResultRow) -> None:
+        search_all = self._ui.search_checkbutton.get_active()
         app.window.scroll_to_message(row.account, row.message)
+        self._ui.search_checkbutton.set_active(search_all)
 
     def set_focus(self) -> None:
         self._ui.search_entry.grab_focus()
+
+    def select_chat_contact(self) -> None:
+        self._ui.search_checkbutton.set_active(self._account is None)
         self._clear()
 
     def set_context(self, account: str | None, jid: JID | None) -> None:
         self._account = account
         self._jid = jid
-        self._last_search_string = ""
 
         self._search_filters.set_context(account, jid)
-        self._ui.search_checkbutton.set_active(False)
-        self._ui.calendar_button.set_sensitive(True)
+        self._ui.calendar_button.set_sensitive(
+            account is not None and jid is not None
+        )
 
 
 class RowHeader(Gtk.Box):
@@ -635,12 +634,6 @@ class SearchFilters(Gtk.Expander, SignalManager):
             "clicked",
             self._on_date_reset_clicked,
         )
-
-    def do_unroot(self) -> None:
-        self._disconnect_all()
-        Gtk.Expander.do_unroot(self)
-        self._ui.filter_from_dropdown.run_destroy()
-        app.check_finalize(self)
 
     def _update_dropdown(self) -> None:
         self._ui.filter_from_dropdown.set_data(
