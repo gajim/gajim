@@ -27,6 +27,7 @@ from gajim.common import types
 from gajim.common.client import Client
 from gajim.common.const import Direction
 from gajim.common.const import Display
+from gajim.common.const import MUCJoinedState
 from gajim.common.const import SimpleClientState
 from gajim.common.ged import EventHelper
 from gajim.common.i18n import _
@@ -1215,8 +1216,17 @@ class MainWindow(Adw.ApplicationWindow, EventHelper):  # ty: ignore[invalid-meth
         password: str | None = None,
     ) -> None:
         jid_ = JID.from_string(jid)
-        if not self.chat_exists(account, jid_):
-            client = app.get_client(account)
+        client = app.get_client(account)
+        muc_data = client.get_module("MUC").get_muc_data(jid_)
+        # Also join if the chat exists but is not joined (e.g. after a failed
+        # join), so the given nickname and password are used. A joined chat is
+        # only selected, as joining it again would overwrite its nickname.
+        if (
+            not self.chat_exists(account, jid_)
+            or muc_data is None
+            or muc_data.state
+            in (MUCJoinedState.NOT_JOINED, MUCJoinedState.PASSWORD_REQUEST)
+        ):
             client.get_module("MUC").join(jid_, nick=nickname, password=password)
 
         self.add_group_chat(account, jid_, select=True)

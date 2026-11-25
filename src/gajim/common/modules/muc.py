@@ -311,6 +311,11 @@ class MUC(BaseModule):
             self._log.warning("Can’t join MUC %s, state: %s", jid, muc_data.state)
             return
 
+        # A new attempt: reset the error of a previous one, otherwise the
+        # ChatFunctionPage still shows it while joining
+        muc_data.error = None
+        muc_data.error_text = None
+
         disco_info = app.storage.cache.get_last_disco_info(muc_data.jid, max_age=60)
         if disco_info is None:
             self._set_muc_state(muc_data.jid, MUCJoinedState.BEFORE_JOINING)
