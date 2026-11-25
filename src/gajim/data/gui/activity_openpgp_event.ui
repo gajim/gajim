@@ -2,12 +2,10 @@
 <interface>
   <requires lib="gtk" version="4.0"/>
   <object class="GtkBox" id="text_box">
-    <property name="can-focus">0</property>
     <property name="orientation">vertical</property>
     <property name="halign">center</property>
     <child>
       <object class="GtkLabel" id="title">
-        <property name="can-focus">0</property>
         <property name="margin-bottom">6</property>
         <property name="label" translatable="yes"></property>
         <style>
@@ -27,13 +25,11 @@
     </child>
     <child>
       <object class="GtkBox">
-        <property name="can-focus">0</property>
         <property name="orientation">vertical</property>
         <property name="spacing">6</property>
         <property name="margin-top">18</property>
         <child>
           <object class="GtkBox">
-            <property name="can-focus">0</property>
             <property name="spacing">12</property>
               <child>
                 <object class="GtkButton" id="disable_button">
