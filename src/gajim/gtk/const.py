@@ -213,6 +213,7 @@ MAIN_WIN_ACTIONS = [
     ("input-mention", "s", True),
     ("activate-message-selection", "a{sv}", True),
     ("correct-message", None, False),
+    ("edit-message", "u", False),
     ("retract-message", "a{sv}", False),
     ("copy-message", "s", True),
     ("moderate-message", "a{sv}", False),

@@ -749,7 +749,11 @@ def get_chat_row_menu(
     if original_message.id is not None:
         if is_message_correctable(original_message):
             menu_items.append(
-                (p_("Message row action", "Edit…"), "win.correct-message", None)
+                (
+                    p_("Message row action", "Edit…"),
+                    "win.edit-message",
+                    GLib.Variant("u", original_message.pk),
+                )
             )
 
     param = None

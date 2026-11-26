@@ -219,6 +219,7 @@ class MessageActionsBox(Gtk.Grid, EventHelper, SignalManager):
             "quote",
             "reply",
             "correct-message",
+            "edit-message",
         ]
 
         for action in actions:
@@ -323,6 +324,10 @@ class MessageActionsBox(Gtk.Grid, EventHelper, SignalManager):
 
         elif action_name == "correct-message":
             self.toggle_message_correction()
+
+        elif action_name == "edit-message":
+            assert param
+            self._edit_message(param.get_uint32())
 
     def switch_contact(self, contact: ChatContactT) -> None:
         self._cancel_paste()
@@ -485,21 +490,37 @@ class MessageActionsBox(Gtk.Grid, EventHelper, SignalManager):
         assert self._contact is not None
 
         if self._is_correcting:
-            self._set_correcting(None)
-            self._message_input.end_correction()
-            self._ui.edit_box.set_visible(False)
+            self._end_correction()
             return
 
         last_message_id = self._last_message_id.get(self._contact)
         if last_message_id is None:
             return
 
+        self._start_correction(last_message_id)
+
+    def _edit_message(self, pk: int) -> None:
+        message = app.storage.archive.get_message_with_pk(pk)
+        if message is None or message.id is None:
+            return
+
+        if self._is_correcting:
+            self._end_correction()
+
+        self._start_correction(message.id)
+
+    def _end_correction(self) -> None:
+        self._set_correcting(None)
+        self._message_input.end_correction()
+        self._ui.edit_box.set_visible(False)
+
+    def _start_correction(self, message_id: str) -> None:
         assert self._contact is not None
         message = app.storage.archive.get_message_with_id(
             self._contact.account,
             self._contact.jid,
             "message-id",
-            last_message_id,
+            message_id,
             default_options=True,
         )
         if message is None:
@@ -508,7 +529,7 @@ class MessageActionsBox(Gtk.Grid, EventHelper, SignalManager):
         if not is_message_correctable(message):
             return
 
-        self._set_correcting(last_message_id)
+        self._set_correcting(message_id)
 
         message = message.get_last_correction() or message
 
