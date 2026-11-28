@@ -31,6 +31,7 @@ from gajim.common.types import ChatContactT
 from gajim.common.util.muc import get_groupchat_name
 from gajim.common.util.muc import message_needs_highlight
 from gajim.common.util.preview import get_preview_data
+from gajim.common.util.text import first_user_message_line
 from gajim.common.util.user_strings import get_moderation_text
 from gajim.common.util.user_strings import get_retraction_text
 from gajim.common.util.user_strings import get_uf_relative_time
@@ -248,21 +249,7 @@ class ChatListRow(Gtk.ListBoxRow, SignalManager):
             text = preview.text
             icon = preview.icon
 
-        is_me_message = text.startswith("/me ") and nickname is not None
-        if is_me_message:
-            text = text.replace("/me", f"* {nickname}", 1)
-
-        # Split by newline and display last line (or first, if last is newline)
-        lines = text.split("\n")
-        text = lines[-1] or lines[0]
-
-        if text.startswith("```"):
-            text = _("Code snippet")
-
-        # Escape and wrap only the displayed line, so tags are always balanced
-        text = GLib.markup_escape_text(text)
-        if is_me_message:
-            text = f"<i>{text}</i>"
+        text = first_user_message_line(text, nickname)
 
         self._ui.message_label.set_markup(text)
 

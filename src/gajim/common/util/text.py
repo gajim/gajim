@@ -61,6 +61,30 @@ def quote_text(text: str) -> str:
     return "> " + text.replace("\n", "\n> ") + "\n"
 
 
+def first_user_message_line(text: str, nickname: str | None) -> str:
+    is_me_message = text.startswith("/me ") and nickname is not None
+    if is_me_message:
+        text = text.replace("/me", f"* {nickname}", 1)
+
+    lines = text.splitlines()
+    message = lines[0]
+    for line in lines:
+        if line.startswith("```"):
+            message = _("Code snippet")
+            break
+
+        if not line.startswith(">") and line.strip():
+            message = line
+            break
+
+    # Escape and wrap only the displayed line, so tags are always balanced
+    text = GLib.markup_escape_text(message)
+    if is_me_message:
+        text = f"<i>{text}</i>"
+
+    return text.strip()
+
+
 def format_duration(ns: float, total_ns: float) -> str:
     seconds = ns / 1e9
     minutes = seconds / 60

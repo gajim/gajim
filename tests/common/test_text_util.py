@@ -4,7 +4,10 @@
 
 import unittest
 
+from gi.repository import GLib
+
 from gajim.common.util.text import escape_iri_path_segment
+from gajim.common.util.text import first_user_message_line
 from gajim.common.util.text import format_bytes_as_hex
 from gajim.common.util.text import format_duration
 from gajim.common.util.text import jid_to_iri
@@ -84,6 +87,32 @@ class Test(unittest.TestCase):
             bytes_, string = test
             hex_string = format_bytes_as_hex(bytes_, 2)
             self.assertEqual(hex_string, string)
+
+    def test_first_user_message_line(self) -> None:
+        escaped_rbracket = GLib.markup_escape_text(">")
+
+        test_cases = [
+            ("Hello World", None, "Hello World"),
+            ("Hello \n World", None, "Hello"),
+            (" Hello \n World", None, "Hello"),
+            ("/me Hello\nWorld", None, "/me Hello"),
+            ("/me Hello\nWorld", "Alice", "<i>* Alice Hello</i>"),
+            (" /me Hello\nWorld", "Alice", "/me Hello"),
+            ("> Hello\nWorld", None, "World"),
+            ("> Hello\n World", None, "World"),
+            ("> Hello\n/me World", None, "/me World"),
+            (" > Hello\n/me World", None, f"{escaped_rbracket} Hello"),
+            ("\n> Hello\n/me World", None, "/me World"),
+            ("```\nCode\n```", None, "Code snippet"),
+            (" ```\nCode\n```", None, "```"),
+        ]
+
+        for message, nickname, expected in test_cases:
+            with self.subTest(message=message, nickname=nickname):
+                self.assertEqual(
+                    first_user_message_line(message, nickname=nickname),
+                    expected,
+                )
 
 
 if __name__ == "__main__":
