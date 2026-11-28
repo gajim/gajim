@@ -14,6 +14,7 @@ from collections.abc import Iterable
 from collections.abc import Iterator
 
 import nbxmpp
+from gi.repository import Gio
 from nbxmpp.namespaces import Namespace
 from nbxmpp.protocol import Iq
 from nbxmpp.protocol import JID
@@ -27,6 +28,7 @@ from gajim.common import app
 from gajim.common import types
 from gajim.common.events import RosterPush
 from gajim.common.events import RosterReceived
+from gajim.common.listmodel.roster import RosterListItem
 from gajim.common.modules.base import BaseModule
 from gajim.common.modules.contacts import BareContact
 
@@ -50,10 +52,14 @@ class Roster(BaseModule):
             ),
         ]
 
-        self._roster: dict[JID, RosterItem] = {}
+        self._roster: dict[JID, RosterListItem] = {}
+        self._roster_model = Gio.ListStore(item_type=RosterListItem)
 
         # Groups cache for performance
         self._groups = None
+
+    def get_model(self) -> Gio.ListStore:
+        return self._roster_model
 
     def load_roster(self) -> None:
         self._log.info("Load from database")
@@ -63,13 +69,28 @@ class Roster(BaseModule):
             app.settings.set_account_setting(self._account, "roster_version", "")
             return
 
-        for jid in roster:
+        for jid, item in roster.items():
+            self._roster[jid] = item
             self._con.get_module("Contacts").add_contact(jid)
 
-        self._roster = roster
+        self._roster_model.splice(
+            0, self._roster_model.get_n_items(), list(self._roster.values())
+        )
 
     def _store_roster(self) -> None:
         app.storage.cache.store_roster(self._account, self._roster)
+
+    def _remove(self, item: RosterListItem) -> None:
+        item_ = self._roster.pop(item.jid, None)
+        if item_ is None:
+            self._log.warning(
+                "RosterListItem not found while trying to remove: %r", item
+            )
+            return
+
+        found, pos = self._roster_model.find(item)
+        if found:
+            self._roster_model.remove(pos)
 
     def get_size(self) -> int:
         return len(self._roster)
@@ -121,7 +142,11 @@ class Roster(BaseModule):
         for item in items:
             self._log.info(item)
             self._con.get_module("Contacts").add_contact(item.jid)
-            self._roster[item.jid] = item
+            self._roster[item.jid] = RosterListItem.from_nbxmpp(item)
+
+        self._roster_model.splice(
+            0, self._roster_model.get_n_items(), list(self._roster.values())
+        )
 
         self._store_roster()
         app.storage.archive.bulk_update_custom_names(
@@ -133,11 +158,13 @@ class Roster(BaseModule):
     ) -> None:
         self._log.info("Push received")
         assert properties.roster is not None
-        item = properties.roster.item
-        if item.subscription == "remove":
-            self._roster.pop(item.jid)
-        else:
+
+        item = RosterListItem.from_nbxmpp(properties.roster.item)
+        self._remove(item)
+
+        if item.subscription != "remove":
             self._roster[item.jid] = item
+            self._roster_model.append(item)
 
         self._groups = None
         self._store_roster()
@@ -157,7 +184,7 @@ class Roster(BaseModule):
 
         raise nbxmpp.NodeProcessed
 
-    def get_item(self, jid: JID) -> RosterItem | None:
+    def get_item(self, jid: JID) -> RosterListItem | None:
         return self._roster.get(jid)
 
     def set_groups(self, jid: JID, groups: Iterable[str] | None) -> None:
@@ -177,7 +204,7 @@ class Roster(BaseModule):
         self._groups = groups
         return set(groups)
 
-    def _get_items_with_group(self, group: str) -> list[RosterItem]:
+    def _get_items_with_group(self, group: str) -> list[RosterListItem]:
         return list(filter(lambda item: group in item.groups, self._roster.values()))
 
     def remove_group(self, group: str) -> None:
@@ -221,7 +248,7 @@ class Roster(BaseModule):
             self._account, item.jid, "custom_name", item.name
         )
 
-    def iter(self) -> Iterator[tuple[JID, RosterItem]]:
+    def iter(self) -> Iterator[tuple[JID, RosterListItem]]:
         yield from self._roster.items()
 
     def iter_contacts(self) -> Iterator[BareContact]:

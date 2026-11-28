@@ -26,7 +26,6 @@ from nbxmpp.protocol import JID
 from nbxmpp.structs import HTTPAuthData
 from nbxmpp.structs import LocationData
 from nbxmpp.structs import MAMData
-from nbxmpp.structs import RosterItem
 from nbxmpp.structs import TuneData
 
 from gajim.common import app
@@ -41,6 +40,7 @@ from gajim.common.storage.base import Encoder
 
 if typing.TYPE_CHECKING:
     from gajim.common.client import Client
+    from gajim.common.listmodel.roster import RosterListItem
     from gajim.common.modules.httpupload import HTTPFileTransfer
     from gajim.plugins.manifest import PluginManifest
 
@@ -532,7 +532,7 @@ class RosterReceived(ApplicationEvent):
 class RosterPush(ApplicationEvent):
     name: str = field(init=False, default="roster-push")
     account: str
-    item: RosterItem
+    item: RosterListItem
 
 
 @dataclass

@@ -22,7 +22,6 @@ from gi.repository import GObject
 from gi.repository import Gtk
 from gi.repository import Pango
 from nbxmpp.protocol import JID
-from nbxmpp.structs import RosterItem
 
 from gajim.common import app
 from gajim.common import ged
@@ -31,6 +30,7 @@ from gajim.common.const import SimpleClientState
 from gajim.common.events import RosterPush
 from gajim.common.ged import EventHelper
 from gajim.common.i18n import _
+from gajim.common.listmodel.roster import RosterListItem
 from gajim.common.util.decorators import event_filter
 
 from gajim.gtk.alert import ConfirmationAlertDialog
@@ -93,7 +93,7 @@ class ManageRoster(Gtk.Box, SignalManager, EventHelper):
         for _jid, item in self._client.get_module("Roster").iter():
             groups = item.groups or {""}
             for group in groups:
-                self._model.append(RosterListItem(item, group))
+                self._model.append(item.new_with_group(group))
 
         columns = [
             (self._jid_col, RosterViewItemLabel, "jid"),
@@ -109,17 +109,36 @@ class ManageRoster(Gtk.Box, SignalManager, EventHelper):
             self._connect(factory, "bind", self._on_factory_bind, attr)
             self._connect(factory, "unbind", self._on_factory_unbind)
 
-        expression = Gtk.PropertyExpression.new(
-            this_type=RosterListItem,
-            expression=None,
-            property_name="group",
+        def _transform_groups(_item: RosterListItem, groups: set[str]) -> str:
+            return next(iter(groups))
+
+        expression = Gtk.ClosureExpression.new(
+            value_type=str,
+            closure=_transform_groups,
+            params=[
+                Gtk.PropertyExpression.new(
+                    this_type=RosterListItem,
+                    expression=None,
+                    property_name="groups",
+                ),
+            ],
         )
+
         section_sorter = Gtk.StringSorter.new(expression=expression)
 
-        expression = Gtk.PropertyExpression.new(
-            this_type=RosterListItem,
-            expression=None,
-            property_name="jid",
+        def _transform_jid(_item: RosterListItem, jid: JID) -> str:
+            return str(jid)
+
+        expression = Gtk.ClosureExpression.new(
+            value_type=str,
+            closure=_transform_jid,
+            params=[
+                Gtk.PropertyExpression.new(
+                    this_type=RosterListItem,
+                    expression=None,
+                    property_name="jid",
+                )
+            ],
         )
         sorter = Gtk.StringSorter.new(expression=expression)
 
@@ -130,7 +149,7 @@ class ManageRoster(Gtk.Box, SignalManager, EventHelper):
         expression = Gtk.PropertyExpression.new(
             this_type=RosterListItem,
             expression=None,
-            property_name="search_string",
+            property_name="search",
         )
 
         self._string_filter = Gtk.StringFilter.new(expression)
@@ -261,7 +280,7 @@ class ManageRoster(Gtk.Box, SignalManager, EventHelper):
 
         groups = event.item.groups or {""}
         for group in groups:
-            self._model.append(RosterListItem(event.item, group))
+            self._model.append(event.item.new_with_group(group))
 
     def _on_client_state_changed(
         self, _client: Client, _signal_name: str, state: SimpleClientState
@@ -314,7 +333,7 @@ class ManageRoster(Gtk.Box, SignalManager, EventHelper):
 
         for item in items:
             self._client.get_module("Roster").change_group(
-                JID.from_string(item.jid), item.group, group
+                JID.from_string(item.jid), next(iter(item.groups)), group
             )
 
     def _remove_from_group(self, _action: Gio.SimpleAction, param: None) -> None:
@@ -322,7 +341,7 @@ class ManageRoster(Gtk.Box, SignalManager, EventHelper):
 
         for item in items:
             self._client.get_module("Roster").remove_from_group(
-                JID.from_string(item.jid), item.group
+                JID.from_string(item.jid), next(iter(item.groups))
             )
 
     def _on_remove_from_roster(self, _action: Gio.SimpleAction, param: None) -> None:
@@ -357,7 +376,7 @@ class ManageRoster(Gtk.Box, SignalManager, EventHelper):
             _("Rename Contact?"),
             _("Enter new contact name"),
             confirm_label=_("Rename"),
-            extra_widget=DialogEntry(text=item.name),
+            extra_widget=DialogEntry(text=item.name or ""),
             callback=_on_response,
         )
 
@@ -562,69 +581,6 @@ class ManageRoster(Gtk.Box, SignalManager, EventHelper):
         self._popover_menu.popup()
 
 
-class RosterListItem(GObject.Object):
-    __gtype_name__ = "RosterListItem"
-
-    jid = GObject.Property(type=str)
-    name = GObject.Property(type=str)
-    ask = GObject.Property(type=object)
-    subscription = GObject.Property(type=object)
-    group = GObject.Property(type=str)
-    search_string = GObject.Property(type=str)
-
-    def __init__(self, item: RosterItem, group: str) -> None:
-        subscription = self._get_subscription_data(item.subscription)
-        ask = self._get_ask_data(item.ask)
-
-        super().__init__(
-            jid=str(item.jid),
-            name=item.name or "",
-            ask=ask,
-            subscription=subscription,
-            group=group,
-            search_string=f"{item.jid}|{item.name or ''}",
-        )
-
-    def _get_subscription_data(self, subscription: str | None) -> tuple[str, str, str]:
-        match subscription:
-            case "both":
-                return (
-                    "lucide-arrow-right-left-symbolic",
-                    "success",
-                    _("Status is shared"),
-                )
-            case "to":
-                return (
-                    "lucide-arrow-right-symbolic",
-                    "warning",
-                    _("You don't share your status with this contact"),
-                )
-            case "from":
-                return (
-                    "lucide-arrow-left-symbolic",
-                    "accent",
-                    _("This contact does not share their status with you"),
-                )
-            case "none":
-                return ("lucide-x-symbolic", "error", _("Status is not shared"))
-            case _:
-                raise ValueError("Invalid value: %s" % subscription)
-
-    def _get_ask_data(
-        self, ask: str | None
-    ) -> tuple[str | None, str | None, str | None]:
-        match ask:
-            case None:
-                return (None, None, None)
-            case "subscribe":
-                return ("lucide-clock-symbolic", None, _("Request pending"))
-            case _:
-                raise ValueError("Invalid value: %s" % ask)
-
-    def __repr__(self) -> str:
-        return f"RosterListItem: {self.jid} {self.name}"
-
-
 class RosterViewItemLabel(Gtk.Label):
     __gtype_name__ = "RosterViewItemLabel"
 
@@ -638,6 +594,9 @@ class RosterViewItemLabel(Gtk.Label):
 
         self.__bindings: list[GObject.Binding] = []
 
+    def _transform_string(self, binding: GObject.Binding, obj: Any) -> str:
+        return str(obj)
+
     def bind(self, obj: RosterListItem, attr: str) -> None:
         bind_spec = [
             (attr, self, "label"),
@@ -645,7 +604,11 @@ class RosterViewItemLabel(Gtk.Label):
 
         for source_prop, widget, target_prop in bind_spec:
             bind = obj.bind_property(
-                source_prop, widget, target_prop, GObject.BindingFlags.SYNC_CREATE
+                source_prop,
+                widget,
+                target_prop,
+                GObject.BindingFlags.SYNC_CREATE,
+                transform_to=self._transform_string,
             )
             self.__bindings.append(bind)
 
@@ -695,9 +658,20 @@ class RosterViewItemImage(Gtk.Image):
             (attr, self, "icon-data"),
         ]
 
+        if attr == "ask":
+            transform_func = self._transform_ask
+        elif attr == "subscription":
+            transform_func = self._transform_subscription
+        else:
+            raise ValueError
+
         for source_prop, widget, target_prop in bind_spec:
             bind = obj.bind_property(
-                source_prop, widget, target_prop, GObject.BindingFlags.SYNC_CREATE
+                source_prop,
+                widget,
+                target_prop,
+                GObject.BindingFlags.SYNC_CREATE,
+                transform_to=transform_func,
             )
             self.__bindings.append(bind)
 
@@ -705,6 +679,44 @@ class RosterViewItemImage(Gtk.Image):
         for bind in self.__bindings:
             bind.unbind()
         self.__bindings.clear()
+
+    def _transform_subscription(
+        self, binding: GObject.Binding, subscription: str | None
+    ) -> tuple[str, str, str]:
+        match subscription:
+            case "both":
+                return (
+                    "lucide-arrow-right-left-symbolic",
+                    "success",
+                    _("Status is shared"),
+                )
+            case "to":
+                return (
+                    "lucide-arrow-right-symbolic",
+                    "warning",
+                    _("You don't share your status with this contact"),
+                )
+            case "from":
+                return (
+                    "lucide-arrow-left-symbolic",
+                    "accent",
+                    _("This contact does not share their status with you"),
+                )
+            case "none":
+                return ("lucide-x-symbolic", "error", _("Status is not shared"))
+            case _:
+                raise ValueError("Invalid value: %s" % subscription)
+
+    def _transform_ask(
+        self, binding: GObject.Binding, ask: str | None
+    ) -> tuple[str | None, str | None, str | None]:
+        match ask:
+            case None:
+                return (None, None, None)
+            case "subscribe":
+                return ("lucide-clock-symbolic", None, _("Request pending"))
+            case _:
+                raise ValueError("Invalid value: %s" % ask)
 
     def do_unroot(self) -> None:
         Gtk.Image.do_unroot(self)
@@ -725,18 +737,19 @@ class HeaderViewItem(Gtk.Label):
         self._group_data = ""
         self.__bindings: list[GObject.Binding] = []
 
-    @GObject.Property(type=str)
+    @GObject.Property(type=object)
     def group_data(self) -> str:  # type: ignore
         return self._group_data
 
     @group_data.setter
-    def group_data(self, value: str) -> None:
-        self._group_data = value or _("No group assigned")
+    def group_data(self, value: set[str]) -> None:
+        group = next(iter(value))
+        self._group_data = group or _("No group assigned")
         self.set_label(self._group_data)
 
     def bind(self, obj: RosterListItem) -> None:
         bind_spec = [
-            ("group", self, "group_data"),
+            ("groups", self, "group_data"),
         ]
 
         for source_prop, widget, target_prop in bind_spec:

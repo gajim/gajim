@@ -4,6 +4,7 @@
 
 from __future__ import annotations
 
+import typing
 from typing import Any
 from typing import NamedTuple
 
@@ -15,13 +16,16 @@ from collections import namedtuple
 
 from nbxmpp.protocol import JID
 from nbxmpp.structs import DiscoInfo
-from nbxmpp.structs import RosterItem
 
 from gajim.common import configpaths
 from gajim.common.storage.base import Encoder
 from gajim.common.storage.base import json_decoder
 from gajim.common.storage.base import SqliteStorage
 from gajim.common.storage.base import timeit
+
+if typing.TYPE_CHECKING:
+    from gajim.common.listmodel.roster import RosterListItem
+
 
 ContactCacheDictT = dict[tuple[str, JID], dict[str, Any]]
 
@@ -223,7 +227,7 @@ class CacheStorage(SqliteStorage):
         self._delayed_commit()
 
     @timeit
-    def store_roster(self, account: str, roster: dict[JID, RosterItem]) -> None:
+    def store_roster(self, account: str, roster: dict[JID, RosterListItem]) -> None:
         serialized = json.dumps(list(roster.values()), cls=Encoder)
 
         insert_sql = "INSERT INTO roster(account, roster) VALUES(?, ?)"
@@ -237,13 +241,13 @@ class CacheStorage(SqliteStorage):
         self._delayed_commit()
 
     @timeit
-    def load_roster(self, account: str) -> dict[JID, RosterItem] | None:
+    def load_roster(self, account: str) -> dict[JID, RosterListItem] | None:
         select_sql = "SELECT roster FROM roster WHERE account = ?"
         result = self._con.execute(select_sql, (account,)).fetchone()
         if result is None:
             return None
 
-        roster: dict[JID, RosterItem] = {}
+        roster: dict[JID, RosterListItem] = {}
         data = json.loads(result.roster, object_hook=json_decoder)
         for item in data:
             roster[item.jid] = item

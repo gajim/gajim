@@ -37,7 +37,6 @@ from nbxmpp.protocol import Iq
 from nbxmpp.protocol import JID
 from nbxmpp.structs import CommonError
 from nbxmpp.structs import DiscoInfo
-from nbxmpp.structs import RosterItem
 from sqlalchemy import event
 from sqlalchemy.engine import Engine
 from sqlalchemy.engine.interfaces import DBAPIConnection
@@ -51,6 +50,7 @@ from sqlalchemy.sql.expression import Executable
 
 from gajim.common.const import Draft
 from gajim.common.const import ValueMissingT
+from gajim.common.listmodel.roster import RosterListItem
 from gajim.common.util.version import python_version
 
 log = logging.getLogger("gajim.c.storage")
@@ -164,8 +164,8 @@ class Encoder(json.JSONEncoder):
         if isinstance(o, JID):
             return {"__type": "JID", "value": str(o)}
 
-        if isinstance(o, RosterItem):
-            dct = o.asdict()
+        if isinstance(o, RosterListItem):
+            dct = o.to_dict()
             dct["__type"] = "RosterItem"
             return dct
 
@@ -187,14 +187,7 @@ def json_decoder(dct: dict[str, Any]) -> Any:
         return datetime.fromisoformat(dct["value"])
 
     if type_ == "RosterItem":
-        return RosterItem(
-            jid=dct["jid"],
-            name=dct["name"],
-            ask=dct["ask"],
-            subscription=dct["subscription"],
-            approved=dct["approved"],
-            groups=set(dct["groups"]),
-        )
+        return RosterListItem.from_dict(dct)
 
     if type_ in ("Affiliation", "Role", "StatusCode"):
         return getattr(nbxmpp.const, type_)(dct["value"])
