@@ -15,6 +15,7 @@ import time
 from collections.abc import Iterable
 
 from gi.repository import Adw
+from gi.repository import Gdk
 from gi.repository import Gio
 from gi.repository import GLib
 from gi.repository import GObject
@@ -43,6 +44,7 @@ from gajim.common.util.user_strings import get_uf_affiliation
 from gajim.common.util.user_strings import get_uf_role
 
 from gajim.gtk.alert import ConfirmationAlertDialog
+from gajim.gtk.conversation.clamp import ConversationClamp
 from gajim.gtk.conversation.jump_to_end_button import JumpToEndButton
 from gajim.gtk.conversation.message_selection import MessageSelection
 from gajim.gtk.conversation.rows.widgets import MessageRowActions
@@ -71,6 +73,7 @@ class ChatControl(Gtk.Box, EventHelper, SignalManager):
     _conversation_box: Gtk.Box = Gtk.Template.Child()
     _toast_overlay: Adw.ToastOverlay = Gtk.Template.Child()
     _conv_view_overlay: Gtk.Overlay = Gtk.Template.Child()
+    _message_actions_clamp: ConversationClamp = Gtk.Template.Child()
     _roster: GroupchatRoster = Gtk.Template.Child()
 
     def __init__(self) -> None:
@@ -95,6 +98,11 @@ class ChatControl(Gtk.Box, EventHelper, SignalManager):
         )
         self._connect(self._scrolled_view, "request-history", self._request_history)
         self._conv_view_overlay.set_child(self._scrolled_view)
+        self._connect(
+            self._conv_view_overlay,
+            "get-child-position",
+            self._position_message_row_actions,
+        )
 
         self._groupchat_state = GroupchatState()
         self._conv_view_overlay.add_overlay(self._groupchat_state)
@@ -116,8 +124,25 @@ class ChatControl(Gtk.Box, EventHelper, SignalManager):
             "register-actions", ged.GUI1, self._on_register_actions
         )
 
+    def _position_message_row_actions(
+        self, overlay: Gtk.Overlay, child: Gtk.Widget, allocation: Gdk.Rectangle
+    ) -> bool:
+        if child is not self._message_row_actions:
+            return False
+
+        # Align the hover actions with the clamped message list inside the overlay.
+        bounds = self._scrolled_view.get_message_list_bounds(overlay)
+        if bounds is None:
+            return False
+
+        allocation.x = round(bounds.get_x())
+        allocation.y = 0
+        allocation.width = round(bounds.get_width())
+        allocation.height = self._scrolled_view.get_height()
+        return True
+
     def add_message_actions(self, message_actions: Gtk.Widget) -> None:
-        self._conversation_box.append(message_actions)
+        self._message_actions_clamp.set_child(message_actions)
 
     def show_toast(self, toast: Adw.Toast) -> bool:
         if not self._toast_overlay.get_mapped():

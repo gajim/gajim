@@ -24,6 +24,13 @@
                 </child>
               </object>
             </child>
+            <child>
+              <object class="ConversationClamp" id="_message_actions_clamp">
+                <style>
+                  <class name="message-actions-clamp"/>
+                </style>
+              </object>
+            </child>
           </object>
         </property>
         <property name="end-child">

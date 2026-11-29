@@ -497,6 +497,10 @@ button.flat.link { padding: 0; border: 0; }
 	padding: 0px 18px 6px 18px;
 }
 
+.clamped-message-list {
+    background-color: var(--view-bg-color);
+}
+
 /* SearchView */
 .search-view {
     padding: 13px 12px 12px 12px;
@@ -537,7 +541,23 @@ entry.field-missing {
 }
 
 /* MessageActionsBox */
-.message-actions-box { margin: 2px 13px 8px 8px; }
+.message-actions-clamp { margin: 2px 13px 8px 8px; }
+.message-input-card {
+    padding: 6px;
+    background-color: var(--window-bg-color);
+    color: var(--window-fg-color);
+    border-radius: 12px;
+    box-shadow: 0 0 0 1px rgb(0 0 6 / 3%),
+                0 1px 3px 1px rgb(0 0 6 / 7%),
+                0 2px 6px 2px rgb(0 0 6 / 3%);
+}
+@media (prefers-contrast: more) {
+    .message-input-card {
+        box-shadow: 0 0 0 1px var(--border-color),
+                    0 1px 3px 1px rgb(0 0 6 / 7%),
+                    0 2px 6px 2px rgb(0 0 6 / 3%);
+    }
+}
 /* The action box is wrapped in an AdwBreakpointBin, whose node is "widget" */
 .message-actions-box > box > box > button:not(:hover),
 .message-actions-box > box > box > menubutton > button:not(:hover),

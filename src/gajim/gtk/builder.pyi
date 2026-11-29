@@ -455,6 +455,7 @@ class MessageActionsBoxBuilder(Builder):
     edit_box: Gtk.Box
     edit_box_image: Gtk.Image
     cancel_correction_button: Gtk.Button
+    compact_breakpoint: Adw.Breakpoint
     action_box: Gtk.Box
     emoticons_button: Gtk.MenuButton
     formatting_button: Gtk.MenuButton

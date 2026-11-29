@@ -24,7 +24,6 @@ class _ACCOUNTDEFAULT:
 HAS_APP_DEFAULT = _DEFAULT()
 HAS_ACCOUNT_DEFAULT = _ACCOUNTDEFAULT()
 
-
 BoolSettings = Literal[
     "always_english_wikipedia",
     "always_english_wiktionary",
@@ -94,6 +93,7 @@ IntSettings = Literal[
     "audio_output_volume",
     "autoawaytime",
     "autoxatime",
+    "chat_clamp_width",
     "chat_handle_position",
     "dark_theme",
     "file_transfers_port",
@@ -162,6 +162,7 @@ APP_SETTINGS: dict[str, str | int | float | bool | list[Any]] = {
     "autoxa": True,
     "autoxa_message": "",
     "autoxatime": 15,
+    "chat_clamp_width": 1000,
     "chat_handle_position": 350,
     "chat_merge_consecutive_nickname": True,
     "check_for_update": True,
@@ -532,6 +533,9 @@ ADVANCED_SETTINGS = {
         ),
         "always_english_wikipedia": "",
         "always_english_wiktionary": "",
+        "chat_clamp_width": _(
+            "Maximum chat width in pixels. Set to 0 to disable the width limit."
+        ),
         "chat_merge_consecutive_nickname": _(
             "Show message meta data (avatar, nickname, timestamp) only once, "
             "if there are multiple messages from the same sender within a "

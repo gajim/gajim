@@ -9,7 +9,6 @@ from typing import Any
 import logging
 from collections import defaultdict
 
-from gi.repository import Adw
 from gi.repository import Gdk
 from gi.repository import Gio
 from gi.repository import GLib
@@ -171,25 +170,11 @@ class MessageActionsBox(Gtk.Grid, EventHelper, SignalManager):
             "message_actions_box", self, self._ui.action_box
         )
 
-        # Watch the width of the action area itself and not the window's, the
-        # room the buttons have also depends on the chat list and the
-        # participants list being shown. Set up last, the breakpoint moves the
-        # buttons around as soon as it applies.
-        self._ui.box.remove(self._ui.action_box)
-        breakpoint_bin = Adw.BreakpointBin(child=self._ui.action_box)
-        # AdwBreakpointBin ignores the size of its child, it needs to be told
-        # how far it may shrink. This is what the folded row needs.
-        breakpoint_bin.set_size_request(320, 24)
-        condition = Adw.BreakpointCondition.parse("max-width: 400sp")
-        assert condition is not None
-        compact_breakpoint = Adw.Breakpoint.new(condition)
-        compact_breakpoint.add_setter(
+        self._ui.compact_breakpoint.add_setter(
             self,
             "compact",
             GObject.Value(GObject.TYPE_BOOLEAN, True),
         )
-        breakpoint_bin.add_breakpoint(compact_breakpoint)
-        self._ui.box.append(breakpoint_bin)
 
         self.register_events(
             [
