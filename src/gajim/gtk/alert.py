@@ -88,7 +88,7 @@ class _BaseAlertDialog(Adw.AlertDialog, SignalManager):
         emit_responses: list[str] | None = None,
         extra_widget: ExtraWidgetT = None,
         callback: Callable[..., None] | None = None,
-        parent: Gtk.Window | None = None,
+        parent: Gtk.Widget | None = None,
     ) -> None:
         SignalManager.__init__(self)
 

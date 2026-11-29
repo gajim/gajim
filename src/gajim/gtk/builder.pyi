@@ -10,9 +10,6 @@ from gi.repository import Adw
 from gi.repository import Gtk
 from gi.repository import GtkSource
 
-from gajim.common.storage.archive.const import ChatDirection
-from gajim.gtk.dropdown import GajimDropDown
-
 class GajimBuilder:
     def __init__(
         self,
@@ -548,32 +545,7 @@ class RosterItemExchangeBuilder(Builder):
     cancel_button: Gtk.Button
     accept_button: Gtk.Button
 
-class SearchViewBuilder(Builder):
-    search_box: Gtk.Box
-    search_entry: Gtk.SearchEntry
-    search_button: Gtk.Button
-    pop_out_button: Gtk.Button
-    close_button: Gtk.Button
-    search_checkbutton: Gtk.CheckButton
-    search_filters_box: Gtk.Box
-    results_scrolled: Gtk.ScrolledWindow
-    results_listbox: Gtk.ListBox
-    status_page: Adw.StatusPage
-    filter_date_before_popover: Gtk.Popover
-    filter_date_before_calendar: Gtk.Calendar
-    filter_date_before_reset_button: Gtk.Button
-    filter_date_after_popover: Gtk.Popover
-    filter_date_after_calendar: Gtk.Calendar
-    filter_date_after_reset_button: Gtk.Button
-    search_filters_grid: Gtk.Grid
-    filter_from_desc_label: Gtk.Label
-    filter_from_dropdown: GajimDropDown[ChatDirection | None]
-    filter_from_entry: Gtk.Entry
-    search_all_from_checkbutton: Gtk.CheckButton
-    filter_before_button: Gtk.MenuButton
-    filter_after_button: Gtk.MenuButton
-    filter_before_label: Gtk.Label
-    filter_after_label: Gtk.Label
+class SearchResultBuilder(Builder):
     header_box: Gtk.Box
     header_name_label: Gtk.Label
     header_date_label: Gtk.Label
@@ -904,10 +876,10 @@ def get_builder(
 ) -> RosterItemExchangeBuilder: ...  # noqa
 @overload
 def get_builder(
-    file_name: Literal["search_view.ui"],
+    file_name: Literal["search_result.ui"],
     instance: Any = None,
     widgets: list[str] = ...,
-) -> SearchViewBuilder: ...  # noqa
+) -> SearchResultBuilder: ...  # noqa
 @overload
 def get_builder(
     file_name: Literal["service_discovery_window.ui"],

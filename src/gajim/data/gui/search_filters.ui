@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <template class="SearchFilters" parent="GtkExpander">
+    <property name="label" translatable="yes">Search Filters</property>
+    <property name="child">
+      <object class="GtkGrid">
+        <property name="margin-top">6</property>
+        <property name="row-spacing">6</property>
+        <property name="column-spacing">12</property>
+        <child>
+          <object class="GtkLabel" id="filter_from_desc_label">
+            <property name="visible">false</property>
+            <property name="halign">end</property>
+            <property name="label" translatable="yes">From</property>
+            <style>
+              <class name="dimmed"/>
+            </style>
+            <layout>
+              <property name="column">0</property>
+              <property name="row">0</property>
+            </layout>
+          </object>
+        </child>
+        <child>
+          <object class="GtkLabel">
+            <property name="halign">end</property>
+            <property name="label" translatable="yes">Before</property>
+            <style>
+              <class name="dimmed"/>
+            </style>
+            <layout>
+              <property name="column">0</property>
+              <property name="row">4</property>
+            </layout>
+          </object>
+        </child>
+        <child>
+          <object class="GtkLabel">
+            <property name="halign">end</property>
+            <property name="label" translatable="yes">After</property>
+            <style>
+              <class name="dimmed"/>
+            </style>
+            <layout>
+              <property name="column">0</property>
+              <property name="row">3</property>
+            </layout>
+          </object>
+        </child>
+        <child>
+          <object class="GajimDropDown" id="filter_from_dropdown">
+            <property name="visible">false</property>
+            <layout>
+              <property name="column">1</property>
+              <property name="row">0</property>
+              <property name="column-span">2</property>
+            </layout>
+          </object>
+        </child>
+        <child>
+          <object class="GtkEntry" id="filter_from_entry">
+            <property name="visible">false</property>
+            <property name="focusable">1</property>
+            <property name="placeholder-text" translatable="yes">Nick</property>
+            <layout>
+              <property name="column">1</property>
+              <property name="row">1</property>
+              <property name="column-span">2</property>
+            </layout>
+          </object>
+        </child>
+        <child>
+          <object class="GtkCheckButton" id="search_all_from_checkbutton">
+            <property name="visible">false</property>
+            <property name="label" translatable="yes">Search all messages</property>
+            <property name="focusable">1</property>
+            <property name="tooltip-text" translatable="yes">If checked the search text is ignored.</property>
+            <layout>
+              <property name="column">1</property>
+              <property name="row">2</property>
+              <property name="column-span">2</property>
+            </layout>
+          </object>
+        </child>
+        <child>
+          <object class="GtkMenuButton" id="filter_before_button">
+            <property name="focusable">1</property>
+            <property name="focus-on-click">0</property>
+            <property name="receives-default">1</property>
+            <property name="tooltip-text" translatable="yes">Set date…</property>
+            <property name="halign">end</property>
+            <property name="popover">
+              <object class="GtkPopover" id="filter_date_before_popover">
+                <property name="child">
+                  <object class="GtkBox">
+                    <property name="orientation">vertical</property>
+                    <property name="spacing">6</property>
+                    <child>
+                      <object class="GtkCalendar" id="filter_date_before_calendar">
+                        <property name="focusable">1</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkButton" id="filter_date_before_reset_button">
+                        <property name="label" translatable="yes">Reset</property>
+                        <property name="focusable">1</property>
+                        <property name="receives-default">1</property>
+                        <property name="halign">center</property>
+                      </object>
+                    </child>
+                    <style>
+                      <class name="p-6"/>
+                    </style>
+                  </object>
+                </property>
+              </object>
+            </property>
+            <child>
+              <object class="GtkImage">
+                <property name="icon-name">lucide-calendar-symbolic</property>
+              </object>
+            </child>
+            <layout>
+              <property name="column">2</property>
+              <property name="row">4</property>
+            </layout>
+          </object>
+        </child>
+        <child>
+          <object class="GtkMenuButton" id="filter_after_button">
+            <property name="focusable">1</property>
+            <property name="focus-on-click">0</property>
+            <property name="receives-default">1</property>
+            <property name="tooltip-text" translatable="yes">Set date…</property>
+            <property name="halign">end</property>
+            <property name="popover">
+              <object class="GtkPopover" id="filter_date_after_popover">
+                <property name="child">
+                  <object class="GtkBox">
+                    <property name="orientation">vertical</property>
+                    <property name="spacing">6</property>
+                    <child>
+                      <object class="GtkCalendar" id="filter_date_after_calendar">
+                        <property name="focusable">1</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkButton" id="filter_date_after_reset_button">
+                        <property name="label" translatable="yes">Reset</property>
+                        <property name="focusable">1</property>
+                        <property name="receives-default">1</property>
+                        <property name="halign">center</property>
+                      </object>
+                    </child>
+                    <style>
+                      <class name="p-6"/>
+                    </style>
+                  </object>
+                </property>
+              </object>
+            </property>
+            <child>
+              <object class="GtkImage">
+                <property name="icon-name">lucide-calendar-symbolic</property>
+              </object>
+            </child>
+            <layout>
+              <property name="column">2</property>
+              <property name="row">3</property>
+            </layout>
+          </object>
+        </child>
+        <child>
+          <object class="GtkLabel" id="filter_before_label">
+            <property name="halign">start</property>
+            <property name="hexpand">1</property>
+            <property name="label">-</property>
+            <property name="single-line-mode">1</property>
+            <layout>
+              <property name="column">1</property>
+              <property name="row">4</property>
+            </layout>
+          </object>
+        </child>
+        <child>
+          <object class="GtkLabel" id="filter_after_label">
+            <property name="halign">start</property>
+            <property name="hexpand">1</property>
+            <property name="label">-</property>
+            <property name="single-line-mode">1</property>
+            <layout>
+              <property name="column">1</property>
+              <property name="row">3</property>
+            </layout>
+          </object>
+        </child>
+      </object>
+    </property>
+  </template>
+</interface>
