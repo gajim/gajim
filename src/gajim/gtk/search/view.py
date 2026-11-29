@@ -84,6 +84,7 @@ class SearchView(Gtk.Box, SignalManager, EventHelper):
         self._jid: JID | None = None
         self._selected_contact: tuple[str | None, JID | None] = (None, None)
         self._results_iterator: Generator[Message, None, None] | None = None
+        self._show_result_chat_name = True
 
         self._search_params_changed = True
         self._last_search_string = ""
@@ -180,17 +181,22 @@ class SearchView(Gtk.Box, SignalManager, EventHelper):
     def _on_account_state(self, _event: Any) -> None:
         self._select_contact(*self._selected_contact, force=True)
 
-    @staticmethod
-    def _header_func(row: ResultRow, before: ResultRow | None) -> None:
-        if before is None:
-            row.set_header(RowHeader(row.account, row.remote_jid, row.timestamp))
+    def _header_func(self, row: ResultRow, before: ResultRow | None) -> None:
+        if (
+            before is None
+            or before.remote_jid != row.remote_jid
+            or before.local_timestamp.date() != row.local_timestamp.date()
+        ):
+            row.set_header(
+                RowHeader(
+                    row.account,
+                    row.remote_jid,
+                    row.timestamp,
+                    show_name=self._show_result_chat_name,
+                )
+            )
         else:
-            if before.remote_jid != row.remote_jid:
-                row.set_header(RowHeader(row.account, row.remote_jid, row.timestamp))
-            elif before.local_timestamp.date() != row.local_timestamp.date():
-                row.set_header(RowHeader(row.account, row.remote_jid, row.timestamp))
-            else:
-                row.set_header(None)
+            row.set_header(None)
 
     def _on_reset_clicked(self, _button: Gtk.Button) -> None:
         AlertDialog(
@@ -336,6 +342,7 @@ class SearchView(Gtk.Box, SignalManager, EventHelper):
             after=search_filter.after,
             direction=search_filter.direction,
         )
+        self._show_result_chat_name = jid is None
         self._show_results(results)
 
     def _show_results(self, results: Generator[Message, None, None]) -> None:

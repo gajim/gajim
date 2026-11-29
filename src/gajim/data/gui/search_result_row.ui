@@ -3,6 +3,7 @@
   <requires lib="gtk" version="4.0"/>
   <template class="SearchResultRow" parent="GtkListBoxRow">
     <style>
+      <class name="card"/>
       <class name="search-view-row"/>
       <class name="opacity-0"/>
     </style>
@@ -24,12 +25,12 @@
           </object>
         </child>
         <child>
-          <object class="GtkLabel" id="_time_label">
+          <object class="DateTimeLabel" id="_time_label">
             <property name="halign">end</property>
+            <property name="margin-start">0</property>
+            <property name="margin-end">0</property>
+            <property name="selectable">0</property>
             <property name="single-line-mode">1</property>
-            <style>
-              <class name="dimmed"/>
-            </style>
             <layout>
               <property name="column">2</property>
               <property name="row">0</property>

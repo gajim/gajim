@@ -512,13 +512,26 @@ calendar.search-calendar:not(.date-selected) > grid > label.day-number:selected 
 }
 
 .search-view {
-    padding: 13px 12px 12px 12px;
+    padding: 13px 0 12px;
     background-color: var(--view-bg-color);
 }
+.search-view > grid,
+.search-view > box,
+.search-view > expander-widget,
+.search-view > separator {
+    margin-left: 12px;
+    margin-right: 12px;
+}
 .search-view-row {
-    padding: 4px 3px 4px 6px;
+    padding: 10px;
     border-radius: 4px;
-    transition: opacity 500ms ease-in-out;
+    margin: 4px;
+}
+.search-view-row:hover:not(:active) {
+    background-color: color-mix(in srgb, var(--card-bg-color), var(--card-fg-color) 15%);
+}
+.search-view-row:hover > grid > label.dimmed {
+    opacity: 1;
 }
 .search-view-row-grid textview {
 	background: transparent;
@@ -531,10 +544,12 @@ calendar.search-calendar:not(.date-selected) > grid > label.day-number:selected 
     color: color-mix(in srgb, var(--window-fg-color) 50%, transparent);
 }
 .search-view-header {
-    padding: 12px 6px 6px 6px;
+    margin-top: 8px;
+    padding: 0 12px;
 }
 .search-view-header label {
     color: alpha(var(--view-fg-color), 0.7);
+    font-weight: bold;
 }
 searchentry.field-missing,
 entry.field-missing {

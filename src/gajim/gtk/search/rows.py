@@ -23,6 +23,7 @@ from gajim.common.storage.archive.const import MessageType
 from gajim.common.storage.archive.models import Message
 
 from gajim.gtk.conversation.message_widget import MessageWidget
+from gajim.gtk.conversation.rows.widgets import DateTimeLabel
 from gajim.gtk.util.misc import check_finalize
 from gajim.gtk.util.misc import get_ui_string
 
@@ -34,21 +35,23 @@ class RowHeader(Gtk.Box):
     _name_label: Gtk.Label = Gtk.Template.Child()
     _date_label: Gtk.Label = Gtk.Template.Child()
 
-    def __init__(self, account: str, jid: JID, timestamp: dt.datetime) -> None:
+    def __init__(
+        self, account: str, jid: JID, timestamp: dt.datetime, *, show_name: bool
+    ) -> None:
         Gtk.Box.__init__(self)
 
-        client = app.get_client(account)
-        contact = client.get_module("Contacts").get_contact(jid)
-        assert isinstance(
-            contact, BareContact | GroupchatContact | GroupchatParticipant
-        )
-        self._name_label.set_text(contact.name or "")
-
         local_timestamp = timestamp.astimezone()
-
         format_string = app.settings.get("time_format")
         if local_timestamp.date() <= dt.datetime.today().date():
-            format_string = app.settings.get("date_format")
+            format_string = "%a " + app.settings.get("date_format")
+        if show_name:
+            client = app.get_client(account)
+            contact = client.get_module("Contacts").get_contact(jid)
+            assert isinstance(
+                contact, BareContact | GroupchatContact | GroupchatParticipant
+            )
+            self._name_label.set_text(contact.name or "")
+        self._name_label.set_visible(show_name)
         self._date_label.set_text(local_timestamp.strftime(format_string))
 
 
@@ -58,7 +61,7 @@ class ResultRow(Gtk.ListBoxRow):
 
     _grid: Gtk.Grid = Gtk.Template.Child()
     _avatar: Gtk.Image = Gtk.Template.Child()
-    _time_label: Gtk.Label = Gtk.Template.Child()
+    _time_label: DateTimeLabel = Gtk.Template.Child()
     _name_label: Gtk.Label = Gtk.Template.Child()
 
     def __init__(self, message: Message) -> None:
@@ -99,8 +102,7 @@ class ResultRow(Gtk.ListBoxRow):
         self._avatar.set_pixel_size(AvatarSize.ROSTER)
         self._avatar.set_from_paintable(avatar)
 
-        format_string = app.settings.get("time_format")
-        self._time_label.set_text(self.local_timestamp.strftime(format_string))
+        self._time_label.set_timestamp(self.local_timestamp)
 
         text = message.text
         assert text is not None

@@ -137,6 +137,10 @@
               <object class="GtkScrolledWindow" id="results_scrolled">
                 <property name="vexpand">1</property>
                 <property name="focusable">1</property>
+                <property name="overlay-scrolling">0</property>
+                <style>
+                  <class name="scrollbar-style"/>
+                </style>
                 <property name="child">
                   <object class="GtkViewport">
                     <property name="child">
