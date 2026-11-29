@@ -40,6 +40,7 @@ from gajim.plugins.repository import PluginRepository
 
 from gajim.gtk.util.classes import SignalManager
 from gajim.gtk.util.misc import get_ui_string
+from gajim.gtk.widgets import AccountIdentifierBar
 
 if typing.TYPE_CHECKING:
     from gajim.gtk.activity_page import ActivityPage
@@ -490,7 +491,7 @@ class ActivityListItem(Generic[E], GObject.Object):
 class ActivityViewItem(Gtk.Grid, SignalManager):
     __gtype_name__ = "ActivityViewItem"
 
-    _account_identifier: Gtk.Box = Gtk.Template.Child()
+    _account_identifier: AccountIdentifierBar = Gtk.Template.Child()
     _avatar_image: Gtk.Image = Gtk.Template.Child()
     _activity_type_image: Gtk.Image = Gtk.Template.Child()
     _activity_title_label: Gtk.Label = Gtk.Template.Child()
@@ -503,7 +504,6 @@ class ActivityViewItem(Gtk.Grid, SignalManager):
 
         self._account = ""
         self._jid = None
-        self._account_css_class = ""
         self._read = False
         self.__bindings: list[GObject.Binding] = []
 
@@ -514,16 +514,7 @@ class ActivityViewItem(Gtk.Grid, SignalManager):
     @account.setter
     def account(self, account: str) -> None:
         self._account = account
-
-        if self._account_css_class:
-            self._account_identifier.remove_css_class(self._account_css_class)
-            self._account_css_class = ""
-
-        if not account:
-            return
-
-        self._account_css_class = app.css_config.get_dynamic_class(account)
-        self._account_identifier.add_css_class(self._account_css_class)
+        self._account_identifier.set_account(account or None)
 
     @GObject.Property(type=str)
     def jid(self) -> JID | None:  # type: ignore

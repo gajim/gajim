@@ -199,6 +199,24 @@ class AccountBadge(Gtk.Label):
         self.set_account(account)
 
 
+@Gtk.Template(string=get_ui_string("account_identifier_bar.ui"))
+class AccountIdentifierBar(Gtk.Box):
+    __gtype_name__ = "AccountIdentifierBar"
+
+    def __init__(self) -> None:
+        Gtk.Box.__init__(self)
+        self._account_css_class: str | None = None
+
+    def set_account(self, account: str | None) -> None:
+        if self._account_css_class is not None:
+            self.remove_css_class(self._account_css_class)
+            self._account_css_class = None
+
+        if account is not None:
+            self._account_css_class = app.css_config.get_dynamic_class(account)
+            self.add_css_class(self._account_css_class)
+
+
 class GdkRectangle(Gdk.Rectangle):
     def __init__(self, x: int, y: int, height: int = 1, width: int = 1) -> None:
         Gdk.Rectangle.__init__(self)

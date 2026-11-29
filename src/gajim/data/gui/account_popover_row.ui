@@ -6,11 +6,7 @@
     <property name="child">
       <object class="GtkBox">
         <child>
-          <object class="GtkBox" id="_color_bar">
-            <style>
-              <class name="account-identifier-bar"/>
-            </style>
-          </object>
+          <object class="AccountIdentifierBar" id="_color_bar"/>
         </child>
         <child>
           <object class="GtkImage" id="_avatar" />

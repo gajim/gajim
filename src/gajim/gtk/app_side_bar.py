@@ -27,6 +27,7 @@ from gajim.gtk.sidebar_listbox import SideBarListBox
 from gajim.gtk.sidebar_listbox import SideBarListBoxRow
 from gajim.gtk.status_selector import StatusSelectorPopover
 from gajim.gtk.util.misc import get_ui_string
+from gajim.gtk.widgets import AccountIdentifierBar
 from gajim.gtk.widgets import GajimPopover
 from gajim.gtk.workspace_listbox import WorkspaceListBox
 
@@ -319,7 +320,7 @@ class AccountPopover(Gtk.Popover):
 class AccountPopoverRow(Gtk.ListBoxRow):
     __gtype_name__ = "AccountPopoverRow"
 
-    _color_bar: Gtk.Box = Gtk.Template.Child()
+    _color_bar: AccountIdentifierBar = Gtk.Template.Child()
     _avatar: Gtk.Image = Gtk.Template.Child()
     _label: Gtk.Label = Gtk.Template.Child()
 
@@ -328,8 +329,7 @@ class AccountPopoverRow(Gtk.ListBoxRow):
 
         self._account = account
 
-        color_class = app.css_config.get_dynamic_class(account)
-        self._color_bar.add_css_class(color_class)
+        self._color_bar.set_account(account)
 
         label = app.settings.get_account_setting(account, "account_label")
         self._label.set_text(label)

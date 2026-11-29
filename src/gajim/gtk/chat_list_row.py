@@ -39,6 +39,7 @@ from gajim.common.util.user_strings import get_uf_relative_time
 from gajim.gtk.builder import get_builder
 from gajim.gtk.menus import get_chat_list_row_menu
 from gajim.gtk.util.classes import SignalManager
+from gajim.gtk.widgets import AccountIdentifierBar
 from gajim.gtk.widgets import GajimPopover
 
 
@@ -271,10 +272,11 @@ class ChatListRow(Gtk.ListBoxRow, SignalManager):
         self.update_time()
 
     def update_account_identifier(self) -> None:
-        account_class = app.css_config.get_dynamic_class(self.account)
-        self._ui.account_identifier.add_css_class(account_class)
+        account_identifier = self._ui.account_identifier
+        assert isinstance(account_identifier, AccountIdentifierBar)
+        account_identifier.set_account(self.account)
         show = len(app.settings.get_active_accounts()) > 1
-        self._ui.account_identifier.set_visible(show)
+        account_identifier.set_visible(show)
 
     def update_avatar(self) -> None:
         scale = self.get_scale_factor()

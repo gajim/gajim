@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <template class="BadgedContactLabel" parent="GtkBox">
+    <property name="halign">start</property>
+    <property name="spacing">6</property>
+    <child>
+      <object class="AccountIdentifierBar" id="_account_bar">
+        <property name="visible">0</property>
+        <property name="valign">center</property>
+        <property name="height-request">24</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkImage" id="_avatar_image">
+        <property name="visible">0</property>
+        <property name="valign">center</property>
+        <property name="pixel-size">24</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkLabel" id="_name_label">
+        <property name="ellipsize">end</property>
+        <property name="max-width-chars">24</property>
+      </object>
+    </child>
+  </template>
+</interface>
