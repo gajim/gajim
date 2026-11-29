@@ -263,7 +263,7 @@ class ChatControl(Gtk.Box, EventHelper, SignalManager):
         # will load the messages
         self._set_prepare_for_scroll = True
 
-    def scroll_to_date(self, date: dt.datetime) -> None:
+    def scroll_to_date(self, date: dt.date) -> None:
         if self._contact is None:
             log.warning("scroll_to_date() called without active contact")
             return

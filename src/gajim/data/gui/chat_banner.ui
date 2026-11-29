@@ -142,6 +142,17 @@
               </object>
             </child>
             <child>
+              <object class="GtkMenuButton" id="_history_button">
+                <property name="visible">false</property>
+                <property name="valign">center</property>
+                <property name="icon-name">lucide-calendar-search-symbolic</property>
+                <property name="tooltip-text" translatable="yes">Browse history by date</property>
+                <property name="popover">
+                  <object class="SearchCalendarPopover"/>
+                </property>
+              </object>
+            </child>
+            <child>
               <object class="GtkButton">
                 <property name="focusable">1</property>
                 <property name="receives-default">1</property>

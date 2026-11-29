@@ -24,7 +24,6 @@ from gajim.common import app
 from gajim.common import ged
 from gajim.common.client import Client
 from gajim.common.const import AvatarSize
-from gajim.common.const import Direction
 from gajim.common.ged import EventHelper
 from gajim.common.i18n import _
 from gajim.common.modules.contacts import BareContact
@@ -40,7 +39,6 @@ from gajim.gtk.conversation.message_widget import MessageWidget
 from gajim.gtk.dropdown import GajimDropDown
 from gajim.gtk.util.classes import SignalManager
 from gajim.gtk.util.misc import check_finalize
-from gajim.gtk.util.misc import convert_py_to_glib_datetime
 from gajim.gtk.util.misc import iterate_listbox_children
 
 log = logging.getLogger("gajim.gtk.search_view")
@@ -78,8 +76,6 @@ class SearchView(Gtk.Box, SignalManager, EventHelper):
 
         self._search_params_changed = True
         self._last_search_string = ""
-        self._first_date: dt.datetime | None = None
-        self._last_date: dt.datetime | None = None
 
         self._ui = get_builder("search_view.ui", ["search_box"])
         self._ui.results_listbox.set_header_func(self._header_func)
@@ -101,21 +97,6 @@ class SearchView(Gtk.Box, SignalManager, EventHelper):
             ]
         )
 
-        self._connect(self._ui.calendar, "day-selected", self._on_date_selected)
-        self._connect(self._ui.calendar, "notify::month", self._on_month_changed)
-        self._connect(self._ui.calendar, "notify::year", self._on_month_changed)
-
-        self._connect(
-            self._ui.calendar_button, "notify::active", self._on_calender_button_clicked
-        )
-        self._connect(
-            self._ui.first_day_button, "clicked", self._on_first_date_selected
-        )
-        self._connect(
-            self._ui.previous_day_button, "clicked", self._on_previous_date_selected
-        )
-        self._connect(self._ui.next_day_button, "clicked", self._on_next_date_selected)
-        self._connect(self._ui.last_day_button, "clicked", self._on_last_date_selected)
         self._connect(self._ui.close_button, "clicked", self._on_hide_clicked)
         self._connect(self._ui.pop_out_button, "clicked", self._on_pop_out_clicked)
         self._connect(self._ui.search_button, "clicked", self._on_search_button_clicked)
@@ -367,105 +348,6 @@ class SearchView(Gtk.Box, SignalManager, EventHelper):
 
         self._add_results()
 
-    def _on_calender_button_clicked(
-        self, menu_button: Gtk.MenuButton, *args: Any
-    ) -> None:
-        if menu_button.get_active():
-            self._update_calendar()
-
-    def _update_calendar(self) -> None:
-        assert self._jid is not None
-        assert self._account is not None
-
-        first_log = app.storage.archive.get_first_message_ts(self._account, self._jid)
-        if first_log is None:
-            return
-        self._first_date = first_log.astimezone()
-        last_log = app.storage.archive.get_last_message_ts(self._account, self._jid)
-        if last_log is None:
-            return
-        self._last_date = last_log.astimezone()
-
-        self._ui.calendar.select_day(convert_py_to_glib_datetime(self._last_date))
-        self._update_marks()
-
-    def _on_month_changed(self, _calendar: Gtk.Calendar, *args: Any) -> None:
-        self._update_marks()
-
-    def _on_year_changed(self, _calendar: Gtk.Calendar, *args: Any) -> None:
-        self._update_marks()
-
-    def _update_marks(self) -> None:
-        # Mark days with history in calendar
-        date_time = self._ui.calendar.get_date()
-        if date_time.get_year() < 1900:
-            new_date_time = GLib.DateTime.new_from_iso8601("1900-01-01T00:00:00Z")
-            assert new_date_time
-            self._ui.calendar.select_day(new_date_time)
-            return
-
-        self._ui.calendar.clear_marks()
-
-        assert self._jid is not None
-        assert self._account is not None
-
-        history_days = app.storage.archive.get_days_containing_messages(
-            self._account, self._jid, date_time.get_year(), date_time.get_month()
-        )
-        for day in history_days:
-            self._ui.calendar.mark_day(day)
-
-    def _on_date_selected(self, calendar: Gtk.Calendar) -> None:
-        date_time = calendar.get_date()
-        date = dt.datetime(*date_time.get_ymd())
-        app.window.get_control().scroll_to_date(date)
-
-    def _on_first_date_selected(self, _button: Gtk.Button) -> None:
-        assert self._first_date is not None
-        self._ui.calendar.select_day(convert_py_to_glib_datetime(self._first_date))
-
-    def _on_last_date_selected(self, _button: Gtk.Button) -> None:
-        assert self._last_date is not None
-        self._ui.calendar.select_day(convert_py_to_glib_datetime(self._last_date))
-
-    def _on_previous_date_selected(self, _button: Gtk.Button) -> None:
-        delta = dt.timedelta(days=-1)
-        assert self._first_date is not None
-        self._select_date(delta, self._first_date.date(), Direction.NEXT)
-
-    def _on_next_date_selected(self, _button: Gtk.Button) -> None:
-        delta = dt.timedelta(days=1)
-        assert self._last_date is not None
-        self._select_date(delta, self._last_date.date(), Direction.PREV)
-
-    def _select_date(
-        self, delta: dt.timedelta, end_date: dt.date, direction: Direction
-    ) -> None:
-        # Iterate through days until history entry found or
-        # supplied end_date (first_date/last_date) reached
-
-        g_datetime = self._ui.calendar.get_date()
-        date = dt.date(*g_datetime.get_ymd())
-
-        assert self._jid is not None
-        assert self._account is not None
-
-        day_has_messages = False
-        while not day_has_messages:
-            if direction == Direction.PREV:
-                if end_date <= date:
-                    return
-            else:
-                if end_date >= date:
-                    return
-
-            date = date + delta
-            if date == end_date:
-                break
-            day_has_messages = self._ui.calendar.get_day_is_marked(date.day)
-
-        self._ui.calendar.select_day(convert_py_to_glib_datetime(date))
-
     def _on_row_activated(self, _listbox: Gtk.ListBox, row: ResultRow) -> None:
         search_all = self._ui.search_checkbutton.get_active()
         self.emit("message-activated", row.account, row.message)
@@ -483,9 +365,6 @@ class SearchView(Gtk.Box, SignalManager, EventHelper):
         self._jid = jid
 
         self._search_filters.set_context(account, jid)
-        self._ui.calendar_button.set_sensitive(
-            account is not None and jid is not None
-        )
 
 
 class RowHeader(Gtk.Box):

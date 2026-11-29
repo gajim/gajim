@@ -262,6 +262,8 @@ def get_banner_narrow_menu(
     if not contact.is_pm_contact:
         menuitems.append((_("Share…"), "win.show-chat-share", None))
 
+    menuitems.append((_("Browse history by date"), "banner.browse-history", None))
+
     combined = GajimMenu.from_list(menuitems)
     combined.append_section(None, base_menu)
     return combined

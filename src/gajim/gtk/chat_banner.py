@@ -6,7 +6,11 @@ from __future__ import annotations
 
 from typing import Any
 
+import datetime as dt
+
+from gi.repository import Gio
 from gi.repository import GLib
+from gi.repository import GObject
 from gi.repository import Gtk
 
 from gajim.common import app
@@ -20,6 +24,7 @@ from gajim.common.events import BookmarksReceived
 from gajim.common.events import MessageReceived
 from gajim.common.ged import EventHelper
 from gajim.common.helpers import generate_qr_code
+from gajim.common.helpers import idle_add_once
 from gajim.common.i18n import _
 from gajim.common.modules.contacts import BareContact
 from gajim.common.modules.contacts import GroupchatContact
@@ -36,6 +41,7 @@ from gajim.gtk.menus import get_groupchat_menu
 from gajim.gtk.menus import get_private_chat_menu
 from gajim.gtk.menus import get_self_contact_menu
 from gajim.gtk.menus import get_singlechat_menu
+from gajim.gtk.search_calendar import SearchCalendarPopover
 from gajim.gtk.util.classes import SignalManager
 from gajim.gtk.util.misc import get_ui_string
 from gajim.gtk.widgets import AccountBadge
@@ -44,6 +50,13 @@ from gajim.gtk.widgets import AccountBadge
 @Gtk.Template(string=get_ui_string("chat_banner.ui"))
 class ChatBanner(Gtk.Box, EventHelper, SignalManager):
     __gtype_name__ = "ChatBanner"
+    __gsignals__ = {
+        "history-date-selected": (
+            GObject.SignalFlags.RUN_LAST,
+            None,
+            (GObject.TYPE_PYOBJECT, GObject.TYPE_PYOBJECT),
+        ),
+    }
 
     _share_popover: Gtk.Popover = Gtk.Template.Child()
     _share_instructions: Gtk.Label = Gtk.Template.Child()
@@ -57,6 +70,7 @@ class ChatBanner(Gtk.Box, EventHelper, SignalManager):
     _robot_image: Gtk.Image = Gtk.Template.Child()
     _description_label: Gtk.Label = Gtk.Template.Child()
     _additional_items_box: Gtk.Box = Gtk.Template.Child()
+    _history_button: Gtk.MenuButton = Gtk.Template.Child()
     _share_button_box: Gtk.Box = Gtk.Template.Child()
     _share_menu_button: Gtk.MenuButton = Gtk.Template.Child()
     _contact_info_button: Gtk.Button = Gtk.Template.Child()
@@ -74,6 +88,7 @@ class ChatBanner(Gtk.Box, EventHelper, SignalManager):
         self._client: types.Client | None = None
         self._contact: types.ChatContactT | None = None
         self._narrow = False
+        self._history_dialog_source: int | None = None
 
         self._last_message_from_phone: set[BareContact] = set()
 
@@ -92,11 +107,32 @@ class ChatBanner(Gtk.Box, EventHelper, SignalManager):
         )
         self._chat_menu_button.set_create_popup_func(self._set_chat_menu)
 
+        history_popover = self._history_button.get_popover()
+        assert isinstance(history_popover, SearchCalendarPopover)
+        self._history_popover: SearchCalendarPopover | None = history_popover
+        self._connect(
+            history_popover, "history-date-selected", self._on_history_date_selected
+        )
+
+        actions = Gio.SimpleActionGroup()
+        browse_history = Gio.SimpleAction.new("browse-history", None)
+        self._connect(browse_history, "activate", self._on_browse_history)
+        actions.add_action(browse_history)
+        self.insert_action_group("banner", actions)
+
     def clear(self) -> None:
+        self._cancel_history_dialog()
+        if self._history_popover is not None:
+            self._history_popover.set_contact(None)
+        self._history_button.set_visible(False)
         self._disconnect_signals()
         self.unregister_events()
 
     def switch_contact(self, contact: types.ChatContactT) -> None:
+        self._cancel_history_dialog()
+        if self._history_popover is not None:
+            self._history_popover.set_contact(contact)
+            self._history_button.set_visible(not self._narrow)
         self._disconnect_signals()
         self._client = app.get_client(contact.account)
         self._contact = contact
@@ -242,6 +278,10 @@ class ChatBanner(Gtk.Box, EventHelper, SignalManager):
         if self._narrow == narrow:
             return
         self._narrow = narrow
+        self._cancel_history_dialog()
+        if self._history_popover is not None:
+            self._history_popover.set_narrow(narrow)
+            self._history_button.set_visible(not narrow and self._contact is not None)
         self._share_button_box.set_visible(not narrow)
 
         # In narrow mode contact-info/share/invite buttons are
@@ -411,6 +451,30 @@ class ChatBanner(Gtk.Box, EventHelper, SignalManager):
     def _on_copy_jid_clicked(self, _button: Gtk.Button) -> None:
         GajimClipboard.get_default().set_text(self._get_share_uri())
         self._share_popover.popdown()
+
+    def _on_browse_history(
+        self, _action: Gio.SimpleAction, _parameter: GLib.Variant | None
+    ) -> None:
+        if self._history_dialog_source is None:
+            self._history_dialog_source = idle_add_once(self._present_history_dialog)
+
+    def _cancel_history_dialog(self) -> None:
+        if self._history_dialog_source is not None:
+            GLib.source_remove(self._history_dialog_source)
+            self._history_dialog_source = None
+
+    def _present_history_dialog(self) -> None:
+        self._history_dialog_source = None
+        if self._history_popover is not None and self.get_mapped():
+            dialog = self._history_popover.prepare_dialog()
+            if dialog is not None:
+                dialog.present_for(self)
+
+    def _on_history_date_selected(
+        self, _popover: SearchCalendarPopover, day: dt.date
+    ) -> None:
+        if self._contact is not None:
+            self.emit("history-date-selected", self._contact, day)
 
     def set_roster_open(self, roster_open: bool) -> None:
         icon = (

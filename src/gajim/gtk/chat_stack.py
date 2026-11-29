@@ -4,6 +4,7 @@
 
 from __future__ import annotations
 
+import datetime as dt
 import logging
 import sys
 import uuid
@@ -99,6 +100,9 @@ class ChatStack(Gtk.Stack, EventHelper, SignalManager):
             structs.StartChatParam().to_variant()
         )
         self._connect(self._activity_page, "page-shown", self._on_activity_page_shown)
+        self._connect(
+            self._chat_banner, "history-date-selected", self._on_history_date_selected
+        )
         self._connect(self._chat_function_page, "finish", self._on_function_finished)
         self._connect(self._chat_function_page, "message", self._on_function_message)
 
@@ -340,6 +344,12 @@ class ChatStack(Gtk.Stack, EventHelper, SignalManager):
     def _on_activity_page_shown(self, _activity_page: ActivityPage) -> None:
         self._show_page("activity")
         self.emit("activity-page-shown")
+
+    def _on_history_date_selected(
+        self, _banner: ChatBanner, contact: ChatContactT, day: dt.date
+    ) -> None:
+        if self._chat_control.get_contact() is contact:
+            self._chat_control.scroll_to_date(day)
 
     def _on_room_password_required(
         self, _contact: GroupchatContact, _signal_name: str
