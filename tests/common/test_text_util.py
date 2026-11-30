@@ -92,6 +92,7 @@ class Test(unittest.TestCase):
         escaped_rbracket = GLib.markup_escape_text(">")
 
         test_cases = [
+            ("", None, ""),
             ("Hello World", None, "Hello World"),
             ("Hello \n World", None, "Hello"),
             (" Hello \n World", None, "Hello"),

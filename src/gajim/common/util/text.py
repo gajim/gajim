@@ -62,11 +62,18 @@ def quote_text(text: str) -> str:
 
 
 def first_user_message_line(text: str, nickname: str | None) -> str:
+    if text == "":
+        return text
+
     is_me_message = text.startswith("/me ") and nickname is not None
     if is_me_message:
         text = text.replace("/me", f"* {nickname}", 1)
 
     lines = text.splitlines()
+    if not lines:
+        # Is not expected to happen but make sure we don't fail
+        return ""
+
     message = lines[0]
     for line in lines:
         if line.startswith("```"):
