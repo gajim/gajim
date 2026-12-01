@@ -150,18 +150,19 @@ class GajimClipboard(GObject.Object):
 
     @staticmethod
     def _get_content_type(formats: Gdk.ContentFormats) -> ClipboardContentType:
-        mime_types = formats.get_mime_types()
-        if not mime_types:
-            log.warning("Could not determine clipboard mime types")
-            return ClipboardContentType.NONE
-
-        if "image/png" in mime_types or "image/bmp" in mime_types:
-            return ClipboardContentType.IMAGE
-
-        if "text/uri-list" in mime_types:
+        # Files come first: a file copied in Finder is also offered as an
+        # image (its icon)
+        if formats.contain_gtype(Gdk.FileList):
             return ClipboardContentType.FILES
 
-        return ClipboardContentType.TEXT
+        if formats.contain_gtype(Gdk.Texture):
+            return ClipboardContentType.IMAGE
+
+        if formats.contain_gtype(str):
+            return ClipboardContentType.TEXT
+
+        log.info("No usable clipboard content")
+        return ClipboardContentType.NONE
 
     def request_text(self, callback: ClipboardCallback) -> ClipboardRequest:
         request = ClipboardRequest(callback)
@@ -170,15 +171,12 @@ class GajimClipboard(GObject.Object):
 
     def request_image(self, callback: ClipboardCallback) -> ClipboardRequest:
         request = ClipboardRequest(callback)
-        request.start_timeout(READ_IMAGE_TIMEOUT)
-        self._clipboard.read_texture_async(
-            request.cancellable, self._on_read_texture_finished, request
-        )
+        self._read_image(request)
         return request
 
     def request_files(self, callback: ClipboardCallback) -> ClipboardRequest:
-        # Returns local files, otherwise the text, e.g. for a link copied in
-        # Safari, which GTK also offers as a file list
+        # Returns local files. Otherwise falls back to an image or the text,
+        # as GTK also offers e.g. a link copied in Safari as a file list
         request = ClipboardRequest(callback)
         self._clipboard.read_value_async(
             Gdk.FileList,
@@ -197,6 +195,19 @@ class GajimClipboard(GObject.Object):
                 return self.request_files(callback)
             case _:
                 return self.request_text(callback)
+
+    def _read_image(self, request: ClipboardRequest) -> None:
+        request.start_timeout(READ_IMAGE_TIMEOUT)
+        self._clipboard.read_texture_async(
+            request.cancellable, self._on_read_texture_finished, request
+        )
+
+    def _read_fallback(self, request: ClipboardRequest) -> None:
+        # For a file list that doesn't contain local files
+        if self._clipboard.get_formats().contain_gtype(Gdk.Texture):
+            self._read_image(request)
+        else:
+            self._read_text(request, fallback=True)
 
     def _read_text(self, request: ClipboardRequest, fallback: bool) -> None:
         self._clipboard.read_text_async(
@@ -233,22 +244,22 @@ class GajimClipboard(GObject.Object):
         except GLib.Error as e:
             if request.is_done:
                 return
-            log.info("FileList read failed, trying text fallback: %s", e)
-            self._read_text(request, fallback=True)
+            log.info("FileList read failed, trying fallback: %s", e)
+            self._read_fallback(request)
             return
 
         if request.is_done:
             return
 
         if not isinstance(file_list, Gdk.FileList):
-            log.info("Unexpected type received %r, trying text fallback", file_list)
-            self._read_text(request, fallback=True)
+            log.info("Unexpected type received %r, trying fallback", file_list)
+            self._read_fallback(request)
             return
 
         files = file_list.get_files()
         if not files or not all(file.has_uri_scheme("file") for file in files):
-            log.info("Clipboard URIs are not local files, trying text fallback")
-            self._read_text(request, fallback=True)
+            log.info("Clipboard URIs are not local files, trying fallback")
+            self._read_fallback(request)
             return
 
         request.finish(files)
