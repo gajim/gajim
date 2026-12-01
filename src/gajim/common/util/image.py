@@ -515,16 +515,34 @@ _LOADERS = [
 ]
 
 
+def should_send_as_jpeg(png_size: int, jpeg_size: int) -> bool:
+    # Photos are much smaller as JPEG. Screenshots and graphics are often
+    # smaller as PNG, and would get JPEG artifacts.
+    return jpeg_size * 2 <= png_size
+
+
 def encode_image(
     data: bytes, width: int, height: int, stride: int
 ) -> tuple[bytes, str]:
     """Encodes 8-bit RGBA pixels (not premultiplied) for sending.
+
+    Images with transparency are encoded as PNG. Opaque images are encoded
+    as JPEG if that at least halves the size, otherwise as PNG.
 
     Runs in a worker thread, so it must not use GTK.
     """
     image = PIL.Image.frombuffer(
         "RGBA", (width, height), data, "raw", "RGBA", stride, 1
     )
-    output = BytesIO()
-    image.save(output, format="PNG")
-    return output.getvalue(), "image/png"
+
+    png = BytesIO()
+    image.save(png, format="PNG")
+    if image.getchannel("A").getextrema() != (255, 255):
+        return png.getvalue(), "image/png"
+
+    jpeg = BytesIO()
+    image.convert("RGB").save(jpeg, format="JPEG", quality=90)
+    if should_send_as_jpeg(png.tell(), jpeg.tell()):
+        return jpeg.getvalue(), "image/jpeg"
+
+    return png.getvalue(), "image/png"
