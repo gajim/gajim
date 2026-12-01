@@ -5,8 +5,12 @@
 from __future__ import annotations
 
 import logging
+import mimetypes
+import time
 import uuid
 from collections.abc import Callable
+from concurrent.futures import Future
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from enum import Enum
 from pathlib import Path
@@ -18,6 +22,7 @@ from gi.repository import GObject
 
 from gajim.common import configpaths
 from gajim.common.util.filesystem import write_file_async
+from gajim.common.util.image import encode_image
 
 log = logging.getLogger("gajim.gtk.clipboard")
 
@@ -25,6 +30,9 @@ log = logging.getLogger("gajim.gtk.clipboard")
 # clipboard reads: on X11, large images are transferred in chunks (INCR), and
 # if a chunk never arrives, the read never finishes.
 READ_IMAGE_TIMEOUT = 10
+
+# Encodes pasted images off the main thread, see _on_read_texture_finished()
+_executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="gajim-clipboard")
 
 
 class ClipboardContentType(Enum):
@@ -64,6 +72,7 @@ class ClipboardRequest:
         self._cancellable = Gio.Cancellable()
         self._timeout_id: int | None = None
         self._done = False
+        self._start = time.monotonic()
 
     @property
     def cancellable(self) -> Gio.Cancellable:
@@ -72,6 +81,9 @@ class ClipboardRequest:
     @property
     def is_done(self) -> bool:
         return self._done
+
+    def get_elapsed(self) -> float:
+        return time.monotonic() - self._start
 
     def cancel(self) -> None:
         if self._done:
@@ -292,33 +304,76 @@ class GajimClipboard(GObject.Object):
             request.finish(None)
             return
 
-        try:
-            image_bytes = texture.save_to_png_bytes().get_data()
-        except GLib.Error as e:
-            log.error("Error while trying to store pasted image: %s", e)
-            request.finish(None)
-            return
+        width, height = texture.get_width(), texture.get_height()
+        log.info(
+            "Read %sx%s image (%s) from the clipboard in %.2f s",
+            width,
+            height,
+            texture.get_format().value_nick,
+            request.get_elapsed(),
+        )
 
-        if not image_bytes:
+        # Downloading the pixels is fast, encoding them is not: encode in a
+        # thread, so the UI stays responsive
+        downloader = Gdk.TextureDownloader.new(texture)
+        downloader.set_format(Gdk.MemoryFormat.R8G8B8A8)
+        data, stride = downloader.download_bytes()
+        pixels = data.get_data()
+        if not pixels:
             log.error("Could not process pasted image")
             request.finish(None)
             return
 
-        image_path = configpaths.get_temp_dir() / f"{uuid.uuid4()}.png"
-        write_file_async(
-            image_path, image_bytes, self._on_image_saved, (request, image_path)
+        start = time.monotonic()
+        future = _executor.submit(encode_image, pixels, width, height, stride)
+        future.add_done_callback(
+            lambda future: GLib.idle_add(self._on_image_encoded, future, request, start)
         )
+
+    def _on_image_encoded(
+        self,
+        future: Future[tuple[bytes, str]],
+        request: ClipboardRequest,
+        start: float,
+    ) -> bool:
+        if request.is_done:
+            log.info("Ignoring encoded image of a paste that was given up")
+            return GLib.SOURCE_REMOVE
+
+        try:
+            image_bytes, mime_type = future.result()
+        except Exception as e:
+            log.error("Could not encode pasted image: %s", e)
+            request.finish(None)
+            return GLib.SOURCE_REMOVE
+
+        log.info(
+            "Encoded pasted image as %s (%s bytes) in %.2f s",
+            mime_type,
+            len(image_bytes),
+            time.monotonic() - start,
+        )
+
+        extension = mimetypes.guess_extension(mime_type) or ""
+        image_path = configpaths.get_temp_dir() / f"{uuid.uuid4()}{extension}"
+        write_file_async(
+            image_path,
+            image_bytes,
+            self._on_image_saved,
+            (request, image_path, mime_type),
+        )
+        return GLib.SOURCE_REMOVE
 
     @staticmethod
     def _on_image_saved(
         _successful: bool,
         error: GLib.Error | None,
-        data: tuple[ClipboardRequest, Path],
+        data: tuple[ClipboardRequest, Path, str],
     ) -> None:
-        request, image_path = data
+        request, image_path, mime_type = data
         if error is not None:
             log.error("Error while trying to store pasted image: %s", error.message)
             request.finish(None)
             return
 
-        request.finish(ClipboardImage(image_path, "image/png"))
+        request.finish(ClipboardImage(image_path, mime_type))

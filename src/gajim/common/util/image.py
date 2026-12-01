@@ -513,3 +513,18 @@ _LOADERS = [
     GlycinLoader(),
     PixbufLoader(),
 ]
+
+
+def encode_image(
+    data: bytes, width: int, height: int, stride: int
+) -> tuple[bytes, str]:
+    """Encodes 8-bit RGBA pixels (not premultiplied) for sending.
+
+    Runs in a worker thread, so it must not use GTK.
+    """
+    image = PIL.Image.frombuffer(
+        "RGBA", (width, height), data, "raw", "RGBA", stride, 1
+    )
+    output = BytesIO()
+    image.save(output, format="PNG")
+    return output.getvalue(), "image/png"
