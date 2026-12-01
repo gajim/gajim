@@ -72,7 +72,7 @@ class TaskManager:
             self._start_worker()
 
     def shutdown(self) -> None:
-        log.warning("Shutdown Task Manager")
+        log.info("Shutdown Task Manager")
         if self._timeout is not None:
             GLib.source_remove(self._timeout)
 
