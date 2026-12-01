@@ -7,9 +7,7 @@ from __future__ import annotations
 from typing import Any
 
 import logging
-import uuid
 from collections import defaultdict
-from pathlib import Path
 
 from gi.repository import Adw
 from gi.repository import Gdk
@@ -21,7 +19,6 @@ from nbxmpp.const import Chatstate
 from nbxmpp.modules.security_labels import SecurityLabel
 
 from gajim.common import app
-from gajim.common import configpaths
 from gajim.common import events
 from gajim.common import ged
 from gajim.common.client import Client
@@ -40,11 +37,17 @@ from gajim.common.open_graph_parser import OpenGraphData
 from gajim.common.storage.archive import models as mod
 from gajim.common.structs import ReplyData
 from gajim.common.types import ChatContactT
-from gajim.common.util.filesystem import write_file_async
 
 from gajim.gtk.alert import InformationAlertDialog
 from gajim.gtk.builder import get_builder
 from gajim.gtk.chat_state_indicator import ChatStateIndicator
+from gajim.gtk.clipboard import ClipboardContentType
+from gajim.gtk.clipboard import ClipboardError
+from gajim.gtk.clipboard import ClipboardErrorType
+from gajim.gtk.clipboard import ClipboardImage
+from gajim.gtk.clipboard import ClipboardRequest
+from gajim.gtk.clipboard import ClipboardResult
+from gajim.gtk.clipboard import GajimClipboard
 from gajim.gtk.emoji_chooser import EmojiChooser
 from gajim.gtk.menus import get_encryption_menu
 from gajim.gtk.menus import get_format_menu
@@ -60,9 +63,6 @@ from gajim.gtk.util.window import open_window
 from gajim.gtk.voice_message_recorder_widget import VoiceMessageRecorderButton
 
 log = logging.getLogger("gajim.gtk.messageactionsbox")
-
-# Seconds to wait for an image from the clipboard, see _on_paste_clipboard()
-PASTE_IMAGE_TIMEOUT = 10
 
 
 class MessageActionsBox(Gtk.Grid, EventHelper, SignalManager):
@@ -81,9 +81,8 @@ class MessageActionsBox(Gtk.Grid, EventHelper, SignalManager):
 
         self._client: Client | None = None
         self._contact: ChatContactT | None = None
-        # Pending clipboard image read, see _on_paste_clipboard()
-        self._paste_cancellable: Gio.Cancellable | None = None
-        self._paste_timeout_id: int | None = None
+        # Pending clipboard read, see _on_paste_clipboard()
+        self._paste_request: ClipboardRequest | None = None
         # XEP-0308 Message Correction
         self._correcting: dict[ChatContactT, str | None] = defaultdict(lambda: None)
         self._last_message_id: dict[ChatContactT, str | None] = {}
@@ -326,7 +325,7 @@ class MessageActionsBox(Gtk.Grid, EventHelper, SignalManager):
             self.toggle_message_correction()
 
     def switch_contact(self, contact: ChatContactT) -> None:
-        self._reset_image_paste()
+        self._cancel_paste()
 
         if self._client is not None:
             self._set_chatstate(False)
@@ -426,7 +425,7 @@ class MessageActionsBox(Gtk.Grid, EventHelper, SignalManager):
             self._store_draft()
             self._contact.disconnect_all_from_obj(self)
 
-        self._reset_image_paste()
+        self._cancel_paste()
         self._security_label_selector.clear()
 
         if self._wait_queue_resize is not None:
@@ -944,184 +943,55 @@ class MessageActionsBox(Gtk.Grid, EventHelper, SignalManager):
         return self._message_url_previews.get_open_graph_data()
 
     def _on_paste_clipboard(self, textview: MessageInputTextView) -> None:
-        clipboard = self.get_clipboard()
-        formats = clipboard.get_formats()
-        mime_types = formats.get_mime_types()
-
-        log.debug(
-            "Clipboard paste received, mime-types: %s, gtypes: %s",
-            mime_types,
-            formats.get_gtypes(),
-        )
-
-        if not mime_types:
-            log.warning("Could not determine clipboard mime types")
+        clipboard = GajimClipboard.get_default()
+        content_type = clipboard.get_content_type()
+        if content_type in (ClipboardContentType.NONE, ClipboardContentType.TEXT):
+            # Let the TextView paste the text itself
             return
 
-        if "image/png" in mime_types or "image/bmp" in mime_types:
-            textview.stop_emission_by_name("paste-clipboard")
-            self._reset_image_paste()
+        # Prevent the TextView from pasting, e.g. file URIs as text
+        textview.stop_emission_by_name("paste-clipboard")
+        self._cancel_paste()
+
+        if content_type == ClipboardContentType.IMAGE:
             self._ui.input_overlay.set_visible(True)
             self._ui.input_overlay_label.set_text(_("Processing image…"))
 
-            # GDK has no timeout for clipboard reads. On X11, large images are
-            # transferred in chunks (INCR), and if a chunk never arrives, the
-            # read never finishes and the "Processing image…" overlay stays.
-            # Give up after a timeout. The timeout resets the UI itself, as it
-            # is not guaranteed that the stalled read reacts to the cancellable.
-            cancellable = Gio.Cancellable()
-            self._paste_cancellable = cancellable
-            self._paste_timeout_id = GLib.timeout_add_seconds(
-                PASTE_IMAGE_TIMEOUT, self._on_paste_image_timeout
-            )
-            clipboard.read_texture_async(
-                cancellable, self._on_clipboard_read_texture_finished, cancellable
-            )
-            return
+        self._paste_request = clipboard.request_any(self._on_paste_finished)
 
-        if "text/uri-list" in mime_types:
-            # Prevent TextView from pasting the URIs as text:
-            textview.stop_emission_by_name("paste-clipboard")
-            clipboard.read_value_async(
-                Gdk.FileList, 0, None, self._on_clipboard_read_value_finished
-            )
-            return
-
-        log.info("Could not process clipboard mime type %s", mime_types)
-
-    def _reset_image_paste(self) -> None:
-        # Stops a pending clipboard image read and hides the overlay. Also
-        # called when switching chats, so the image isn't sent to another
-        # chat once the read finishes.
-        if self._paste_timeout_id is not None:
-            GLib.source_remove(self._paste_timeout_id)
-            self._paste_timeout_id = None
-
-        if self._paste_cancellable is not None:
-            self._paste_cancellable.cancel()
-            self._paste_cancellable = None
+    def _cancel_paste(self) -> None:
+        # Stops a pending paste and hides the overlay. Also called when
+        # switching chats, so the content isn't pasted into another chat once
+        # the read finishes.
+        if self._paste_request is not None:
+            self._paste_request.cancel()
+            self._paste_request = None
 
         self._ui.input_overlay.set_visible(False)
 
-    def _on_paste_image_timeout(self) -> bool:
-        self._paste_timeout_id = None
-        log.warning("Reading the image from the clipboard timed out")
-        self._reset_image_paste()
-        InformationAlertDialog(
-            _("Pasting Content Failed"),
-            _("The image could not be read from the clipboard."),
-        )
-        return GLib.SOURCE_REMOVE
-
-    def _on_clipboard_read_value_finished(
-        self,
-        clipboard: Gdk.Clipboard,
-        result: Gio.AsyncResult,
+    def _on_paste_finished(
+        self, result: ClipboardResult | None, error: ClipboardError | None
     ) -> None:
-        try:
-            file_list = clipboard.read_value_finish(result)
-        except Exception as e:
-            log.info("FileList read failed, trying text fallback: %s", e)
-            clipboard.read_text_async(None, self._on_clipboard_text_fallback_finished)
-            return
-
-        if file_list is None or not isinstance(file_list, Gdk.FileList):
-            log.info("Unexpected type received %r, trying text fallback", file_list)
-            clipboard.read_text_async(None, self._on_clipboard_text_fallback_finished)
-            return
-
-        files = file_list.get_files()
-        if not files or not all(file.has_uri_scheme("file") for file in files):
-            # Not local files, e.g. a link copied in Safari, which GTK also
-            # offers as a file list: paste it as text
-            log.info("Clipboard URIs are not local files, trying text fallback")
-            clipboard.read_text_async(None, self._on_clipboard_text_fallback_finished)
-            return
-
-        uris = [file.get_uri() for file in files]
-        app.window.activate_action("win.send-file", GLib.Variant("as", uris))
-
-    def _on_clipboard_text_fallback_finished(
-        self,
-        clipboard: Gdk.Clipboard,
-        result: Gio.AsyncResult,
-    ) -> None:
-        try:
-            text = clipboard.read_text_finish(result)
-        except Exception as e:
-            log.warning("Text fallback paste also failed: %s", e)
-            return
-
-        if text:
-            self._message_input.get_buffer().insert_at_cursor(text)
-
-    def _on_clipboard_read_texture_finished(
-        self,
-        clipboard: Gdk.Clipboard,
-        result: Gio.AsyncResult,
-        cancellable: Gio.Cancellable,
-    ) -> None:
-        if cancellable is not self._paste_cancellable:
-            # The read was given up (timeout or chat switch) and the UI was
-            # already reset: finish it to free its resources, then ignore it
-            try:
-                clipboard.read_texture_finish(result)
-            except GLib.Error:
-                pass
-            log.info("Ignoring clipboard image read that was given up")
-            return
-
-        # The read finished in time: the timeout must not fire while the
-        # image is being saved
-        if self._paste_timeout_id is not None:
-            GLib.source_remove(self._paste_timeout_id)
-            self._paste_timeout_id = None
-
-        try:
-            texture = clipboard.read_texture_finish(result)
-        except GLib.Error as e:
-            self._reset_image_paste()
-            InformationAlertDialog(_("Pasting Content Failed"), _("Error: %s") % e)
-            return
-
-        if texture is None:
-            log.info("No image pasted")
-            self._reset_image_paste()
-            return
-
-        temp_dir = configpaths.get_temp_dir()
-        image_path = temp_dir / f"{uuid.uuid4()}.png"
-
-        try:
-            image = texture.save_to_png_bytes()
-            image_bytes = image.get_data()
-            if not image_bytes:
-                log.error("Could not process pasted image")
-                self._reset_image_paste()
-                return
-
-        except GLib.Error as e:
-            log.error("Error while trying to store pasted image: %s", e)
-            self._reset_image_paste()
-            return
-
-        write_file_async(
-            image_path, image_bytes, self._on_paste_image_saved, image_path
-        )
-
-    def _on_paste_image_saved(
-        self, _successful: bool, error: GLib.Error | None, image_path: Path
-    ) -> None:
-        if self._paste_cancellable is None:
-            # The paste was given up (chat switch) while the image was saved
-            return
-
-        self._reset_image_paste()
+        self._paste_request = None
+        self._ui.input_overlay.set_visible(False)
 
         if error is not None:
-            log.error("Error while trying to store pasted image: %s", error.message)
+            if error.kind == ClipboardErrorType.TIMEOUT:
+                text = _("The image could not be read from the clipboard.")
+            else:
+                text = _("Error: %s") % error.message
+            InformationAlertDialog(_("Pasting Content Failed"), text)
             return
 
-        app.window.activate_action(
-            "win.send-file", GLib.Variant("as", [image_path.as_uri()])
-        )
+        if result is None:
+            return
+
+        if isinstance(result, str):
+            self._message_input.get_buffer().insert_at_cursor(result)
+            return
+
+        if isinstance(result, ClipboardImage):
+            uris = [result.path.as_uri()]
+        else:
+            uris = [file.get_uri() for file in result]
+        app.window.activate_action("win.send-file", GLib.Variant("as", uris))

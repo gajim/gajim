@@ -32,6 +32,9 @@ from gajim.common.styling import process
 from gajim.common.types import ChatContactT
 
 from gajim.gtk.alert import InformationAlertDialog
+from gajim.gtk.clipboard import ClipboardError
+from gajim.gtk.clipboard import ClipboardResult
+from gajim.gtk.clipboard import GajimClipboard
 from gajim.gtk.completion.commands import CommandsCompletionProvider
 from gajim.gtk.completion.contact import ContactProvider
 from gajim.gtk.completion.emoji import EmojiCompletionProvider
@@ -508,27 +511,32 @@ class MessageInputTextView(GtkSource.View, EventHelper):
         self.grab_focus()
 
     def _paste_as_quote(self) -> None:
-        clipboard = self.get_clipboard()
-        clipboard.read_text_async(
-            None, self._on_clipboard_read_text_finished, "input-paste-as-quote"
+        GajimClipboard.get_default().request_text(
+            lambda text, error: self._on_paste_text_finished(
+                text, error, "input-paste-as-quote"
+            )
         )
 
     def _paste_as_code_block(self) -> None:
-        clipboard = self.get_clipboard()
-        clipboard.read_text_async(
-            None, self._on_clipboard_read_text_finished, "input-paste-as-code-block"
+        GajimClipboard.get_default().request_text(
+            lambda text, error: self._on_paste_text_finished(
+                text, error, "input-paste-as-code-block"
+            )
         )
 
-    def _on_clipboard_read_text_finished(
-        self, clipboard: Gdk.Clipboard, result: Gio.AsyncResult, action_name: str
+    def _on_paste_text_finished(
+        self,
+        text: ClipboardResult | None,
+        error: ClipboardError | None,
+        action_name: str,
     ) -> None:
-        try:
-            text = clipboard.read_text_finish(result)
-        except Exception as e:
-            InformationAlertDialog(_("Pasting Content Failed"), _("Error: %s") % e)
+        if error is not None:
+            InformationAlertDialog(
+                _("Pasting Content Failed"), _("Error: %s") % error.message
+            )
             return
 
-        if text is None:
+        if not isinstance(text, str):
             log.info("No text pasted")
             return
 

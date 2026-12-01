@@ -44,6 +44,9 @@ from gajim.gtk.alert import InformationAlertDialog
 from gajim.gtk.chat_banner import ChatBanner
 from gajim.gtk.chat_function_page import ChatFunctionPage
 from gajim.gtk.chat_function_page import FunctionMode
+from gajim.gtk.clipboard import ClipboardError
+from gajim.gtk.clipboard import ClipboardResult
+from gajim.gtk.clipboard import GajimClipboard
 from gajim.gtk.control import ChatControl
 from gajim.gtk.message_actions_box import MessageActionsBox
 from gajim.gtk.message_input import MessageInputTextView
@@ -229,11 +232,9 @@ class ChatStack(Gtk.Stack, EventHelper, SignalManager):
 
     def show_chat(self, account: str, jid: JID) -> None:
         # Store (preserve) primary clipboard and restore it after switching
-        clipboard = self.get_primary_clipboard()
-        if clipboard.get_content() is not None:
-            clipboard.read_text_async(
-                None, self._on_primary_clipboard_read_text_finished
-            )
+        clipboard = GajimClipboard.get_primary()
+        if clipboard.has_local_content():
+            clipboard.request_text(self._on_primary_clipboard_text)
 
         self._last_quoted_id = None
 
@@ -316,24 +317,24 @@ class ChatStack(Gtk.Stack, EventHelper, SignalManager):
 
         app.plugin_manager.extension_point("switch_contact", self._current_contact)
 
-    def _on_primary_clipboard_read_text_finished(
+    def _on_primary_clipboard_text(
         self,
-        clipboard: Gdk.Clipboard,
-        result: Gio.AsyncResult,
+        text: ClipboardResult | None,
+        error: ClipboardError | None,
     ) -> None:
-        try:
-            text = clipboard.read_text_finish(result)
-        except Exception as e:
-            InformationAlertDialog(_("Pasting Content Failed"), _("Error: %s") % e)
+        if error is not None:
+            InformationAlertDialog(
+                _("Pasting Content Failed"), _("Error: %s") % error.message
+            )
             return
 
-        if text is None:
+        if not isinstance(text, str):
             log.info("No text pasted")
             return
 
         # Reset primary clipboard to what it was before switching chats,
         # otherwise it gets overridden.
-        clipboard.set(text)
+        GajimClipboard.get_primary().set_text(text)
 
     def show_activity_page(self, context_id: str | None = None) -> None:
         if not context_id:
