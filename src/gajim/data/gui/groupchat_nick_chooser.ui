@@ -3,7 +3,58 @@
   <requires lib="gtk" version="4.0"/>
   <template class="GroupChatNickChooser" parent="GtkMenuButton">
     <property name="receives-default">false</property>
-    <property name="popover">_popover</property>
+    <property name="popover">
+      <object class="GtkPopover" id="_popover">
+        <property name="default-widget">_apply_button</property>
+        <property name="child">
+          <object class="GtkBox">
+            <property name="orientation">vertical</property>
+            <property name="spacing">6</property>
+            <child>
+              <object class="GtkLabel">
+                <property name="label" translatable="yes">Join Group Chat as…</property>
+                <style>
+                  <class name="bold"/>
+                </style>
+              </object>
+            </child>
+            <child>
+              <object class="GtkBox">
+                <child>
+                  <object class="GtkEntry" id="_entry">
+                    <property name="focusable">1</property>
+                    <property name="tooltip_text" translatable="yes">Your Nickname</property>
+                    <property name="activates_default">1</property>
+                    <style>
+                      <class name="linked"/>
+                    </style>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkButton" id="_apply_button">
+                    <property name="focusable">1</property>
+                    <child>
+                      <object class="GtkImage">
+                        <property name="icon_name">lucide-check-symbolic</property>
+                      </object>
+                    </child>
+                    <style>
+                      <class name="suggested-action"/>
+                    </style>
+                  </object>
+                </child>
+                <style>
+                  <class name="linked"/>
+                </style>
+              </object>
+            </child>
+            <style>
+              <class name="p-6"/>
+            </style>
+          </object>
+        </property>
+      </object>
+    </property>
     <child>
       <object class="GtkBox">
         <property name="spacing">12</property>
@@ -16,58 +67,6 @@
         <child>
           <object class="GtkImage">
             <property name="icon_name">lucide-square-pen-symbolic</property>
-          </object>
-        </child>
-        <child>
-          <object class="GtkPopover" id="_popover">
-            <property name="default-widget">_apply_button</property>
-            <property name="child">
-              <object class="GtkBox">
-                <property name="orientation">vertical</property>
-                <property name="spacing">6</property>
-                <child>
-                  <object class="GtkLabel">
-                    <property name="label" translatable="yes">Join Group Chat as…</property>
-                    <style>
-                      <class name="bold"/>
-                    </style>
-                  </object>
-                </child>
-                <child>
-                  <object class="GtkBox">
-                    <child>
-                      <object class="GtkEntry" id="_entry">
-                        <property name="focusable">1</property>
-                        <property name="tooltip_text" translatable="yes">Your Nickname</property>
-                        <property name="activates_default">1</property>
-                        <style>
-                          <class name="linked"/>
-                        </style>
-                      </object>
-                    </child>
-                    <child>
-                      <object class="GtkButton" id="_apply_button">
-                        <property name="focusable">1</property>
-                        <child>
-                          <object class="GtkImage">
-                            <property name="icon_name">lucide-check-symbolic</property>
-                          </object>
-                        </child>
-                        <style>
-                          <class name="suggested-action"/>
-                        </style>
-                      </object>
-                    </child>
-                    <style>
-                      <class name="linked"/>
-                    </style>
-                  </object>
-                </child>
-                <style>
-                  <class name="p-6"/>
-                </style>
-              </object>
-            </property>
           </object>
         </child>
       </object>
