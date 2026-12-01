@@ -40,6 +40,7 @@ class ClipboardContentType(Enum):
     TEXT = "text"
     IMAGE = "image"
     FILES = "files"
+    UNSUPPORTED = "unsupported"
 
 
 class ClipboardErrorType(Enum):
@@ -173,7 +174,10 @@ class GajimClipboard(GObject.Object):
         if formats.contain_gtype(str):
             return ClipboardContentType.TEXT
 
-        log.info("No usable clipboard content")
+        if formats.get_mime_types() or formats.get_gtypes():
+            log.info("No usable clipboard content")
+            return ClipboardContentType.UNSUPPORTED
+
         return ClipboardContentType.NONE
 
     def request_text(self, callback: ClipboardCallback) -> ClipboardRequest:

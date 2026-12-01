@@ -953,11 +953,22 @@ class MessageActionsBox(Gtk.Grid, EventHelper, SignalManager):
         textview.stop_emission_by_name("paste-clipboard")
         self._cancel_paste()
 
+        if content_type == ClipboardContentType.UNSUPPORTED:
+            self._show_paste_failed()
+            return
+
         if content_type == ClipboardContentType.IMAGE:
             self._ui.input_overlay.set_visible(True)
             self._ui.input_overlay_label.set_text(_("Processing image…"))
 
         self._paste_request = clipboard.request_any(self._on_paste_finished)
+
+    @staticmethod
+    def _show_paste_failed() -> None:
+        InformationAlertDialog(
+            _("Pasting Content Failed"),
+            _("The content of the clipboard can't be pasted."),
+        )
 
     def _cancel_paste(self) -> None:
         # Stops a pending paste and hides the overlay. Also called when
@@ -984,6 +995,7 @@ class MessageActionsBox(Gtk.Grid, EventHelper, SignalManager):
             return
 
         if result is None:
+            self._show_paste_failed()
             return
 
         if isinstance(result, str):
