@@ -1293,6 +1293,20 @@ class ConversationView(Gtk.ScrolledWindow):
             row.set_merged(merge)
             return
 
+    def _check_next_row_for_merge(self, message: MessageRow) -> None:
+        # A correction gives the row its own header, so the next row may no
+        # longer be merged with it
+        index = message.get_index()
+        while True:
+            index += 1
+            row = self._list_box.get_row_at_index(index)
+            if isinstance(row, DisplayedRow):
+                continue
+
+            if isinstance(row, MessageRow):
+                self._check_for_merge(row)
+            return
+
     def _on_message_row_state_flags_changed(
         self, row: MessageRow, previous_flags: Gtk.StateFlags
     ) -> None:
@@ -1538,6 +1552,7 @@ class ConversationView(Gtk.ScrolledWindow):
             self._stanza_id_row_map[event.message.stanza_id] = message_row
 
         message_row.update_corrections()
+        self._check_next_row_for_merge(message_row)
 
     def update_retractions(self, retraction_id: str) -> None:
         if isinstance(self._contact, GroupchatContact):

@@ -133,6 +133,10 @@ class MessageRow(BaseRow):
         return self._merged
 
     @property
+    def is_corrected(self) -> bool:
+        return self._message.correction_id is not None
+
+    @property
     def has_mention(self) -> bool:
         return self._mention_indicator.get_visible()
 
@@ -403,7 +407,9 @@ class MessageRow(BaseRow):
             return False
         if message.direction != self.direction:
             return False
-        if self._message.correction_id is not None:
+        if self.is_corrected or message.is_corrected:
+            # The correction icon is in the row header, so a corrected
+            # message always gets its own header
             return False
         if not self.is_same_sender(message):
             return False
