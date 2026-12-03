@@ -19,6 +19,8 @@ from gajim.common.i18n import _
 from gajim.common.i18n import ngettext
 from gajim.common.i18n import p_
 
+RELATIVE_TIME_MAX_AGE = dt.timedelta(days=7)
+
 
 def format_idle_time(idle_time: dt.datetime) -> str:
     now = dt.datetime.now(dt.UTC)
@@ -177,7 +179,7 @@ def get_uf_relative_time(date_time: dt.datetime, now: dt.datetime | None = None)
     if date_time.date() == yesterday:
         return _("Yesterday")
 
-    if timespan < dt.timedelta(days=7):  # this week
+    if timespan < RELATIVE_TIME_MAX_AGE:  # this week
         return date_time.strftime("%a")  # weekday
 
     if timespan < dt.timedelta(days=365):  # this year

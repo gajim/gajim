@@ -390,6 +390,7 @@ class ReactionUpdated(ApplicationEvent):
     jid: JID
     id: str
     direction: ChatDirection
+    timestamp: datetime.datetime
     occupant: mod.Occupant | None
     emojis: set[str] | None
     message: mod.Message | None

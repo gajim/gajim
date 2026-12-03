@@ -34,6 +34,7 @@ from gajim.common.storage.archive.const import MessageType
 from gajim.common.util.datetime import utc_now
 from gajim.common.util.muc import get_groupchat_name
 from gajim.common.util.user_strings import get_uf_relative_time
+from gajim.common.util.user_strings import RELATIVE_TIME_MAX_AGE
 from gajim.plugins.manifest import PluginManifest
 from gajim.plugins.repository import PluginRepository
 
@@ -77,6 +78,7 @@ class ActivityListView(Gtk.ListView, SignalManager, EventHelper):
         self._model: Gio.ListStore[ActivityListItem[Any]] = Gio.ListStore(
             item_type=ActivityListItem
         )
+        self._items_with_relative_time: set[ActivityListItem[Any]] = set()
 
         factory = Gtk.SignalListItemFactory()
         self._connect(factory, "setup", self._on_factory_setup)
@@ -152,6 +154,7 @@ class ActivityListView(Gtk.ListView, SignalManager, EventHelper):
         app.plugin_repository.disconnect_all_from_obj(self)
 
         GLib.source_remove(self._timer_id)
+        self._items_with_relative_time.clear()
         app.check_finalize(self._model)
         app.check_finalize(self._filter_model)
         app.check_finalize(self._selection_model)
@@ -211,6 +214,9 @@ class ActivityListView(Gtk.ListView, SignalManager, EventHelper):
         if item.unique:
             self._remove_same_items(item)
 
+        if utc_now() - item.timestamp < RELATIVE_TIME_MAX_AGE:
+            self._items_with_relative_time.add(item)
+
         if prepend:
             self._model.insert(0, item)
         else:
@@ -230,7 +236,7 @@ class ActivityListView(Gtk.ListView, SignalManager, EventHelper):
             ):
                 if not old_item.read:
                     self._decrease_unread_count()
-                self._model.remove(i)
+                self._remove_at(i, old_item)
 
     def remove_by_type(
         self, item_type: type[ActivityListItemT], account: str | None = None
@@ -251,26 +257,27 @@ class ActivityListView(Gtk.ListView, SignalManager, EventHelper):
 
                 if not item.read:
                     self._decrease_unread_count()
-                self._model.remove(i)
+                self._remove_at(i, item)
 
     def _remove(self, item: ActivityListItemT) -> None:
         found, position = self._model.find(item)
         if not found:
             return
 
-        self._model.remove(position)
+        self._remove_at(position, item)
         if not item.read:
             self._decrease_unread_count()
 
-    def _update_time(self) -> bool:
-        now = utc_now()
-        for item in self._model:
-            delta = now - item.timestamp
-            if delta > dt.timedelta(days=8):
-                # Items older than 8 days show an absolute timestamp
-                # so updating makes no sense anymore
-                break
+    def _remove_at(self, position: int, item: ActivityListItem[Any]) -> None:
+        self._items_with_relative_time.discard(item)
+        self._model.remove(position)
 
+    def _update_time(self) -> bool:
+        cutoff = utc_now() - RELATIVE_TIME_MAX_AGE
+        for item in self._items_with_relative_time.copy():
+            if item.timestamp <= cutoff:
+                self._items_with_relative_time.discard(item)
+            # Refresh once at the cutoff so the weekday becomes an absolute date.
             item.update_time()
 
         return GLib.SOURCE_CONTINUE
@@ -390,7 +397,7 @@ class ActivityListView(Gtk.ListView, SignalManager, EventHelper):
         for pos in range(count - 1, -1, -1):
             item = cast(ActivityListItem[Any], self._model.get_item(pos))
             if item.account == event.account:
-                self._model.remove(pos)
+                self._remove_at(pos, item)
 
     def _on_timezone_changed(self, event: events.TimezoneChanged) -> None:
         self._add(TimezoneChanged.from_event(event))
@@ -915,7 +922,7 @@ class Reaction(ActivityListItem[events.ReactionUpdated]):
             activity_type_icon="lucide-reply-symbolic",
             avatar=texture,
             title=title,
-            timestamp=utc_now(),
+            timestamp=event.timestamp,
             subject=subject,
             read=read,
             event=event,
