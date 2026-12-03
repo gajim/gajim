@@ -4,9 +4,11 @@
 
 from __future__ import annotations
 
+import sys
 from enum import Enum
 from pathlib import Path
 
+from gi.repository import GLib
 from gi.repository import GObject
 from gi.repository import Gtk
 from gi.repository import Pango
@@ -126,6 +128,16 @@ class ChatFunctionPage(Gtk.Box, SignalManager):
 
         self.append(button_box)
 
+        paste_trigger = "<Meta>v" if sys.platform == "darwin" else "<Primary>v"
+        shortcut_controller = Gtk.ShortcutController()
+        shortcut_controller.add_shortcut(
+            Gtk.Shortcut.new(
+                Gtk.ShortcutTrigger.parse_string(paste_trigger),
+                Gtk.CallbackAction.new(self._on_paste_shortcut),
+            )
+        )
+        self.add_controller(shortcut_controller)
+
     def do_unroot(self) -> None:
         self._reset()
         self._disconnect_all()
@@ -134,6 +146,20 @@ class ChatFunctionPage(Gtk.Box, SignalManager):
 
     def reset(self) -> None:
         self._reset()
+
+    @staticmethod
+    def _on_paste_shortcut(widget: Gtk.Widget, _args: GLib.Variant | None) -> bool:
+        # Static, so the shortcut holds no reference to the page. When the
+        # page opens, the focus is on its confirm button, so the shortcut is
+        # on the page rather than on the FileTransferSelector.
+        assert isinstance(widget, ChatFunctionPage)
+        if widget._mode != FunctionMode.SEND_FILE:
+            return False
+
+        if not isinstance(widget._widget, FileTransferSelector):
+            return False
+
+        return widget._widget.paste_clipboard()
 
     def process_escape(self) -> None:
         close_control = self._mode in (
@@ -204,6 +230,9 @@ class ChatFunctionPage(Gtk.Box, SignalManager):
             self._connect(self._widget, "changed", self._on_ready)
             if files is not None:
                 self._widget.add_files(files)
+            else:
+                # Focus the page, so pasting works right away
+                self._widget.grab_focus()
 
         elif mode == FunctionMode.CHANGE_NICKNAME:
             self._confirm_button.set_label(_("Change"))

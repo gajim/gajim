@@ -28,7 +28,15 @@ from gajim.common.util.preview import get_icon_for_mime_type
 from gajim.common.util.preview import guess_mime_type
 from gajim.common.util.uri import get_file_path_from_uri
 
+from gajim.gtk.alert import InformationAlertDialog
 from gajim.gtk.builder import get_builder
+from gajim.gtk.clipboard import ClipboardContentType
+from gajim.gtk.clipboard import ClipboardError
+from gajim.gtk.clipboard import ClipboardErrorType
+from gajim.gtk.clipboard import ClipboardImage
+from gajim.gtk.clipboard import ClipboardRequest
+from gajim.gtk.clipboard import ClipboardResult
+from gajim.gtk.clipboard import GajimClipboard
 from gajim.gtk.filechoosers import FileChooserButton
 from gajim.gtk.resource_selector import ResourceSelector
 from gajim.gtk.util.classes import SignalManager
@@ -98,11 +106,18 @@ class FileTransferSelector(Gtk.Box, SignalManager):
         self._connect(drop_target, "drop", self._on_file_drop)
         self.add_controller(drop_target)
 
+        # Pending clipboard read, see paste_clipboard()
+        self._paste_request: ClipboardRequest | None = None
+
     def do_unroot(self) -> None:
+        self._cancel_paste()
         Gtk.Box.do_unroot(self)
         self._disconnect_all()
         del self._file_chooser_button
         app.check_finalize(self)
+
+    def do_grab_focus(self) -> bool:
+        return self._file_chooser_button.grab_focus()
 
     def _is_over_max_http_file_size(self, path: Path) -> bool:
         if self._max_http_file_size is None:
@@ -218,6 +233,57 @@ class FileTransferSelector(Gtk.Box, SignalManager):
 
         self.add_files([file.get_uri() for file in files])
         return True
+
+    def paste_clipboard(self) -> bool:
+        # Adds pasted files or images to the list. Returns False if the
+        # clipboard has nothing to add, so the key press can be handled
+        # elsewhere.
+        clipboard = GajimClipboard.get_default()
+        content_type = clipboard.get_content_type()
+        if content_type in (ClipboardContentType.NONE, ClipboardContentType.TEXT):
+            return False
+
+        if content_type == ClipboardContentType.UNSUPPORTED:
+            self._show_paste_failed()
+            return True
+
+        self._cancel_paste()
+        self._paste_request = clipboard.request_any(self._on_paste_finished)
+        return True
+
+    def _cancel_paste(self) -> None:
+        if self._paste_request is not None:
+            self._paste_request.cancel()
+            self._paste_request = None
+
+    def _on_paste_finished(
+        self, result: ClipboardResult | None, error: ClipboardError | None
+    ) -> None:
+        self._paste_request = None
+
+        if error is not None:
+            if error.kind == ClipboardErrorType.TIMEOUT:
+                text = _("The image could not be read from the clipboard.")
+            else:
+                text = _("Error: %s") % error.message
+            InformationAlertDialog(_("Pasting Content Failed"), text)
+            return
+
+        if isinstance(result, ClipboardImage):
+            self.add_files([result.path.as_uri()])
+        elif isinstance(result, list):
+            self.add_files([file.get_uri() for file in result])
+        elif isinstance(result, str):
+            log.info("Ignoring text pasted into the file list")
+        else:
+            self._show_paste_failed()
+
+    @staticmethod
+    def _show_paste_failed() -> None:
+        InformationAlertDialog(
+            _("Pasting Content Failed"),
+            _("The content of the clipboard can't be pasted."),
+        )
 
     def _on_files_changed(self) -> None:
         file_paths = self._get_file_paths()
