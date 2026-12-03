@@ -17,6 +17,7 @@ from gi.repository import Gtk
 from nbxmpp.protocol import JID
 
 from gajim.common import app
+from gajim.common import configpaths
 from gajim.common import types
 from gajim.common.const import Display
 from gajim.common.i18n import _
@@ -192,7 +193,10 @@ class FileTransferSelector(Gtk.Box, SignalManager):
             row = FileRow(path, size_warning, jingle_warning)
             self._connect(row, "removed", self._on_row_removed)
             self._ui.listbox.append(row)
-            app.settings.set("last_send_dir", str(path.parent))
+            if not path.is_relative_to(configpaths.get_temp_dir()):
+                # Pasted images are stored in the temp folder, which should
+                # not be offered when choosing files
+                app.settings.set("last_send_dir", str(path.parent))
 
         self._on_files_changed()
 
