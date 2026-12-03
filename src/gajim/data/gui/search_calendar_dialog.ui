@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <template class="SearchCalendarDialog" parent="AdwDialog">
+    <property name="title" translatable="yes">Browse history by date</property>
+    <property name="presentation-mode">floating</property>
+    <property name="child">
+      <object class="AdwToolbarView" id="_toolbar">
+        <child type="top">
+          <object class="AdwHeaderBar"/>
+        </child>
+      </object>
+    </property>
+  </template>
+</interface>

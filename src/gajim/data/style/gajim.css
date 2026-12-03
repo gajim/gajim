@@ -502,6 +502,15 @@ button.flat.link { padding: 0; border: 0; }
 }
 
 /* SearchView */
+calendar.search-calendar:not(:focus) > grid > label:focus {
+    outline-color: transparent;
+}
+
+calendar.search-calendar:not(.date-selected) > grid > label.day-number:selected {
+    background-color: transparent;
+    color: var(--view-fg-color);
+}
+
 .search-view {
     padding: 13px 12px 12px 12px;
     background-color: var(--view-bg-color);
