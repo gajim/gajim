@@ -68,6 +68,7 @@ class ChatStack(Gtk.Stack, EventHelper, SignalManager):
     __gtype_name__ = "ChatStack"
 
     __gsignals__ = {
+        "activity-page-shown": (GObject.SignalFlags.RUN_LAST, None, ()),
         "content-changed": (GObject.SignalFlags.RUN_LAST, None, ()),
     }
 
@@ -327,6 +328,7 @@ class ChatStack(Gtk.Stack, EventHelper, SignalManager):
 
     def _on_activity_page_shown(self, _activity_page: ActivityPage) -> None:
         self._show_page("activity")
+        self.emit("activity-page-shown")
 
     def _on_room_password_required(
         self, _contact: GroupchatContact, _signal_name: str

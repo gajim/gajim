@@ -71,7 +71,6 @@ class ChatPage(Gtk.Paned):
 
         activity_page = self._chat_stack.get_child_by_name("activity")
         assert isinstance(activity_page, ActivityPage)
-        activity_page.connect("page-shown", self._on_activity_page_shown)
         self._activity_list.set_search_entry(search_entry)
         self._activity_list.set_page(activity_page)
 
@@ -128,9 +127,6 @@ class ChatPage(Gtk.Paned):
     ) -> None:
         search_entry = self._chat_list_header.get_search_entry()
         search_entry.grab_focus()
-
-    def _on_activity_page_shown(self, _activity_page: ActivityPage) -> None:
-        app.window.layout.show_chat_stack()
 
     def _mark_all_activities_as_read(
         self, _action: Gio.SimpleAction, _param: Literal[None]
