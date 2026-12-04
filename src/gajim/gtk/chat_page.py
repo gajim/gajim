@@ -114,8 +114,6 @@ class ChatPage(Gtk.Paned):
     ) -> None:
         self._chat_stack.show_chat(account, jid)
 
-        app.window.layout.show_chat_stack()
-
         self._chat_stack.search_view.set_context(account, jid)
 
         self.emit("chat-selected", workspace_id, account, jid)
