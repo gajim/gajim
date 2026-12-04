@@ -249,6 +249,10 @@ class MainWindowLayout(SignalManager):
         self._connect(self._focus_action, "notify::state", self._on_focus_mode_changed)
         window.add_action(self._focus_action)
 
+        toggle_roster = Gio.SimpleAction.new("toggle-roster", None)
+        self._connect(toggle_roster, "activate", self.toggle_roster)
+        window.add_action(toggle_roster)
+
         if sys.platform not in ("win32", "darwin"):
             header_action = app.settings.create_action("show_header_bar")
             self._connect(header_action, "notify::state", self._update_header_bar)
