@@ -81,7 +81,6 @@ class ChatPage(Gtk.Paned):
         actions = [
             ("focus-search", None, self._on_focus_search),
             ("remove-chat", "as", self._remove_chat),
-            ("search-history", None, self._on_search_history),
             ("mark-all-activities-as-read", None, self._mark_all_activities_as_read),
         ]
 
@@ -134,11 +133,6 @@ class ChatPage(Gtk.Paned):
 
     def _on_activity_page_shown(self, _activity_page: ActivityPage) -> None:
         app.window.layout.show_chat_stack()
-
-    def _on_search_history(
-        self, _action: Gio.SimpleAction, _param: Literal[None]
-    ) -> None:
-        app.window.layout.show_search()
 
     def _mark_all_activities_as_read(
         self, _action: Gio.SimpleAction, _param: Literal[None]

@@ -223,6 +223,7 @@ MAIN_WIN_ACTIONS = [
     ("quote-prev", None, True),
     ("reply", "u", True),
     ("jump-to-message", "au", True),
+    ("search-history", None, True),
     ("send-file-httpupload", "as", False),
     # ('send-file-jingle', 'as', False),
     ("send-file", "as", False),

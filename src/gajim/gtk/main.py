@@ -435,6 +435,7 @@ class MainWindow(Adw.ApplicationWindow, EventHelper):  # ty: ignore[invalid-meth
             ("change-nickname", self._on_action),
             ("change-subject", self._on_action),
             ("escape", self._on_action),
+            ("search-history", self._on_search_history),
             ("close-chat", self._on_action),
             ("restore-chat", self._on_action),
             ("switch-next-chat", self._on_action),
@@ -805,6 +806,11 @@ class MainWindow(Adw.ApplicationWindow, EventHelper):  # ty: ignore[invalid-meth
 
     def _on_clipboard_text_set(self, _gajim_clipboard: GajimClipboard) -> None:
         self.show_toast(Adw.Toast(title=_("Copied to clipboard"), timeout=3))
+
+    def _on_search_history(
+        self, _action: Gio.SimpleAction, _parameter: GLib.Variant | None
+    ) -> None:
+        self.layout.show_search()
 
     def _on_close_request(self, _widget: Gtk.ApplicationWindow) -> int:
         if app.settings.get("confirm_on_window_delete"):
