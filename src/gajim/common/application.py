@@ -187,6 +187,9 @@ class CoreApplication(ged.EventHelper):
             self._cmd_line_options["export-settings"] = Path(export_path.get_string())
 
     def _auto_connect(self) -> None:
+        if self._shutdown_started:
+            return
+
         for client in app.get_clients():
             account = client.account
             if not app.settings.get_account_setting(account, "autoconnect"):
