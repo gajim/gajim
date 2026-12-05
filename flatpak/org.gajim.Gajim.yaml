@@ -74,12 +74,9 @@ modules:
       - ./make.py build --dist=flatpak
       - ./make.py install --dist=flatpak --prefix=/app
       - pip3 install --no-build-isolation .
-      - cp -t ${FLATPAK_DEST} app-overrides.json
     sources:
       - type: git
         url: https://gitlab.com/gajim/gajim.git
         tag: 2.7.0
-      - type: file
-        path: app-overrides.json
     post-install:
       - install -d /app/plugins

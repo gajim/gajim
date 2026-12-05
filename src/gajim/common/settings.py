@@ -105,7 +105,7 @@ _CallbackDict = dict[
 ]
 
 if app.is_flatpak():
-    app_overrides = "/app/app-overrides.json"
+    app_overrides = "/run/host/etc/gajim/app-overrides.json"
 else:
     app_overrides = "/etc/gajim/app-overrides.json"
 OVERRIDES_PATH = Path(app_overrides)
@@ -274,6 +274,14 @@ class Settings:
         self._commit_all()
 
     def _load_app_overrides(self) -> None:
+        if app.is_flatpak():
+            flatpak_overrides = {
+                "plugins_update_check": False,
+                "plugins_auto_update": False,
+                "plugins_repository_enabled": False,
+            }
+            self._settings["app"].update(flatpak_overrides)
+
         if not OVERRIDES_PATH.exists():
             return
 

@@ -94,12 +94,9 @@ modules:
       - ./make.py build --dist=flatpak-nightly
       - ./make.py install --dist=flatpak-nightly --prefix=/app
       - pip3 install --no-build-isolation .
-      - cp -t ${FLATPAK_DEST} app-overrides.json
     sources:
       - type: git
         url: https://gitlab.com/gajim/gajim.git
-      - type: file
-        path: app-overrides.json
       - type: shell
         commands:
           - mv src/gajim/data/icons/hicolor/scalable/apps/gajim{-devel,}.svg
