@@ -7,11 +7,6 @@ from typing import cast
 import logging
 
 from cryptography.hazmat.primitives import hashes
-from cryptography.hazmat.primitives.asymmetric.dsa import DSAPublicKey
-from cryptography.hazmat.primitives.asymmetric.ec import EllipticCurvePublicKey
-from cryptography.hazmat.primitives.asymmetric.ed448 import Ed448PublicKey
-from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
-from cryptography.hazmat.primitives.asymmetric.rsa import RSAPublicKey
 from cryptography.utils import int_to_bytes
 from cryptography.x509 import DNSName
 from cryptography.x509 import ExtensionNotFound
@@ -121,21 +116,11 @@ class CertificatePage(Adw.PreferencesPage, SignalManager):
         self._sha256 = format_bytes_as_hex(sha256_bytes, 4)
 
         public_key = cert.public_key()
-        self._pk_algorithm = "-"
-        if isinstance(public_key, RSAPublicKey):
-            self._pk_algorithm = "RSA"
-        elif isinstance(public_key, DSAPublicKey):
-            self._pk_algorithm = "DSA"
-        elif isinstance(public_key, EllipticCurvePublicKey):
-            self._pk_algorithm = "Elliptic Curve"
-        elif isinstance(public_key, Ed25519PublicKey):
-            self._pk_algorithm = "ED25519"
-        elif isinstance(public_key, Ed448PublicKey):
-            self._pk_algorithm = "ED448"
+        self._pk_algorithm = public_key.__class__.__name__.removesuffix("PublicKey")
 
         self._pk_size = _("Unknown")
-        if isinstance(public_key, RSAPublicKey | DSAPublicKey | EllipticCurvePublicKey):
-            self._pk_size = f"{public_key.key_size} Bit"
+        if hasattr(public_key, "key_size"):
+            self._pk_size = f"{public_key.key_size} Bit"  # type: ignore
 
         self._account_label_row.set_subtitle(self._account_label)
         self._account_address_row.set_subtitle(self._account_address)
