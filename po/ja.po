@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 11:52+0000\n"
+"POT-Creation-Date: 2026-12-02 17:49+0000\n"
 "PO-Revision-Date: 2026-09-11 10:20+0000\n"
 "Last-Translator: Mako N <mako@pasero.net>\n"
 "Language-Team: Japanese <https://translate.gajim.org/projects/gajim/master/"
@@ -191,6 +191,10 @@ msgstr "%s さんから着信"
 #, python-format
 msgid "%s is not a valid loglevel"
 msgstr "%s は正しいログレベルではありません"
+
+#, python-format
+msgid "%s is not online at this moment"
+msgstr ""
 
 #, python-format
 msgid "%s is typing…"
@@ -507,6 +511,10 @@ msgstr "アカウントを追加"
 
 msgid "Add Account…"
 msgstr "アカウントを追加…"
+
+#, fuzzy
+msgid "Add Address"
+msgstr "アドレス"
 
 msgid "Add Contact"
 msgstr "相手先を追加"
@@ -1408,6 +1416,16 @@ msgstr "コピー"
 
 msgid "Copy Address"
 msgstr "アドレスをコピー"
+
+msgid "Copy Email Address"
+msgstr "Eメールアドレスをコピー"
+
+#, fuzzy
+msgid "Copy Link Address"
+msgstr "アドレスをコピー"
+
+msgid "Copy Phone Number"
+msgstr ""
 
 msgid "Copy Text"
 msgstr "テキストをコピー"
@@ -3259,12 +3277,20 @@ msgid "Open Emoji Chooser"
 msgstr "絵文字選択画面を開く"
 
 # #(Mako)Containing をどうする
+#, fuzzy
+msgid "Open File"
+msgstr "ファイルを開きますか ?"
+
+# #(Mako)Containing をどうする
 msgid "Open File?"
 msgstr "ファイルを開きますか ?"
 
 # #(Mako)Containing をどうする
 msgid "Open Folder"
 msgstr "フォルダを開く"
+
+msgid "Open Link"
+msgstr "リンクを開く"
 
 msgid "Open Link in _Browser"
 msgstr "リンク先をブラウザで開く (_B)"
@@ -4889,10 +4915,17 @@ msgstr ""
 "在席状況を知らせることを停止したことが相手先に通知されます。これには他の副作"
 "用がある可能性があることに注意してください。"
 
+msgid "The content of the clipboard can't be pasted."
+msgstr ""
+
 msgid ""
 "The following warnings came up while trying to verify the provider's "
 "certificate"
 msgstr "プロバイダーの証明書の検証中に次の警告が発生しました"
+
+#, fuzzy
+msgid "The image could not be read from the clipboard."
+msgstr "選択された画像を読み込めませんでした。"
 
 msgid "The last message was written on a mobile client"
 msgstr "最新のメッセージはモバイルクライアントで書かれました"
@@ -6725,9 +6758,6 @@ msgstr "…またはここにドロップ"
 #~ msgid "Copy Certificate Information"
 #~ msgstr "証明書の情報をコピー"
 
-#~ msgid "Copy Email Address"
-#~ msgstr "Eメールアドレスをコピー"
-
 #~ msgid "Copy Link"
 #~ msgstr "リンクをコピー"
 
@@ -7242,9 +7272,6 @@ msgstr "…またはここにドロップ"
 
 #~ msgid "Online Status"
 #~ msgstr "在席状況"
-
-#~ msgid "Open Link"
-#~ msgstr "リンクを開く"
 
 #~ msgid "Open Link in Browser"
 #~ msgstr "リンク先をブラウザで開く"

@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 11:52+0000\n"
-"PO-Revision-Date: 2026-10-31 18:20+0000\n"
+"POT-Creation-Date: 2026-12-02 17:49+0000\n"
+"PO-Revision-Date: 2026-12-03 05:20+0000\n"
 "Last-Translator: cr04ch <cr04ch@disroot.org>\n"
 "Language-Team: Hungarian <https://translate.gajim.org/projects/gajim/master/"
 "hu/>\n"
@@ -182,6 +182,10 @@ msgstr "%s hív"
 #, python-format
 msgid "%s is not a valid loglevel"
 msgstr "Érvénytelen naplózási szint: %s"
+
+#, python-format
+msgid "%s is not online at this moment"
+msgstr "%s jelenleg nem elérhető"
 
 #, python-format
 msgid "%s is typing…"
@@ -501,6 +505,9 @@ msgstr "Új fiók"
 
 msgid "Add Account…"
 msgstr "Új fiók…"
+
+msgid "Add Address"
+msgstr "Új cím"
 
 msgid "Add Contact"
 msgstr "Új névjegy"
@@ -1398,6 +1405,15 @@ msgstr "Másolás"
 
 msgid "Copy Address"
 msgstr "Cím másolása"
+
+msgid "Copy Email Address"
+msgstr "E-mail-cím _másolása"
+
+msgid "Copy Link Address"
+msgstr "Hivatkozás másolása"
+
+msgid "Copy Phone Number"
+msgstr "Telefonszám másolása"
 
 msgid "Copy Text"
 msgstr "Szöveg másolása"
@@ -3223,11 +3239,17 @@ msgstr "Levelező _megnyitása"
 msgid "Open Emoji Chooser"
 msgstr "Emodzsiválasztó megnyitása"
 
+msgid "Open File"
+msgstr "Fájl megnyitása"
+
 msgid "Open File?"
 msgstr "Fájl megnyitása"
 
 msgid "Open Folder"
 msgstr "Mappa megnyitása"
+
+msgid "Open Link"
+msgstr "Hivatkozás megnyitása"
 
 msgid "Open Link in _Browser"
 msgstr "_Hivatkozás megnyitása böngészőben"
@@ -4836,12 +4858,18 @@ msgstr ""
 "A másik fél értesül a jelenléti állapot láthatóságának kikapcsolásáról. "
 "Megfontolandó ennek az esetleges mellékhatása is."
 
+msgid "The content of the clipboard can't be pasted."
+msgstr "A vágólap tartalmát nem lehet beilleszteni."
+
 msgid ""
 "The following warnings came up while trying to verify the provider's "
 "certificate"
 msgstr ""
 "A szolgáltatói tanúsítvány ellenőrzésekor ezek a figyelmeztetések "
 "jelentkeztek"
+
+msgid "The image could not be read from the clipboard."
+msgstr "A kép nem olvasható be a vágólapról."
 
 msgid "The last message was written on a mobile client"
 msgstr "A legutóbbi üzenet mobil eszközről érkezett"
@@ -6704,9 +6732,6 @@ msgstr "…vagy ide is ejthető egy kép"
 #~ msgid "Copy Certificate Information"
 #~ msgstr "Tanúsítvány adatainak másolása"
 
-#~ msgid "Copy Email Address"
-#~ msgstr "E-mail-cím _másolása"
-
 #~ msgid "Copy Link"
 #~ msgstr "Hivatkozás másolása"
 
@@ -7240,9 +7265,6 @@ msgstr "…vagy ide is ejthető egy kép"
 
 #~ msgid "Online Status"
 #~ msgstr "Jelenléti állapot"
-
-#~ msgid "Open Link"
-#~ msgstr "Hivatkozás megnyitása"
 
 #~ msgid "Open Link in Browser"
 #~ msgstr "Hivatkozás megnyitása böngészőben"

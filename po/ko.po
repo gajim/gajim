@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 11:52+0000\n"
+"POT-Creation-Date: 2026-12-02 17:49+0000\n"
 "PO-Revision-Date: 2026-07-25 03:20+0000\n"
 "Last-Translator: \"Woojae, Park\" <nikescar@gmail.com>\n"
 "Language-Team: Korean <https://translate.gajim.org/projects/gajim/master/ko/"
@@ -179,6 +179,10 @@ msgstr "%s님이 통화를 걸고 있습니다"
 #, python-format
 msgid "%s is not a valid loglevel"
 msgstr "%s는 유효한 로그 레벨이 아닙니다"
+
+#, python-format
+msgid "%s is not online at this moment"
+msgstr ""
 
 #, python-format
 msgid "%s is typing…"
@@ -494,6 +498,10 @@ msgstr "계정 추가"
 
 msgid "Add Account…"
 msgstr "계정 추가…"
+
+#, fuzzy
+msgid "Add Address"
+msgstr "주소"
 
 msgid "Add Contact"
 msgstr "연락처 추가"
@@ -1388,6 +1396,17 @@ msgstr "복사"
 
 msgid "Copy Address"
 msgstr "주소 복사"
+
+#, fuzzy
+msgid "Copy Email Address"
+msgstr "주소 복사"
+
+#, fuzzy
+msgid "Copy Link Address"
+msgstr "주소 복사"
+
+msgid "Copy Phone Number"
+msgstr ""
 
 msgid "Copy Text"
 msgstr "텍스트 복사"
@@ -3207,11 +3226,19 @@ msgstr "이메일 작성 도구 열기"
 msgid "Open Emoji Chooser"
 msgstr "이모지 선택기 열기"
 
+#, fuzzy
+msgid "Open File"
+msgstr "파일을 여시겠습니까?"
+
 msgid "Open File?"
 msgstr "파일을 여시겠습니까?"
 
 msgid "Open Folder"
 msgstr "폴더 열기"
+
+#, fuzzy
+msgid "Open Link"
+msgstr "링크로 열기(_L)"
 
 msgid "Open Link in _Browser"
 msgstr "브라우저에서 링크 열기(_B)"
@@ -4817,10 +4844,17 @@ msgstr ""
 "연락처에 귀하의 상태 공유를 중지했음을 알립니다. 이로 인해 다른 부작용이 발생"
 "할 수 있습니다."
 
+msgid "The content of the clipboard can't be pasted."
+msgstr ""
+
 msgid ""
 "The following warnings came up while trying to verify the provider's "
 "certificate"
 msgstr "제공자의 인증서를 확인하는 동안 다음 경고가 발생했습니다"
+
+#, fuzzy
+msgid "The image could not be read from the clipboard."
+msgstr "선택한 이미지를 불러올 수 없습니다."
 
 msgid "The last message was written on a mobile client"
 msgstr "마지막 메시지가 모바일 클라이언트에서 작성되었습니다"

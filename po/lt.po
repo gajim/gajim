@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 11:52+0000\n"
+"POT-Creation-Date: 2026-12-02 17:49+0000\n"
 "PO-Revision-Date: 2009-08-19 23:55+0200\n"
 "Last-Translator: Mantas Zimnickas <sirexas@yahoo.com>\n"
 "Language-Team: Lithuanian <>\n"
@@ -177,6 +177,10 @@ msgstr ""
 
 #, python-format
 msgid "%s is not a valid loglevel"
+msgstr ""
+
+#, python-format
+msgid "%s is not online at this moment"
 msgstr ""
 
 #, fuzzy, python-format
@@ -528,6 +532,10 @@ msgstr "_Įtraukti asmenį..."
 #, fuzzy
 msgid "Add Account…"
 msgstr "_Įtraukti asmenį..."
+
+#, fuzzy
+msgid "Add Address"
+msgstr "_Adresas:"
 
 #, fuzzy
 msgid "Add Contact"
@@ -1544,6 +1552,17 @@ msgstr "Kambario JID"
 #, fuzzy
 msgid "Copy Address"
 msgstr "_Kopijuoti JID/El. pašto adresą"
+
+#, fuzzy
+msgid "Copy Email Address"
+msgstr "_Kopijuoti JID/El. pašto adresą"
+
+#, fuzzy
+msgid "Copy Link Address"
+msgstr "_Kopijuoti JID/El. pašto adresą"
+
+msgid "Copy Phone Number"
+msgstr ""
 
 #, fuzzy
 msgid "Copy Text"
@@ -3625,12 +3644,20 @@ msgid "Open Emoji Chooser"
 msgstr "_Atidaryti el. pašto programą"
 
 #, fuzzy
+msgid "Open File"
+msgstr "_Atidaryti katalogą, kuriame yra failas"
+
+#, fuzzy
 msgid "Open File?"
 msgstr "_Atidaryti katalogą, kuriame yra failas"
 
 #, fuzzy
 msgid "Open Folder"
 msgstr "_Atidaryti katalogą, kuriame yra failas"
+
+#, fuzzy
+msgid "Open Link"
+msgstr "Open as _Link"
 
 #, fuzzy
 msgid "Open Link in _Browser"
@@ -5486,10 +5513,17 @@ msgid ""
 "note that this can have other side effects."
 msgstr ""
 
+msgid "The content of the clipboard can't be pasted."
+msgstr ""
+
 msgid ""
 "The following warnings came up while trying to verify the provider's "
 "certificate"
 msgstr ""
+
+#, fuzzy
+msgid "The image could not be read from the clipboard."
+msgstr "The service could not be found"
 
 msgid "The last message was written on a mobile client"
 msgstr ""
@@ -7354,10 +7388,6 @@ msgstr ""
 #~ msgstr "Asmens Informacija"
 
 #, fuzzy
-#~ msgid "Copy Email Address"
-#~ msgstr "_Kopijuoti JID/El. pašto adresą"
-
-#, fuzzy
 #~ msgid "Copy Link"
 #~ msgstr "_Kopijuoti nuorodos adresą"
 
@@ -7729,10 +7759,6 @@ msgstr ""
 #, fuzzy
 #~ msgid "Online Status"
 #~ msgstr "Būklė"
-
-#, fuzzy
-#~ msgid "Open Link"
-#~ msgstr "Open as _Link"
 
 #, fuzzy
 #~ msgid "Open Link in Browser"

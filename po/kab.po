@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 11:52+0000\n"
+"POT-Creation-Date: 2026-12-02 17:49+0000\n"
 "PO-Revision-Date: 2026-02-22 20:19+0000\n"
 "Last-Translator: Agurzil n Ǧerǧer <massiin@proton.me>\n"
 "Language-Team: Kabyle <https://translate.gajim.org/projects/gajim/master/kab/"
@@ -184,6 +184,10 @@ msgstr "Asiwel n %s"
 #, python-format
 msgid "%s is not a valid loglevel"
 msgstr "%s mačči d aswir n uɣmis ameɣtu"
+
+#, python-format
+msgid "%s is not online at this moment"
+msgstr ""
 
 #, python-format
 msgid "%s is typing…"
@@ -496,6 +500,10 @@ msgstr "Rnu Amiḍan"
 
 msgid "Add Account…"
 msgstr "Rnu Amiḍan…"
+
+#, fuzzy
+msgid "Add Address"
+msgstr "Tansa"
 
 msgid "Add Contact"
 msgstr "Rnu anermis"
@@ -1379,6 +1387,17 @@ msgstr "Nɣel"
 
 msgid "Copy Address"
 msgstr "Nɣel Tansa"
+
+#, fuzzy
+msgid "Copy Email Address"
+msgstr "Nɣel Tansa"
+
+#, fuzzy
+msgid "Copy Link Address"
+msgstr "Nɣel Tansa"
+
+msgid "Copy Phone Number"
+msgstr ""
 
 msgid "Copy Text"
 msgstr "Nɣel Aḍris"
@@ -3194,11 +3213,19 @@ msgid "Open Emoji Chooser"
 msgstr ""
 
 #, fuzzy
+msgid "Open File"
+msgstr "Sfeḍ afaylu"
+
+#, fuzzy
 msgid "Open File?"
 msgstr "Sfeḍ afaylu"
 
 msgid "Open Folder"
 msgstr ""
+
+#, fuzzy
+msgid "Open Link"
+msgstr "Sfeḍ afaylu"
 
 msgid "Open Link in _Browser"
 msgstr ""
@@ -4797,10 +4824,17 @@ msgid ""
 "note that this can have other side effects."
 msgstr ""
 
+msgid "The content of the clipboard can't be pasted."
+msgstr ""
+
 msgid ""
 "The following warnings came up while trying to verify the provider's "
 "certificate"
 msgstr ""
+
+#, fuzzy
+msgid "The image could not be read from the clipboard."
+msgstr "Tugna yettwafernen ur tezmir ara ad tali."
 
 msgid "The last message was written on a mobile client"
 msgstr "Izen aneggaru yettwaru ɣef umsaɣ aziraz"

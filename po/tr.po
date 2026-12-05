@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 11:52+0000\n"
+"POT-Creation-Date: 2026-12-02 17:49+0000\n"
 "PO-Revision-Date: 2024-11-19 21:11+0000\n"
 "Last-Translator: Daniel Brötzmann <mailtrash@posteo.de>\n"
 "Language-Team: Turkish <https://translate.gajim.org/projects/gajim/master/tr/"
@@ -180,6 +180,10 @@ msgstr ""
 #, fuzzy, python-format
 msgid "%s is not a valid loglevel"
 msgstr "Klasör \"%s\" yazılabilir değil"
+
+#, python-format
+msgid "%s is not online at this moment"
+msgstr ""
 
 #, fuzzy, python-format
 msgid "%s is typing…"
@@ -527,6 +531,10 @@ msgstr "Kişi _ekle"
 #, fuzzy
 msgid "Add Account…"
 msgstr "Kişi _ekle"
+
+#, fuzzy
+msgid "Add Address"
+msgstr "_Adres:"
 
 #, fuzzy
 msgid "Add Contact"
@@ -1558,6 +1566,17 @@ msgstr "Oda JID"
 #, fuzzy
 msgid "Copy Address"
 msgstr "AIM Adres:"
+
+#, fuzzy
+msgid "Copy Email Address"
+msgstr "AIM Adres:"
+
+#, fuzzy
+msgid "Copy Link Address"
+msgstr "AIM Adres:"
+
+msgid "Copy Phone Number"
+msgstr ""
 
 #, fuzzy
 msgid "Copy Text"
@@ -3634,12 +3653,20 @@ msgid "Open Emoji Chooser"
 msgstr "Gmail Gelen Kutusunu _Aç"
 
 #, fuzzy
+msgid "Open File"
+msgstr "Gmail Gelen Kutusunu _Aç"
+
+#, fuzzy
 msgid "Open File?"
 msgstr "Gmail Gelen Kutusunu _Aç"
 
 #, fuzzy
 msgid "Open Folder"
 msgstr "Gmail Gelen Kutusunu _Aç"
+
+#, fuzzy
+msgid "Open Link"
+msgstr "Dosya Farklı Kaydet..."
 
 #, fuzzy
 msgid "Open Link in _Browser"
@@ -5509,10 +5536,17 @@ msgid ""
 "note that this can have other side effects."
 msgstr ""
 
+msgid "The content of the clipboard can't be pasted."
+msgstr ""
+
 msgid ""
 "The following warnings came up while trying to verify the provider's "
 "certificate"
 msgstr ""
+
+#, fuzzy
+msgid "The image could not be read from the clipboard."
+msgstr "Hizmet bulunamadı"
 
 msgid "The last message was written on a mobile client"
 msgstr ""
@@ -7773,10 +7807,6 @@ msgstr ""
 #, fuzzy
 #~ msgid "Online Status"
 #~ msgstr "Durum"
-
-#, fuzzy
-#~ msgid "Open Link"
-#~ msgstr "Dosya Farklı Kaydet..."
 
 #, fuzzy
 #~ msgid "Open Link in Browser"

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 11:52+0000\n"
+"POT-Creation-Date: 2026-12-02 17:49+0000\n"
 "PO-Revision-Date: 2025-11-14 00:19+0000\n"
 "Last-Translator: نادکارو <nadkaro@riseup.net>\n"
 "Language-Team: Persian <https://translate.gajim.org/projects/gajim/master/fa/"
@@ -177,6 +177,10 @@ msgstr ""
 
 #, python-format
 msgid "%s is not a valid loglevel"
+msgstr ""
+
+#, python-format
+msgid "%s is not online at this moment"
 msgstr ""
 
 #, python-format
@@ -484,6 +488,9 @@ msgid "Add Account"
 msgstr ""
 
 msgid "Add Account…"
+msgstr ""
+
+msgid "Add Address"
 msgstr ""
 
 msgid "Add Contact"
@@ -1357,6 +1364,15 @@ msgid "Copy"
 msgstr ""
 
 msgid "Copy Address"
+msgstr ""
+
+msgid "Copy Email Address"
+msgstr ""
+
+msgid "Copy Link Address"
+msgstr ""
+
+msgid "Copy Phone Number"
 msgstr ""
 
 msgid "Copy Text"
@@ -3127,10 +3143,16 @@ msgstr ""
 msgid "Open Emoji Chooser"
 msgstr ""
 
+msgid "Open File"
+msgstr ""
+
 msgid "Open File?"
 msgstr ""
 
 msgid "Open Folder"
+msgstr ""
+
+msgid "Open Link"
 msgstr ""
 
 msgid "Open Link in _Browser"
@@ -4687,9 +4709,15 @@ msgid ""
 "note that this can have other side effects."
 msgstr ""
 
+msgid "The content of the clipboard can't be pasted."
+msgstr ""
+
 msgid ""
 "The following warnings came up while trying to verify the provider's "
 "certificate"
+msgstr ""
+
+msgid "The image could not be read from the clipboard."
 msgstr ""
 
 msgid "The last message was written on a mobile client"

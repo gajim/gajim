@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 11:52+0000\n"
+"POT-Creation-Date: 2026-12-02 17:49+0000\n"
 "PO-Revision-Date: 2024-11-19 21:11+0000\n"
 "Last-Translator: Daniel Brötzmann <mailtrash@posteo.de>\n"
 "Language-Team: Catalan <https://translate.gajim.org/projects/gajim/master/ca/"
@@ -179,6 +179,10 @@ msgstr ""
 
 #, python-format
 msgid "%s is not a valid loglevel"
+msgstr ""
+
+#, python-format
+msgid "%s is not online at this moment"
 msgstr ""
 
 #, fuzzy, python-format
@@ -510,6 +514,10 @@ msgstr "_Afegeix Contacte..."
 #, fuzzy
 msgid "Add Account…"
 msgstr "_Afegeix Contacte..."
+
+#, fuzzy
+msgid "Add Address"
+msgstr "_Copia adreça JID/Email"
 
 #, fuzzy
 msgid "Add Contact"
@@ -1505,6 +1513,17 @@ msgstr "_Copia la ubicació de l'enllaç"
 #, fuzzy
 msgid "Copy Address"
 msgstr "_Copia adreça JID/Email"
+
+#, fuzzy
+msgid "Copy Email Address"
+msgstr "_Copia adreça JID/Email"
+
+#, fuzzy
+msgid "Copy Link Address"
+msgstr "_Copia adreça JID/Email"
+
+msgid "Copy Phone Number"
+msgstr ""
 
 msgid "Copy Text"
 msgstr ""
@@ -3522,12 +3541,20 @@ msgid "Open Emoji Chooser"
 msgstr "_Obre Editor de Correu"
 
 #, fuzzy
+msgid "Open File"
+msgstr "_Obre Carpeta Contenidora"
+
+#, fuzzy
 msgid "Open File?"
 msgstr "_Obre Carpeta Contenidora"
 
 #, fuzzy
 msgid "Open Folder"
 msgstr "_Obre Carpeta Contenidora"
+
+#, fuzzy
+msgid "Open Link"
+msgstr "_Copia la ubicació de l'enllaç"
 
 #, fuzzy
 msgid "Open Link in _Browser"
@@ -5333,9 +5360,15 @@ msgid ""
 "note that this can have other side effects."
 msgstr ""
 
+msgid "The content of the clipboard can't be pasted."
+msgstr ""
+
 msgid ""
 "The following warnings came up while trying to verify the provider's "
 "certificate"
+msgstr ""
+
+msgid "The image could not be read from the clipboard."
 msgstr ""
 
 msgid "The last message was written on a mobile client"
@@ -7009,10 +7042,6 @@ msgstr ""
 #~ msgstr "El Certificat està xifrat"
 
 #, fuzzy
-#~ msgid "Copy Email Address"
-#~ msgstr "_Copia adreça JID/Email"
-
-#, fuzzy
 #~ msgid "Copy Link"
 #~ msgstr "_Copia la ubicació de l'enllaç"
 
@@ -7227,10 +7256,6 @@ msgstr ""
 #, fuzzy
 #~ msgid "Online Status"
 #~ msgstr "Estat"
-
-#, fuzzy
-#~ msgid "Open Link"
-#~ msgstr "_Copia la ubicació de l'enllaç"
 
 #, fuzzy
 #~ msgid "Open Link in Browser"

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 11:52+0000\n"
+"POT-Creation-Date: 2026-12-02 17:49+0000\n"
 "PO-Revision-Date: 2009-08-19 23:41+0200\n"
 "Last-Translator: Ihar Hrachyshka <ihar.hrachyshka@gmail.com>\n"
 "Language-Team: Belarusian Latin <i18n@mova.org>\n"
@@ -180,6 +180,10 @@ msgstr ""
 
 #, python-format
 msgid "%s is not a valid loglevel"
+msgstr ""
+
+#, python-format
+msgid "%s is not online at this moment"
 msgstr ""
 
 #, fuzzy, python-format
@@ -539,6 +543,10 @@ msgstr "_Dadaj kantakt..."
 #, fuzzy
 msgid "Add Account…"
 msgstr "_Dadaj kantakt..."
+
+#, fuzzy
+msgid "Add Address"
+msgstr "_Adras:"
 
 #, fuzzy
 msgid "Add Contact"
@@ -1560,6 +1568,17 @@ msgstr "Pakoj:"
 #, fuzzy
 msgid "Copy Address"
 msgstr "S_kapijuj JID/Email"
+
+#, fuzzy
+msgid "Copy Email Address"
+msgstr "S_kapijuj JID/Email"
+
+#, fuzzy
+msgid "Copy Link Address"
+msgstr "S_kapijuj JID/Email"
+
+msgid "Copy Phone Number"
+msgstr ""
 
 #, fuzzy
 msgid "Copy Text"
@@ -3658,12 +3677,20 @@ msgid "Open Emoji Chooser"
 msgstr "_Adčyni paštovuju prahramu"
 
 #, fuzzy
+msgid "Open File"
+msgstr "_Adčyni kataloh z fajłam"
+
+#, fuzzy
 msgid "Open File?"
 msgstr "_Adčyni kataloh z fajłam"
 
 #, fuzzy
 msgid "Open Folder"
 msgstr "_Adčyni kataloh z fajłam"
+
+#, fuzzy
+msgid "Open Link"
+msgstr "Adčyni jak _spasyłku"
 
 #, fuzzy
 msgid "Open Link in _Browser"
@@ -5528,10 +5555,17 @@ msgid ""
 "note that this can have other side effects."
 msgstr ""
 
+msgid "The content of the clipboard can't be pasted."
+msgstr ""
+
 msgid ""
 "The following warnings came up while trying to verify the provider's "
 "certificate"
 msgstr ""
+
+#, fuzzy
+msgid "The image could not be read from the clipboard."
+msgstr "Niemahčyma znajści servis"
 
 msgid "The last message was written on a mobile client"
 msgstr ""
@@ -7431,10 +7465,6 @@ msgstr ""
 #~ msgstr "Źviestki ab kantakcie"
 
 #, fuzzy
-#~ msgid "Copy Email Address"
-#~ msgstr "S_kapijuj JID/Email"
-
-#, fuzzy
 #~ msgid "Copy Link"
 #~ msgstr "S_kapijuj adras spasyłki"
 
@@ -7824,10 +7854,6 @@ msgstr ""
 #, fuzzy
 #~ msgid "Online Status"
 #~ msgstr "Status"
-
-#, fuzzy
-#~ msgid "Open Link"
-#~ msgstr "Adčyni jak _spasyłku"
 
 #, fuzzy
 #~ msgid "Open Link in Browser"

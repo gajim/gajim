@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 11:52+0000\n"
-"PO-Revision-Date: 2026-11-01 09:20+0000\n"
+"POT-Creation-Date: 2026-12-02 17:49+0000\n"
+"PO-Revision-Date: 2026-12-03 10:20+0000\n"
 "Last-Translator: Grzegorz Szymaszek <gszymaszek@short.pl>\n"
 "Language-Team: Polish <https://translate.gajim.org/projects/gajim/master/pl/>"
 "\n"
@@ -188,6 +188,10 @@ msgstr "%s dzwoni"
 #, python-format
 msgid "%s is not a valid loglevel"
 msgstr "%s nie jest prawidłowym poziomem logowania"
+
+#, python-format
+msgid "%s is not online at this moment"
+msgstr "%s nie jest obecnie dostępny"
 
 #, python-format
 msgid "%s is typing…"
@@ -513,6 +517,9 @@ msgstr "Dodaj konto"
 
 msgid "Add Account…"
 msgstr "Dodaj konto…"
+
+msgid "Add Address"
+msgstr "Dodaj adres"
 
 msgid "Add Contact"
 msgstr "Dodaj kontakt"
@@ -1412,6 +1419,15 @@ msgstr "Kopiuj"
 msgid "Copy Address"
 msgstr "Kopiuj adres"
 
+msgid "Copy Email Address"
+msgstr "Kopiuj adres e‑mail"
+
+msgid "Copy Link Address"
+msgstr "Kopiuj adres odnośnika"
+
+msgid "Copy Phone Number"
+msgstr "Kopiuj numer telefonu"
+
 msgid "Copy Text"
 msgstr "Kopiuj tekst"
 
@@ -1443,7 +1459,7 @@ msgid "Could not find any messages for this participant."
 msgstr "Nie udało się znaleźć żadnych wiadomości dla tego uczestnika."
 
 msgid "Could not generate link preview"
-msgstr "Nie udało się wygenerować podglądu linka"
+msgstr "Nie udało się wygenerować podglądu odnośnika"
 
 #, python-format
 msgid "Could not open file (%s)"
@@ -3248,14 +3264,20 @@ msgstr "Otwórz klienta poczty"
 msgid "Open Emoji Chooser"
 msgstr "Otwórz wybór emoji"
 
+msgid "Open File"
+msgstr "Otwórz plik"
+
 msgid "Open File?"
 msgstr "Otworzyć plik?"
 
 msgid "Open Folder"
 msgstr "Otwórz katalog"
 
+msgid "Open Link"
+msgstr "Otwórz odnośnik"
+
 msgid "Open Link in _Browser"
-msgstr "Otwórz link w _przeglądarce"
+msgstr "Otwórz odnośnik w _przeglądarce"
 
 msgid "Open as _Link"
 msgstr "Otwórz jako _odnośnik"
@@ -4405,7 +4427,7 @@ msgid "Show Joined / Left"
 msgstr "Pokazuj dołączających/opuszczających"
 
 msgid "Show Link Preview"
-msgstr "Pokaż podgląd linku"
+msgstr "Pokaż podgląd odnośnika"
 
 msgid "Show Plugins"
 msgstr "Pokaż wtyczki"
@@ -4870,12 +4892,18 @@ msgstr ""
 "Kontakt zostanie poinformowany, że przestałeś udostępniać mu swój status. "
 "Proszę zauważyć, że to może mieć inne skutki uboczne."
 
+msgid "The content of the clipboard can't be pasted."
+msgstr "Nie można wkleić zawartości schowka."
+
 msgid ""
 "The following warnings came up while trying to verify the provider's "
 "certificate"
 msgstr ""
 "Wystąpiły następujące ostrzeżenia podczas próby zweryfikowania certyfikatu "
 "dostawcy"
+
+msgid "The image could not be read from the clipboard."
+msgstr "Nie udało się odczytać obrazu ze schowka."
 
 msgid "The last message was written on a mobile client"
 msgstr "Ostatnia wiadomość została napisana na kliencie mobilnym"
@@ -5865,7 +5893,7 @@ msgid "_Connect Anyway"
 msgstr "_Połącz się mimo to"
 
 msgid "_Copy Link"
-msgstr "_Kopiuj link"
+msgstr "_Kopiuj odnośnik"
 
 msgid "_Create"
 msgstr "_Utwórz"
@@ -6754,9 +6782,6 @@ msgstr "…lub upuść tutaj"
 #~ msgid "Copy Certificate Information"
 #~ msgstr "Skopiuj informacje o certyfikacie"
 
-#~ msgid "Copy Email Address"
-#~ msgstr "Kopiuj adres e‑mail"
-
 #~ msgid "Copy Link"
 #~ msgstr "Kopiuj link"
 
@@ -7290,9 +7315,6 @@ msgstr "…lub upuść tutaj"
 
 #~ msgid "Online Status"
 #~ msgstr "Stan połączenia"
-
-#~ msgid "Open Link"
-#~ msgstr "Otwórz odnośnik"
 
 #~ msgid "Open Link in Browser"
 #~ msgstr "Otwórz link w przeglądarce"

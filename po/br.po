@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 11:52+0000\n"
+"POT-Creation-Date: 2026-12-02 17:49+0000\n"
 "PO-Revision-Date: 2006-06-05 19:14+0100\n"
 "Last-Translator: Giulia Fraboulet <djoulia_at_gmail.com>\n"
 "Language-Team: \n"
@@ -178,6 +178,10 @@ msgstr ""
 
 #, python-format
 msgid "%s is not a valid loglevel"
+msgstr ""
+
+#, python-format
+msgid "%s is not online at this moment"
 msgstr ""
 
 #, fuzzy, python-format
@@ -536,6 +540,10 @@ msgstr "_Ouzhpennañ un darempred..."
 #, fuzzy
 msgid "Add Account…"
 msgstr "_Ouzhpennañ un darempred..."
+
+#, fuzzy
+msgid "Add Address"
+msgstr "Chomlec'h"
 
 #, fuzzy
 msgid "Add Contact"
@@ -1553,6 +1561,17 @@ msgstr "Webgaoz:"
 #, fuzzy
 msgid "Copy Address"
 msgstr "_Kopiañ ar JID/Chomlec'h postel"
+
+#, fuzzy
+msgid "Copy Email Address"
+msgstr "_Kopiañ ar JID/Chomlec'h postel"
+
+#, fuzzy
+msgid "Copy Link Address"
+msgstr "_Kopiañ ar JID/Chomlec'h postel"
+
+msgid "Copy Phone Number"
+msgstr ""
 
 #, fuzzy
 msgid "Copy Text"
@@ -3642,12 +3661,20 @@ msgid "Open Emoji Chooser"
 msgstr "_Digeriñ ar bostelerez"
 
 #, fuzzy
+msgid "Open File"
+msgstr "_Digeriñ ar renkell pal"
+
+#, fuzzy
 msgid "Open File?"
 msgstr "_Digeriñ ar renkell pal"
 
 #, fuzzy
 msgid "Open Folder"
 msgstr "_Digeriñ ar renkell pal"
+
+#, fuzzy
+msgid "Open Link"
+msgstr "_Kopiañ chomlec'h an ere"
 
 #, fuzzy
 msgid "Open Link in _Browser"
@@ -5505,10 +5532,17 @@ msgid ""
 "note that this can have other side effects."
 msgstr ""
 
+msgid "The content of the clipboard can't be pasted."
+msgstr ""
+
 msgid ""
 "The following warnings came up while trying to verify the provider's "
 "certificate"
 msgstr ""
+
+#, fuzzy
+msgid "The image could not be read from the clipboard."
+msgstr "N'eo ket bet kavet ar servij"
 
 msgid "The last message was written on a mobile client"
 msgstr ""
@@ -7389,10 +7423,6 @@ msgstr ""
 #~ msgstr "Titouroù"
 
 #, fuzzy
-#~ msgid "Copy Email Address"
-#~ msgstr "_Kopiañ ar JID/Chomlec'h postel"
-
-#, fuzzy
 #~ msgid "Copy Link"
 #~ msgstr "_Kopiañ chomlec'h an ere"
 
@@ -7765,10 +7795,6 @@ msgstr ""
 #, fuzzy
 #~ msgid "Online Status"
 #~ msgstr "Stad"
-
-#, fuzzy
-#~ msgid "Open Link"
-#~ msgstr "_Kopiañ chomlec'h an ere"
 
 #, fuzzy
 #~ msgid "Open Link in Browser"

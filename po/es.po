@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 11:52+0000\n"
-"PO-Revision-Date: 2026-10-31 14:20+0000\n"
+"POT-Creation-Date: 2026-12-02 17:49+0000\n"
+"PO-Revision-Date: 2026-12-02 21:20+0000\n"
 "Last-Translator: El gran Pirujo <boina@disroot.org>\n"
 "Language-Team: Spanish <https://translate.gajim.org/projects/gajim/master/es/"
 ">\n"
@@ -190,6 +190,10 @@ msgstr "%s está llamando"
 #, python-format
 msgid "%s is not a valid loglevel"
 msgstr "%s no es un nivel de registro válido"
+
+#, python-format
+msgid "%s is not online at this moment"
+msgstr "%s no está en línea en este momento"
 
 #, python-format
 msgid "%s is typing…"
@@ -512,6 +516,9 @@ msgstr "Añadir cuenta"
 
 msgid "Add Account…"
 msgstr "Añadir Cuenta…"
+
+msgid "Add Address"
+msgstr "Añadir dirección"
 
 msgid "Add Contact"
 msgstr "Añadir contacto"
@@ -1409,6 +1416,15 @@ msgstr "Copiar"
 
 msgid "Copy Address"
 msgstr "Copiar dirección"
+
+msgid "Copy Email Address"
+msgstr "Copiar dirección de correo electrónico"
+
+msgid "Copy Link Address"
+msgstr "Copiar enlace a la dirección"
+
+msgid "Copy Phone Number"
+msgstr "Copia número de teléfono"
 
 msgid "Copy Text"
 msgstr "Copiar texto"
@@ -3246,11 +3262,17 @@ msgstr "Abrir el compositor de correo"
 msgid "Open Emoji Chooser"
 msgstr "Abrir selector de emoji"
 
+msgid "Open File"
+msgstr "Abrir fichero"
+
 msgid "Open File?"
 msgstr "¿Abrir fichero?"
 
 msgid "Open Folder"
 msgstr "Abrir carpeta"
+
+msgid "Open Link"
+msgstr "Abrir enlace"
 
 msgid "Open Link in _Browser"
 msgstr "Abrir enlace en navegador"
@@ -4869,12 +4891,18 @@ msgstr ""
 "Se informará al contacto que has dejado de compartir tu estado. Por favor, "
 "observa que puede tener otros efectos laterales."
 
+msgid "The content of the clipboard can't be pasted."
+msgstr "No se puede pegar el contenido del portapapeles."
+
 msgid ""
 "The following warnings came up while trying to verify the provider's "
 "certificate"
 msgstr ""
 "Las siguientes advertencias llegaron mientras se intentaba verificar el "
 "certificado del proveedor"
+
+msgid "The image could not be read from the clipboard."
+msgstr "No se ha podido leer la imagen desde el portapapeles."
 
 msgid "The last message was written on a mobile client"
 msgstr "El último mensaje fue escrito en un cliente móvil"
@@ -6740,9 +6768,6 @@ msgstr "…o soltarla aqui"
 #~ msgid "Copy Certificate Information"
 #~ msgstr "Copiar información de certificado"
 
-#~ msgid "Copy Email Address"
-#~ msgstr "Copiar dirección de correo electrónico"
-
 #~ msgid "Copy Link"
 #~ msgstr "Copiar enlace"
 
@@ -7282,9 +7307,6 @@ msgstr "…o soltarla aqui"
 
 #~ msgid "Online Status"
 #~ msgstr "Estado"
-
-#~ msgid "Open Link"
-#~ msgstr "Abrir enlace"
 
 #~ msgid "Open Link in Browser"
 #~ msgstr "Abrir enlace en navegador"

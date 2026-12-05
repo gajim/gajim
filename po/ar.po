@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 11:52+0000\n"
+"POT-Creation-Date: 2026-12-02 17:49+0000\n"
 "PO-Revision-Date: 2026-05-11 01:20+0000\n"
 "Last-Translator: Ahmed Najmawi <iramosu@protonmail.com>\n"
 "Language-Team: Arabic <https://translate.gajim.org/projects/gajim/master/ar/"
@@ -192,6 +192,10 @@ msgstr "%s يتصل"
 #, python-format
 msgid "%s is not a valid loglevel"
 msgstr "مستوى السجل %s ليس صالحًا"
+
+#, python-format
+msgid "%s is not online at this moment"
+msgstr ""
 
 #, python-format
 msgid "%s is typing…"
@@ -512,6 +516,10 @@ msgstr "أضِف حسابًا"
 
 msgid "Add Account…"
 msgstr "أضِف حسابًا…"
+
+#, fuzzy
+msgid "Add Address"
+msgstr "العنوان"
 
 msgid "Add Contact"
 msgstr "أضِف مُتراسِلًا"
@@ -1409,6 +1417,16 @@ msgstr "انسخ"
 
 msgid "Copy Address"
 msgstr "انسخ العنوان"
+
+msgid "Copy Email Address"
+msgstr "انسخ البريد الإلكتروني"
+
+#, fuzzy
+msgid "Copy Link Address"
+msgstr "انسخ العنوان"
+
+msgid "Copy Phone Number"
+msgstr ""
 
 msgid "Copy Text"
 msgstr "انسخ النص"
@@ -3229,11 +3247,19 @@ msgstr "افتح محرِّر البريد الإلكتروني"
 msgid "Open Emoji Chooser"
 msgstr "افتح منتقِ الإموجي"
 
+#, fuzzy
+msgid "Open File"
+msgstr "ستفتح المجلد؟"
+
 msgid "Open File?"
 msgstr "ستفتح المجلد؟"
 
 msgid "Open Folder"
 msgstr "افتح المجلد"
+
+#, fuzzy
+msgid "Open Link"
+msgstr "افتح كم_سار"
 
 msgid "Open Link in _Browser"
 msgstr "افتح الوصلة في المت_صفح"
@@ -4842,10 +4868,17 @@ msgstr ""
 "سيعلم متراسلك بأنك توقفت عن مشاركة حالتك. يرجى ملاحظة أن هذا قد يكون له آثار "
 "جانبية أخرى."
 
+msgid "The content of the clipboard can't be pasted."
+msgstr ""
+
 msgid ""
 "The following warnings came up while trying to verify the provider's "
 "certificate"
 msgstr "ظهرت التحذيرات التالية أثناء محاولة التحقق من شهادة الموفِّر"
+
+#, fuzzy
+msgid "The image could not be read from the clipboard."
+msgstr "تعذَّر تحميل الصورة المحدَّدة."
 
 msgid "The last message was written on a mobile client"
 msgstr "كُتبت آخر رسالة على عميل محمول"
@@ -6441,9 +6474,6 @@ msgstr "…أو أفلِت هنا"
 
 #~ msgid "Copy Certificate Information"
 #~ msgstr "انسخ معلومات الشهادة"
-
-#~ msgid "Copy Email Address"
-#~ msgstr "انسخ البريد الإلكتروني"
 
 #~ msgid "Copy Link"
 #~ msgstr "انسخ الوصلة"

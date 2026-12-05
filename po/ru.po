@@ -15,8 +15,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 11:52+0000\n"
-"PO-Revision-Date: 2026-10-31 16:20+0000\n"
+"POT-Creation-Date: 2026-12-02 17:49+0000\n"
+"PO-Revision-Date: 2026-12-03 07:20+0000\n"
 "Last-Translator: Alexander Smirnov <skymaverickas@gmail.com>\n"
 "Language-Team: Russian <https://translate.gajim.org/projects/gajim/master/ru/"
 ">\n"
@@ -199,6 +199,10 @@ msgstr "%s звонит"
 #, python-format
 msgid "%s is not a valid loglevel"
 msgstr "%s не является допустимым loglevel"
+
+#, python-format
+msgid "%s is not online at this moment"
+msgstr "%s сейчас не в сети"
 
 #, python-format
 msgid "%s is typing…"
@@ -520,6 +524,9 @@ msgstr "Добавление учётной записи"
 
 msgid "Add Account…"
 msgstr "Добавить аккаунт…"
+
+msgid "Add Address"
+msgstr "Добавить адрес"
 
 msgid "Add Contact"
 msgstr "Добавление контакта"
@@ -1419,6 +1426,15 @@ msgstr "Копировать"
 
 msgid "Copy Address"
 msgstr "Копировать адрес"
+
+msgid "Copy Email Address"
+msgstr "Копировать почтовый адрес"
+
+msgid "Copy Link Address"
+msgstr "Копировать адрес ссылки"
+
+msgid "Copy Phone Number"
+msgstr "Копировать номер телефона"
 
 msgid "Copy Text"
 msgstr "Копировать текст"
@@ -3261,11 +3277,17 @@ msgstr "Открыть почтовый клиент"
 msgid "Open Emoji Chooser"
 msgstr "Открыть панель выбора Emoji"
 
+msgid "Open File"
+msgstr "Открыть файл"
+
 msgid "Open File?"
 msgstr "Открыть файл?"
 
 msgid "Open Folder"
 msgstr "Открыть папку"
+
+msgid "Open Link"
+msgstr "Открыть ссылку"
 
 msgid "Open Link in _Browser"
 msgstr "Открыть ссылку в _браузере"
@@ -4883,12 +4905,18 @@ msgstr ""
 "Контакт будет осведомлён о том, что вы прекратили делиться статусом. Имейте "
 "в виду, что это может привести и к другим побочным явлениям."
 
+msgid "The content of the clipboard can't be pasted."
+msgstr "Содержимое буфера обмена не может быть вставлено."
+
 msgid ""
 "The following warnings came up while trying to verify the provider's "
 "certificate"
 msgstr ""
 "Следующие предупреждения были получены при попытке проверить сертификат "
 "сервера"
+
+msgid "The image could not be read from the clipboard."
+msgstr "Не удалось получить изображение из буфера обмена."
 
 msgid "The last message was written on a mobile client"
 msgstr "Последнее сообщение было написано на мобильном клиенте"
@@ -6737,9 +6765,6 @@ msgstr "…или перетащите его сюда"
 #~ msgid "Copy Certificate Information"
 #~ msgstr "Копировать информацию о сертификате"
 
-#~ msgid "Copy Email Address"
-#~ msgstr "Копировать почтовый адрес"
-
 #~ msgid "Copy Link"
 #~ msgstr "Копировать ссылку"
 
@@ -7275,9 +7300,6 @@ msgstr "…или перетащите его сюда"
 
 #~ msgid "Online Status"
 #~ msgstr "Сетевой статус"
-
-#~ msgid "Open Link"
-#~ msgstr "Открыть ссылку"
 
 #~ msgid "Open Link in Browser"
 #~ msgstr "Открыть ссылку в браузере"

@@ -16,8 +16,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 11:52+0000\n"
-"PO-Revision-Date: 2026-11-02 20:20+0000\n"
+"POT-Creation-Date: 2026-12-02 17:49+0000\n"
+"PO-Revision-Date: 2026-12-03 21:20+0000\n"
 "Last-Translator: Daniel Brötzmann <mailtrash@posteo.de>\n"
 "Language-Team: German <https://translate.gajim.org/projects/gajim/master/de/>"
 "\n"
@@ -199,6 +199,10 @@ msgstr "%s ruft an"
 #, python-format
 msgid "%s is not a valid loglevel"
 msgstr "%s ist kein gültiger Loglevel"
+
+#, python-format
+msgid "%s is not online at this moment"
+msgstr "%s ist im Moment nicht online"
 
 #, python-format
 msgid "%s is typing…"
@@ -524,6 +528,9 @@ msgstr "Konto hinzufügen"
 
 msgid "Add Account…"
 msgstr "Konto hinzufügen…"
+
+msgid "Add Address"
+msgstr "Adresse hinzufügen"
 
 msgid "Add Contact"
 msgstr "Kontakt hinzufügen"
@@ -1430,6 +1437,15 @@ msgstr "Kopieren"
 
 msgid "Copy Address"
 msgstr "Adresse kopieren"
+
+msgid "Copy Email Address"
+msgstr "E-Mail-Adresse kopieren"
+
+msgid "Copy Link Address"
+msgstr "Link-Adresse kopieren"
+
+msgid "Copy Phone Number"
+msgstr "Telefonnummer kopieren"
 
 msgid "Copy Text"
 msgstr "Text kopieren"
@@ -3288,11 +3304,17 @@ msgstr "Im E-Mail-Programm öffnen"
 msgid "Open Emoji Chooser"
 msgstr "Emoji-Auswahl öffnen"
 
+msgid "Open File"
+msgstr "Datei öffnen"
+
 msgid "Open File?"
 msgstr "Datei öffnen?"
 
 msgid "Open Folder"
 msgstr "Ordner öffnen"
+
+msgid "Open Link"
+msgstr "Link öffnen"
 
 msgid "Open Link in _Browser"
 msgstr "Link im _Browser öffnen"
@@ -4908,12 +4930,18 @@ msgstr ""
 "Der Kontakt wird darauf hingewiesen, dass du deinen Online-Status nicht mehr "
 "teilst. Bitte beachte, dass dieser Schritt weitere Konsequenzen haben kann."
 
+msgid "The content of the clipboard can't be pasted."
+msgstr "Der Inhalt der Zwischenablage kann nicht eingefügt werden."
+
 msgid ""
 "The following warnings came up while trying to verify the provider's "
 "certificate"
 msgstr ""
 "Die Überprüfung des vom Anbieter verwendeten Zertifikats ergab folgende "
 "Warnungen"
+
+msgid "The image could not be read from the clipboard."
+msgstr "Das Bild konnte nicht aus der Zwischenablage geladen werden."
 
 msgid "The last message was written on a mobile client"
 msgstr "Die letzte Nachricht wurde von einem Mobiltelefon aus geschrieben"
@@ -6820,9 +6848,6 @@ msgstr "… oder hierher ziehen"
 #~ msgid "Copy Certificate Information"
 #~ msgstr "Zertifikatsinformationen kopieren"
 
-#~ msgid "Copy Email Address"
-#~ msgstr "E-Mail-Adresse kopieren"
-
 #~ msgid "Copy Link"
 #~ msgstr "Link kopieren"
 
@@ -7363,9 +7388,6 @@ msgstr "… oder hierher ziehen"
 
 #~ msgid "Online Status"
 #~ msgstr "Online-Status"
-
-#~ msgid "Open Link"
-#~ msgstr "Link öffnen"
 
 #~ msgid "Open Link in Browser"
 #~ msgstr "Link im Webbrowser öffnen"

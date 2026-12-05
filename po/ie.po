@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 11:52+0000\n"
+"POT-Creation-Date: 2026-12-02 17:49+0000\n"
 "PO-Revision-Date: 2024-08-20 16:17+0000\n"
 "Last-Translator: OIS <mistresssilvara@hotmail.com>\n"
 "Language-Team: Occidental <https://translate.gajim.org/projects/gajim/master/"
@@ -177,6 +177,10 @@ msgstr ""
 
 #, python-format
 msgid "%s is not a valid loglevel"
+msgstr ""
+
+#, python-format
+msgid "%s is not online at this moment"
 msgstr ""
 
 #, python-format
@@ -501,6 +505,10 @@ msgstr ""
 #, fuzzy
 msgid "Add Account…"
 msgstr "Gruppes"
+
+#, fuzzy
+msgid "Add Address"
+msgstr "Adresse"
 
 msgid "Add Contact"
 msgstr ""
@@ -1405,6 +1413,17 @@ msgstr "Copiar"
 #, fuzzy
 msgid "Copy Address"
 msgstr "Adresse"
+
+#, fuzzy
+msgid "Copy Email Address"
+msgstr "Adresse"
+
+#, fuzzy
+msgid "Copy Link Address"
+msgstr "Adresse"
+
+msgid "Copy Phone Number"
+msgstr ""
 
 msgid "Copy Text"
 msgstr ""
@@ -3212,11 +3231,19 @@ msgstr ""
 msgid "Open Emoji Chooser"
 msgstr ""
 
+#, fuzzy
+msgid "Open File"
+msgstr "File"
+
 msgid "Open File?"
 msgstr ""
 
 msgid "Open Folder"
 msgstr ""
+
+#, fuzzy
+msgid "Open Link"
+msgstr "File"
 
 msgid "Open Link in _Browser"
 msgstr ""
@@ -4835,9 +4862,15 @@ msgid ""
 "note that this can have other side effects."
 msgstr ""
 
+msgid "The content of the clipboard can't be pasted."
+msgstr ""
+
 msgid ""
 "The following warnings came up while trying to verify the provider's "
 "certificate"
+msgstr ""
+
+msgid "The image could not be read from the clipboard."
 msgstr ""
 
 msgid "The last message was written on a mobile client"

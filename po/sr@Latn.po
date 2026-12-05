@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 11:52+0000\n"
+"POT-Creation-Date: 2026-12-02 17:49+0000\n"
 "PO-Revision-Date: 2009-10-29 23:50+0100\n"
 "Last-Translator: Branko Kokanovic <branko.kokanovic@gmail.com>\n"
 "Language-Team:  <sr@li.org>\n"
@@ -185,6 +185,10 @@ msgstr ""
 #, python-format
 msgid "%s is not a valid loglevel"
 msgstr "%s nije ispravan nivo logovanja"
+
+#, python-format
+msgid "%s is not online at this moment"
+msgstr ""
 
 #, fuzzy, python-format
 msgid "%s is typing…"
@@ -550,6 +554,10 @@ msgstr "_Dodaj kontakt..."
 #, fuzzy
 msgid "Add Account…"
 msgstr "_Dodaj kontakt..."
+
+#, fuzzy
+msgid "Add Address"
+msgstr "_Adresa:"
 
 #, fuzzy
 msgid "Add Contact"
@@ -1580,6 +1588,17 @@ msgstr "Džaber ID sobe:"
 #, fuzzy
 msgid "Copy Address"
 msgstr "_Kopiraj džaber ID/e-mejl adresu"
+
+#, fuzzy
+msgid "Copy Email Address"
+msgstr "_Kopiraj džaber ID/e-mejl adresu"
+
+#, fuzzy
+msgid "Copy Link Address"
+msgstr "_Kopiraj džaber ID/e-mejl adresu"
+
+msgid "Copy Phone Number"
+msgstr ""
 
 #, fuzzy
 msgid "Copy Text"
@@ -3672,12 +3691,20 @@ msgid "Open Emoji Chooser"
 msgstr "_Otvori sastavljač e-mejla"
 
 #, fuzzy
+msgid "Open File"
+msgstr "_Otvori sadržavajuću fasciklu"
+
+#, fuzzy
 msgid "Open File?"
 msgstr "_Otvori sadržavajuću fasciklu"
 
 #, fuzzy
 msgid "Open Folder"
 msgstr "_Otvori sadržavajuću fasciklu"
+
+#, fuzzy
+msgid "Open Link"
+msgstr "Otvori kao _Vezu"
 
 #, fuzzy
 msgid "Open Link in _Browser"
@@ -5549,10 +5576,17 @@ msgid ""
 "note that this can have other side effects."
 msgstr ""
 
+msgid "The content of the clipboard can't be pasted."
+msgstr ""
+
 msgid ""
 "The following warnings came up while trying to verify the provider's "
 "certificate"
 msgstr ""
+
+#, fuzzy
+msgid "The image could not be read from the clipboard."
+msgstr "Usluga ne može biti nađena"
 
 msgid "The last message was written on a mobile client"
 msgstr ""
@@ -7477,10 +7511,6 @@ msgstr ""
 #~ msgstr "Informacije kontakta"
 
 #, fuzzy
-#~ msgid "Copy Email Address"
-#~ msgstr "_Kopiraj džaber ID/e-mejl adresu"
-
-#, fuzzy
 #~ msgid "Copy Link"
 #~ msgstr "_Kopiraj lokaciju veze"
 
@@ -7869,10 +7899,6 @@ msgstr ""
 #, fuzzy
 #~ msgid "Online Status"
 #~ msgstr "Status"
-
-#, fuzzy
-#~ msgid "Open Link"
-#~ msgstr "Otvori kao _Vezu"
 
 #, fuzzy
 #~ msgid "Open Link in Browser"

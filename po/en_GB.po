@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 11:52+0000\n"
+"POT-Creation-Date: 2026-12-02 17:49+0000\n"
 "PO-Revision-Date: 2024-11-19 21:11+0000\n"
 "Last-Translator: Daniel Brötzmann <mailtrash@posteo.de>\n"
 "Language-Team: English (United Kingdom) <https://translate.gajim.org/"
@@ -181,6 +181,10 @@ msgstr ""
 #, python-format
 msgid "%s is not a valid loglevel"
 msgstr "%s is not a valid loglevel"
+
+#, python-format
+msgid "%s is not online at this moment"
+msgstr ""
 
 #, fuzzy, python-format
 msgid "%s is typing…"
@@ -541,6 +545,10 @@ msgstr "_Add Contact..."
 #, fuzzy
 msgid "Add Account…"
 msgstr "_Add Contact..."
+
+#, fuzzy
+msgid "Add Address"
+msgstr "_Address:"
 
 #, fuzzy
 msgid "Add Contact"
@@ -1570,6 +1578,17 @@ msgstr "Room JID"
 #, fuzzy
 msgid "Copy Address"
 msgstr "_Copy JID/E-mail Address"
+
+#, fuzzy
+msgid "Copy Email Address"
+msgstr "_Copy JID/E-mail Address"
+
+#, fuzzy
+msgid "Copy Link Address"
+msgstr "_Copy JID/E-mail Address"
+
+msgid "Copy Phone Number"
+msgstr ""
 
 #, fuzzy
 msgid "Copy Text"
@@ -3660,12 +3679,20 @@ msgid "Open Emoji Chooser"
 msgstr "_Open E-mail Composer"
 
 #, fuzzy
+msgid "Open File"
+msgstr "_Open Containing Folder"
+
+#, fuzzy
 msgid "Open File?"
 msgstr "_Open Containing Folder"
 
 #, fuzzy
 msgid "Open Folder"
 msgstr "_Open Containing Folder"
+
+#, fuzzy
+msgid "Open Link"
+msgstr "Open as _Link"
 
 #, fuzzy
 msgid "Open Link in _Browser"
@@ -5533,10 +5560,17 @@ msgid ""
 "note that this can have other side effects."
 msgstr ""
 
+msgid "The content of the clipboard can't be pasted."
+msgstr ""
+
 msgid ""
 "The following warnings came up while trying to verify the provider's "
 "certificate"
 msgstr ""
+
+#, fuzzy
+msgid "The image could not be read from the clipboard."
+msgstr "The service could not be found"
 
 msgid "The last message was written on a mobile client"
 msgstr ""
@@ -7461,10 +7495,6 @@ msgstr ""
 #~ msgstr "Personal Information"
 
 #, fuzzy
-#~ msgid "Copy Email Address"
-#~ msgstr "_Copy JID/E-mail Address"
-
-#, fuzzy
 #~ msgid "Copy Link"
 #~ msgstr "_Copy Link Location"
 
@@ -7852,10 +7882,6 @@ msgstr ""
 #, fuzzy
 #~ msgid "Online Status"
 #~ msgstr "Status"
-
-#, fuzzy
-#~ msgid "Open Link"
-#~ msgstr "Open as _Link"
 
 #, fuzzy
 #~ msgid "Open Link in Browser"

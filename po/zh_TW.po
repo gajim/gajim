@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 11:52+0000\n"
+"POT-Creation-Date: 2026-12-02 17:49+0000\n"
 "PO-Revision-Date: 2025-07-07 16:12+0000\n"
 "Last-Translator: hsfg6 <hsfg6@proton.me>\n"
 "Language-Team: Chinese (Traditional) <https://translate.gajim.org/projects/"
@@ -183,6 +183,10 @@ msgstr "%s 正在通話"
 #, python-format
 msgid "%s is not a valid loglevel"
 msgstr "%s 不是一個合法的日誌層級"
+
+#, python-format
+msgid "%s is not online at this moment"
+msgstr ""
 
 #, python-format
 msgid "%s is typing…"
@@ -502,6 +506,10 @@ msgstr "添加帳戶"
 #, fuzzy
 msgid "Add Account…"
 msgstr "加入聯絡人(_A)…"
+
+#, fuzzy
+msgid "Add Address"
+msgstr "位址"
 
 msgid "Add Contact"
 msgstr "添加聯絡人"
@@ -1435,6 +1443,17 @@ msgstr "聊天室 JID"
 #, fuzzy
 msgid "Copy Address"
 msgstr "複製 JID/電子郵件位址(_C)"
+
+#, fuzzy
+msgid "Copy Email Address"
+msgstr "複製 JID/電子郵件位址(_C)"
+
+#, fuzzy
+msgid "Copy Link Address"
+msgstr "複製 JID/電子郵件位址(_C)"
+
+msgid "Copy Phone Number"
+msgstr ""
 
 #, fuzzy
 msgid "Copy Text"
@@ -3525,12 +3544,20 @@ msgid "Open Emoji Chooser"
 msgstr "開啟郵件編輯器(_O)"
 
 #, fuzzy
+msgid "Open File"
+msgstr "開啟資料夾(_O)"
+
+#, fuzzy
 msgid "Open File?"
 msgstr "開啟資料夾(_O)"
 
 #, fuzzy
 msgid "Open Folder"
 msgstr "開啟資料夾(_O)"
+
+#, fuzzy
+msgid "Open Link"
+msgstr "做為連結開啟(_L)"
 
 #, fuzzy
 msgid "Open Link in _Browser"
@@ -5394,10 +5421,17 @@ msgid ""
 "note that this can have other side effects."
 msgstr ""
 
+msgid "The content of the clipboard can't be pasted."
+msgstr ""
+
 msgid ""
 "The following warnings came up while trying to verify the provider's "
 "certificate"
 msgstr ""
+
+#, fuzzy
+msgid "The image could not be read from the clipboard."
+msgstr "找不到該服務"
 
 msgid "The last message was written on a mobile client"
 msgstr ""
@@ -7331,10 +7365,6 @@ msgstr ""
 #~ msgstr "聯絡人資訊"
 
 #, fuzzy
-#~ msgid "Copy Email Address"
-#~ msgstr "複製 JID/電子郵件位址(_C)"
-
-#, fuzzy
 #~ msgid "Copy Link"
 #~ msgstr "複製連結位置(_C)"
 
@@ -7766,10 +7796,6 @@ msgstr ""
 #, fuzzy
 #~ msgid "Online Status"
 #~ msgstr "狀態"
-
-#, fuzzy
-#~ msgid "Open Link"
-#~ msgstr "做為連結開啟(_L)"
 
 #, fuzzy
 #~ msgid "Open Link in Browser"

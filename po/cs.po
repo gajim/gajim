@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 11:52+0000\n"
+"POT-Creation-Date: 2026-12-02 17:49+0000\n"
 "PO-Revision-Date: 2026-05-07 15:20+0000\n"
 "Last-Translator: Aozora Mei <ineudorfl@gmail.com>\n"
 "Language-Team: Czech <https://translate.gajim.org/projects/gajim/master/cs/"
@@ -194,6 +194,10 @@ msgstr "%s volá"
 #, python-format
 msgid "%s is not a valid loglevel"
 msgstr "%s není platný loglevel"
+
+#, python-format
+msgid "%s is not online at this moment"
+msgstr ""
 
 #, python-format
 msgid "%s is typing…"
@@ -513,6 +517,10 @@ msgstr "Přidat účet"
 
 msgid "Add Account…"
 msgstr "Přidat účet…"
+
+#, fuzzy
+msgid "Add Address"
+msgstr "Adresa"
 
 msgid "Add Contact"
 msgstr "Přidat kontakt"
@@ -1419,6 +1427,16 @@ msgstr "Kopírovat"
 
 msgid "Copy Address"
 msgstr "Kopírovat adresu"
+
+msgid "Copy Email Address"
+msgstr "Kopírovat emailovou adresu"
+
+#, fuzzy
+msgid "Copy Link Address"
+msgstr "Kopírovat adresu"
+
+msgid "Copy Phone Number"
+msgstr ""
 
 msgid "Copy Text"
 msgstr "Kopírovat text"
@@ -3266,11 +3284,18 @@ msgstr "Otevřít editor emailu"
 msgid "Open Emoji Chooser"
 msgstr "Otevřít výběr emoji"
 
+#, fuzzy
+msgid "Open File"
+msgstr "Otevřít soubor?"
+
 msgid "Open File?"
 msgstr "Otevřít soubor?"
 
 msgid "Open Folder"
 msgstr "Otevřít složku"
+
+msgid "Open Link"
+msgstr "Otevřít odkaz"
 
 msgid "Open Link in _Browser"
 msgstr "Otevřít odkaz v prohlížeči"
@@ -4897,12 +4922,19 @@ msgstr ""
 "Kontakt bude informován, že jste přestali sdílet svůj stav. To může mít "
 "další vedlejší účinky."
 
+msgid "The content of the clipboard can't be pasted."
+msgstr ""
+
 msgid ""
 "The following warnings came up while trying to verify the provider's "
 "certificate"
 msgstr ""
 "Při pokusu o ověření certifikátu poskytovatele se objevila následující "
 "varování"
+
+#, fuzzy
+msgid "The image could not be read from the clipboard."
+msgstr "Vybraný soubor nebylo možné načíst."
 
 msgid "The last message was written on a mobile client"
 msgstr "Poslední zpráva byla napsána na mobilním klientu"
@@ -6760,9 +6792,6 @@ msgstr "...nebo přetáhněte sem"
 #~ msgid "Copy Certificate Information"
 #~ msgstr "Kopírovat informace o certifikátu"
 
-#~ msgid "Copy Email Address"
-#~ msgstr "Kopírovat emailovou adresu"
-
 #~ msgid "Copy Link"
 #~ msgstr "Kopírovat odkaz"
 
@@ -7276,9 +7305,6 @@ msgstr "...nebo přetáhněte sem"
 
 #~ msgid "Online Status"
 #~ msgstr "Stav"
-
-#~ msgid "Open Link"
-#~ msgstr "Otevřít odkaz"
 
 #~ msgid "Open Link in Browser"
 #~ msgstr "Otevřít odkaz v prohlížeči"

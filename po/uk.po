@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 11:52+0000\n"
+"POT-Creation-Date: 2026-12-02 17:49+0000\n"
 "PO-Revision-Date: 2025-12-23 17:19+0000\n"
 "Last-Translator: Nomadic Entity <noiteluna@noleron.com>\n"
 "Language-Team: Ukrainian <https://translate.gajim.org/projects/gajim/master/"
@@ -188,6 +188,10 @@ msgstr "%s телефонує"
 #, python-format
 msgid "%s is not a valid loglevel"
 msgstr "%s не є коректним рівнем журналювання"
+
+#, python-format
+msgid "%s is not online at this moment"
+msgstr ""
 
 #, python-format
 msgid "%s is typing…"
@@ -507,6 +511,10 @@ msgstr "Додати обліковий запис"
 
 msgid "Add Account…"
 msgstr "Додати обліковий запис…"
+
+#, fuzzy
+msgid "Add Address"
+msgstr "Адреса"
 
 msgid "Add Contact"
 msgstr "Додати контакт"
@@ -1415,6 +1423,16 @@ msgstr "Копіювати"
 
 msgid "Copy Address"
 msgstr "Копіювати адресу"
+
+msgid "Copy Email Address"
+msgstr "Копіювати адресу електронної пошти"
+
+#, fuzzy
+msgid "Copy Link Address"
+msgstr "Копіювати адресу"
+
+msgid "Copy Phone Number"
+msgstr ""
 
 msgid "Copy Text"
 msgstr "Копіювати текст"
@@ -3271,11 +3289,19 @@ msgid "Open Emoji Chooser"
 msgstr "Open Email Composer"
 
 #, fuzzy
+msgid "Open File"
+msgstr "Відкрити папку"
+
+#, fuzzy
 msgid "Open File?"
 msgstr "Відкрити папку"
 
 msgid "Open Folder"
 msgstr "Відкрити папку"
+
+#, fuzzy
+msgid "Open Link"
+msgstr "Відкрити як _посилання"
 
 msgid "Open Link in _Browser"
 msgstr "Відкрити посилання у _браузері"
@@ -4921,11 +4947,18 @@ msgstr ""
 "Контакт буде поінформований про те, що ви припинили ділитися своїм статусом. "
 "Зверніть увагу, що це може мати інші побічні ефекти."
 
+msgid "The content of the clipboard can't be pasted."
+msgstr ""
+
 msgid ""
 "The following warnings came up while trying to verify the provider's "
 "certificate"
 msgstr ""
 "Під час спроби перевірити сертифікат провайдера з'являються такі попередження"
+
+#, fuzzy
+msgid "The image could not be read from the clipboard."
+msgstr "Вибране зображення не вдалося завантажити."
 
 msgid "The last message was written on a mobile client"
 msgstr "Останнє повідомлення було написано на мобільному клієнті"
@@ -6784,9 +6817,6 @@ msgstr "...або киньте сюди."
 #~ msgid "Copy Certificate Information"
 #~ msgstr "Копіювати інформацію сертифіката"
 
-#~ msgid "Copy Email Address"
-#~ msgstr "Копіювати адресу електронної пошти"
-
 #, fuzzy
 #~ msgid "Copy Link"
 #~ msgstr "_Копіювати посилання"
@@ -7259,10 +7289,6 @@ msgstr "...або киньте сюди."
 #, fuzzy
 #~ msgid "Online Status"
 #~ msgstr "Стан"
-
-#, fuzzy
-#~ msgid "Open Link"
-#~ msgstr "Відкрити як _посилання"
 
 #, fuzzy
 #~ msgid "Open Link in Browser"

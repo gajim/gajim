@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 11:52+0000\n"
+"POT-Creation-Date: 2026-12-02 17:49+0000\n"
 "PO-Revision-Date: 2009-08-19 23:50+0200\n"
 "Last-Translator: Urtzi  <>\n"
 "Language-Team: Basque <urtzi@altza.net>\n"
@@ -180,6 +180,10 @@ msgstr ""
 
 #, python-format
 msgid "%s is not a valid loglevel"
+msgstr ""
+
+#, python-format
+msgid "%s is not online at this moment"
 msgstr ""
 
 #, fuzzy, python-format
@@ -539,6 +543,10 @@ msgstr "_Kontaktua Gehitu..."
 #, fuzzy
 msgid "Add Account…"
 msgstr "_Kontaktua Gehitu..."
+
+#, fuzzy
+msgid "Add Address"
+msgstr "Helbidea"
 
 #, fuzzy
 msgid "Add Contact"
@@ -1560,6 +1568,17 @@ msgstr "Gela:"
 #, fuzzy
 msgid "Copy Address"
 msgstr "_Kopiatu JID/Email-a"
+
+#, fuzzy
+msgid "Copy Email Address"
+msgstr "_Kopiatu JID/Email-a"
+
+#, fuzzy
+msgid "Copy Link Address"
+msgstr "_Kopiatu JID/Email-a"
+
+msgid "Copy Phone Number"
+msgstr ""
 
 #, fuzzy
 msgid "Copy Text"
@@ -3655,12 +3674,20 @@ msgid "Open Emoji Chooser"
 msgstr "_Ireki E-posta Konposatzailea"
 
 #, fuzzy
+msgid "Open File"
+msgstr "_Ireki Fitxeroaren Edukia"
+
+#, fuzzy
 msgid "Open File?"
 msgstr "_Ireki Fitxeroaren Edukia"
 
 #, fuzzy
 msgid "Open Folder"
 msgstr "_Ireki Fitxeroaren Edukia"
+
+#, fuzzy
+msgid "Open Link"
+msgstr "Ireki _lotura bezala"
 
 #, fuzzy
 msgid "Open Link in _Browser"
@@ -5527,10 +5554,17 @@ msgid ""
 "note that this can have other side effects."
 msgstr ""
 
+msgid "The content of the clipboard can't be pasted."
+msgstr ""
+
 msgid ""
 "The following warnings came up while trying to verify the provider's "
 "certificate"
 msgstr ""
+
+#, fuzzy
+msgid "The image could not be read from the clipboard."
+msgstr "Zerbitzua ezin izan da aurkitu"
 
 msgid "The last message was written on a mobile client"
 msgstr ""
@@ -7432,10 +7466,6 @@ msgstr ""
 #~ msgstr "Kontaktuaren Informazioa"
 
 #, fuzzy
-#~ msgid "Copy Email Address"
-#~ msgstr "_Kopiatu JID/Email-a"
-
-#, fuzzy
 #~ msgid "Copy Link"
 #~ msgstr "_Lotura kokapena kopiatu"
 
@@ -7823,10 +7853,6 @@ msgstr ""
 #, fuzzy
 #~ msgid "Online Status"
 #~ msgstr "Egoera"
-
-#, fuzzy
-#~ msgid "Open Link"
-#~ msgstr "Ireki _lotura bezala"
 
 #, fuzzy
 #~ msgid "Open Link in Browser"

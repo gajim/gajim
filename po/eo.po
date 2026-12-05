@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 11:52+0000\n"
+"POT-Creation-Date: 2026-12-02 17:49+0000\n"
 "PO-Revision-Date: 2026-03-02 21:19+0000\n"
 "Last-Translator: Turingon <kopse@e.email>\n"
 "Language-Team: Esperanto <https://translate.gajim.org/projects/gajim/master/"
@@ -185,6 +185,10 @@ msgstr "%s vokas vin"
 #, python-format
 msgid "%s is not a valid loglevel"
 msgstr "%s ne estas valida protokoladnivelo"
+
+#, python-format
+msgid "%s is not online at this moment"
+msgstr ""
 
 #, python-format
 msgid "%s is typing…"
@@ -502,6 +506,10 @@ msgstr "Aldoni konton"
 
 msgid "Add Account…"
 msgstr "Aldoni konton…"
+
+#, fuzzy
+msgid "Add Address"
+msgstr "Adreso"
 
 msgid "Add Contact"
 msgstr "Aldoni kontakton"
@@ -1405,6 +1413,17 @@ msgstr "Kopii"
 
 msgid "Copy Address"
 msgstr "Kopii adreson"
+
+#, fuzzy
+msgid "Copy Email Address"
+msgstr "_Kopii JID/retpoŝtan adreson"
+
+#, fuzzy
+msgid "Copy Link Address"
+msgstr "Kopii adreson"
+
+msgid "Copy Phone Number"
+msgstr ""
 
 msgid "Copy Text"
 msgstr "Kopii tekston"
@@ -3306,12 +3325,20 @@ msgid "Open Emoji Chooser"
 msgstr "_Malfermi retpoŝtredaktilon"
 
 #, fuzzy
+msgid "Open File"
+msgstr "_Malfermi enhavantan dosierujon"
+
+#, fuzzy
 msgid "Open File?"
 msgstr "_Malfermi enhavantan dosierujon"
 
 #, fuzzy
 msgid "Open Folder"
 msgstr "_Malfermi enhavantan dosierujon"
+
+#, fuzzy
+msgid "Open Link"
+msgstr "Malfermi kiel _ligilon"
 
 #, fuzzy
 msgid "Open Link in _Browser"
@@ -5171,10 +5198,17 @@ msgid ""
 "note that this can have other side effects."
 msgstr ""
 
+msgid "The content of the clipboard can't be pasted."
+msgstr ""
+
 msgid ""
 "The following warnings came up while trying to verify the provider's "
 "certificate"
 msgstr ""
+
+#, fuzzy
+msgid "The image could not be read from the clipboard."
+msgstr "Neniu servo estas trovita"
 
 msgid "The last message was written on a mobile client"
 msgstr ""
@@ -7090,10 +7124,6 @@ msgstr ""
 #~ msgstr "Kontakta informo"
 
 #, fuzzy
-#~ msgid "Copy Email Address"
-#~ msgstr "_Kopii JID/retpoŝtan adreson"
-
-#, fuzzy
 #~ msgid "Copy Link"
 #~ msgstr "_Kopii ligilan lokon"
 
@@ -7527,10 +7557,6 @@ msgstr ""
 #, fuzzy
 #~ msgid "Online Status"
 #~ msgstr "Stato"
-
-#, fuzzy
-#~ msgid "Open Link"
-#~ msgstr "Malfermi kiel _ligilon"
 
 #, fuzzy
 #~ msgid "Open Link in Browser"

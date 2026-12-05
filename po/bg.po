@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 11:52+0000\n"
+"POT-Creation-Date: 2026-12-02 17:49+0000\n"
 "PO-Revision-Date: 2009-08-19 23:43+0200\n"
 "Last-Translator: Yavor Doganov <yavor@gnu.org>\n"
 "Language-Team: Bulgarian <dict@fsa-bg.org>\n"
@@ -182,6 +182,10 @@ msgstr ""
 #, python-format
 msgid "%s is not a valid loglevel"
 msgstr "%s не е валидно ниво за дневник"
+
+#, python-format
+msgid "%s is not online at this moment"
+msgstr ""
 
 #, fuzzy, python-format
 msgid "%s is typing…"
@@ -545,6 +549,10 @@ msgstr "_Добавяне на контакт…"
 #, fuzzy
 msgid "Add Account…"
 msgstr "_Добавяне на контакт…"
+
+#, fuzzy
+msgid "Add Address"
+msgstr "_Адрес:"
 
 #, fuzzy
 msgid "Add Contact"
@@ -1573,6 +1581,17 @@ msgstr "JID на стая"
 #, fuzzy
 msgid "Copy Address"
 msgstr "Копиране на _JID/Е-поща"
+
+#, fuzzy
+msgid "Copy Email Address"
+msgstr "Копиране на _JID/Е-поща"
+
+#, fuzzy
+msgid "Copy Link Address"
+msgstr "Копиране на _JID/Е-поща"
+
+msgid "Copy Phone Number"
+msgstr ""
 
 #, fuzzy
 msgid "Copy Text"
@@ -3677,12 +3696,20 @@ msgid "Open Emoji Chooser"
 msgstr "_Отваряне на пощенската програма"
 
 #, fuzzy
+msgid "Open File"
+msgstr "_Отваряне на папката"
+
+#, fuzzy
 msgid "Open File?"
 msgstr "_Отваряне на папката"
 
 #, fuzzy
 msgid "Open Folder"
 msgstr "_Отваряне на папката"
+
+#, fuzzy
+msgid "Open Link"
+msgstr "Отваряне като _връзка"
 
 #, fuzzy
 msgid "Open Link in _Browser"
@@ -5553,10 +5580,17 @@ msgid ""
 "note that this can have other side effects."
 msgstr ""
 
+msgid "The content of the clipboard can't be pasted."
+msgstr ""
+
 msgid ""
 "The following warnings came up while trying to verify the provider's "
 "certificate"
 msgstr ""
+
+#, fuzzy
+msgid "The image could not be read from the clipboard."
+msgstr "Услугата не може да бъде намерена"
 
 msgid "The last message was written on a mobile client"
 msgstr ""
@@ -7489,10 +7523,6 @@ msgstr ""
 #~ msgstr "Информация за контакта"
 
 #, fuzzy
-#~ msgid "Copy Email Address"
-#~ msgstr "Копиране на _JID/Е-поща"
-
-#, fuzzy
 #~ msgid "Copy Link"
 #~ msgstr "_Копиране на адреса на връзката"
 
@@ -7881,10 +7911,6 @@ msgstr ""
 #, fuzzy
 #~ msgid "Online Status"
 #~ msgstr "Състояние"
-
-#, fuzzy
-#~ msgid "Open Link"
-#~ msgstr "Отваряне като _връзка"
 
 #, fuzzy
 #~ msgid "Open Link in Browser"

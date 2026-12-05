@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 11:52+0000\n"
+"POT-Creation-Date: 2026-12-02 17:49+0000\n"
 "PO-Revision-Date: 2024-11-19 21:11+0000\n"
 "Last-Translator: Daniel Brötzmann <mailtrash@posteo.de>\n"
 "Language-Team: Dutch <https://translate.gajim.org/projects/gajim/master/nl/"
@@ -183,6 +183,10 @@ msgstr ""
 #, python-format
 msgid "%s is not a valid loglevel"
 msgstr "%s is geen geldig logniveau"
+
+#, python-format
+msgid "%s is not online at this moment"
+msgstr ""
 
 #, python-format
 msgid "%s is typing…"
@@ -538,6 +542,10 @@ msgstr "Account toevoegen…"
 #, fuzzy
 msgid "Add Account…"
 msgstr "Account toevoegen…"
+
+#, fuzzy
+msgid "Add Address"
+msgstr "Adres"
 
 msgid "Add Contact"
 msgstr "Contact toevoegen"
@@ -1547,6 +1555,16 @@ msgstr "JID kopiëren"
 #, fuzzy
 msgid "Copy Address"
 msgstr "E-mailadres kopiëren"
+
+msgid "Copy Email Address"
+msgstr "E-mailadres kopiëren"
+
+#, fuzzy
+msgid "Copy Link Address"
+msgstr "E-mailadres kopiëren"
+
+msgid "Copy Phone Number"
+msgstr ""
 
 #, fuzzy
 msgid "Copy Text"
@@ -3648,12 +3666,20 @@ msgid "Open Emoji Chooser"
 msgstr "E-mailopsteller openen"
 
 #, fuzzy
+msgid "Open File"
+msgstr "_Open bovenliggende map"
+
+#, fuzzy
 msgid "Open File?"
 msgstr "_Open bovenliggende map"
 
 #, fuzzy
 msgid "Open Folder"
 msgstr "_Open bovenliggende map"
+
+#, fuzzy
+msgid "Open Link"
+msgstr "Openen a_ls verwijzing"
 
 #, fuzzy
 msgid "Open Link in _Browser"
@@ -5497,10 +5523,17 @@ msgid ""
 "note that this can have other side effects."
 msgstr ""
 
+msgid "The content of the clipboard can't be pasted."
+msgstr ""
+
 msgid ""
 "The following warnings came up while trying to verify the provider's "
 "certificate"
 msgstr ""
+
+#, fuzzy
+msgid "The image could not be read from the clipboard."
+msgstr "De dienst kon niet gevonden worden"
 
 msgid "The last message was written on a mobile client"
 msgstr "Het laatste bericht is geschreven met een mobiele cliënt"
@@ -7475,9 +7508,6 @@ msgstr ""
 #~ msgid "Copy Certificate Information"
 #~ msgstr "Contactinformatie"
 
-#~ msgid "Copy Email Address"
-#~ msgstr "E-mailadres kopiëren"
-
 #, fuzzy
 #~ msgid "Copy Link"
 #~ msgstr "Verwijzingslocatie kopiëren"
@@ -7970,10 +8000,6 @@ msgstr ""
 #, fuzzy
 #~ msgid "Online Status"
 #~ msgstr "Status"
-
-#, fuzzy
-#~ msgid "Open Link"
-#~ msgstr "Openen a_ls verwijzing"
 
 #~ msgid "Open Link in Browser"
 #~ msgstr "Verwijzing openen in browser"

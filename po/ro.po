@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 11:52+0000\n"
+"POT-Creation-Date: 2026-12-02 17:49+0000\n"
 "PO-Revision-Date: 2024-06-18 14:17+0000\n"
 "Last-Translator: Simona Iacob <s@zp1.net>\n"
 "Language-Team: Romanian <https://translate.gajim.org/projects/gajim/master/"
@@ -188,6 +188,10 @@ msgstr "%s apelează"
 #, python-format
 msgid "%s is not a valid loglevel"
 msgstr "%s nu este un nivel de jurnal valid"
+
+#, python-format
+msgid "%s is not online at this moment"
+msgstr ""
 
 #, python-format
 msgid "%s is typing…"
@@ -519,6 +523,10 @@ msgstr "Adăugați un cont"
 #, fuzzy
 msgid "Add Account…"
 msgstr "_Adăugați cont…"
+
+#, fuzzy
+msgid "Add Address"
+msgstr "Adresă"
 
 msgid "Add Contact"
 msgstr "Adăugați un contact"
@@ -1455,6 +1463,16 @@ msgstr "Copie"
 
 msgid "Copy Address"
 msgstr "Copiați adresa"
+
+msgid "Copy Email Address"
+msgstr "Copiați adresa de e-mail"
+
+#, fuzzy
+msgid "Copy Link Address"
+msgstr "Copiați adresa"
+
+msgid "Copy Phone Number"
+msgstr ""
 
 msgid "Copy Text"
 msgstr "Copiați Textul"
@@ -3396,11 +3414,18 @@ msgid "Open Emoji Chooser"
 msgstr "Deschideți Email Composer"
 
 #, fuzzy
+msgid "Open File"
+msgstr "Deschideți dosarul"
+
+#, fuzzy
 msgid "Open File?"
 msgstr "Deschideți dosarul"
 
 msgid "Open Folder"
 msgstr "Deschideți dosarul"
+
+msgid "Open Link"
+msgstr "Deschideți ca Link"
 
 msgid "Open Link in _Browser"
 msgstr "Deschide link-ul în _Browser"
@@ -5122,6 +5147,9 @@ msgstr ""
 "statutul. Vă rugăm să rețineți că acest lucru poate avea și alte efecte "
 "secundare."
 
+msgid "The content of the clipboard can't be pasted."
+msgstr ""
+
 #, fuzzy
 msgid ""
 "The following warnings came up while trying to verify the provider's "
@@ -5129,6 +5157,10 @@ msgid ""
 msgstr ""
 "Următoarele avertismente au apărut în timpul încercării de verificare a "
 "certificatului serverului"
+
+#, fuzzy
+msgid "The image could not be read from the clipboard."
+msgstr "Imaginea selectată nu a putut fi încărcată."
 
 msgid "The last message was written on a mobile client"
 msgstr "Ultimul mesaj a fost scris pe un client mobil"
@@ -7008,9 +7040,6 @@ msgstr "...sau lăsați-o aici"
 #~ msgid "Copy Certificate Information"
 #~ msgstr "Copiați informațiile despre certificat"
 
-#~ msgid "Copy Email Address"
-#~ msgstr "Copiați adresa de e-mail"
-
 #~ msgid "Copy Link"
 #~ msgstr "Copiați link-ul"
 
@@ -7533,9 +7562,6 @@ msgstr "...sau lăsați-o aici"
 
 #~ msgid "Online Status"
 #~ msgstr "Starea online"
-
-#~ msgid "Open Link"
-#~ msgstr "Deschideți ca Link"
 
 #~ msgid "Open Link in Browser"
 #~ msgstr "Deschideți link-ul în browser"

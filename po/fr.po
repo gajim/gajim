@@ -12,8 +12,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 11:52+0000\n"
-"PO-Revision-Date: 2026-10-31 14:20+0000\n"
+"POT-Creation-Date: 2026-12-02 17:49+0000\n"
+"PO-Revision-Date: 2026-12-03 10:20+0000\n"
 "Last-Translator: Codimp <contact@lithio.fr>\n"
 "Language-Team: French <https://translate.gajim.org/projects/gajim/master/fr/>"
 "\n"
@@ -194,6 +194,10 @@ msgstr "%s vous appelle"
 #, python-format
 msgid "%s is not a valid loglevel"
 msgstr "%s n'est pas un loglevel valide"
+
+#, python-format
+msgid "%s is not online at this moment"
+msgstr "%s n'est pas en ligne actuellement"
 
 #, python-format
 msgid "%s is typing…"
@@ -519,6 +523,9 @@ msgstr "Ajouter un compte"
 
 msgid "Add Account…"
 msgstr "Ajouter un compte…"
+
+msgid "Add Address"
+msgstr "Ajouter une adresse"
 
 msgid "Add Contact"
 msgstr "Ajouter un contact"
@@ -1429,6 +1436,15 @@ msgstr "Copier"
 
 msgid "Copy Address"
 msgstr "Copier l’adresse"
+
+msgid "Copy Email Address"
+msgstr "Copier l’adresse mail"
+
+msgid "Copy Link Address"
+msgstr "Copier l’adresse du lien"
+
+msgid "Copy Phone Number"
+msgstr "Copier le numéro de téléphone"
 
 msgid "Copy Text"
 msgstr "Copier le texte"
@@ -3293,11 +3309,17 @@ msgstr "Ouvrir le client mail"
 msgid "Open Emoji Chooser"
 msgstr "Ouvrir le sélecteur d'emoji"
 
+msgid "Open File"
+msgstr "Ouvrir le fichier"
+
 msgid "Open File?"
 msgstr "Ouvrir le fichier ?"
 
 msgid "Open Folder"
 msgstr "Ouvrir le répertoire"
+
+msgid "Open Link"
+msgstr "Ouvrir le lien"
 
 msgid "Open Link in _Browser"
 msgstr "Ouvrir le lien dans le _Navigateur"
@@ -4924,12 +4946,18 @@ msgstr ""
 "Le contact sera informé que vous avez arrêté de partager votre état. Notez "
 "que cela peut avoir d'autres effets secondaires."
 
+msgid "The content of the clipboard can't be pasted."
+msgstr "Le contenu du presse-papier ne peut pas être collé."
+
 msgid ""
 "The following warnings came up while trying to verify the provider's "
 "certificate"
 msgstr ""
 "Les avertissements suivants sont survenus en essayant de vérifier le "
 "certificat du serveur"
+
+msgid "The image could not be read from the clipboard."
+msgstr "L'image n'a pas pu être lue depuis le presse-papier."
 
 msgid "The last message was written on a mobile client"
 msgstr "Le dernier message a été écrit sur un client mobile"
@@ -6820,9 +6848,6 @@ msgstr "... ou bien déposez ici"
 #~ msgid "Copy Certificate Information"
 #~ msgstr "Copier les informations du certificat"
 
-#~ msgid "Copy Email Address"
-#~ msgstr "Copier l’adresse mail"
-
 #~ msgid "Copy Link"
 #~ msgstr "Copier le lien"
 
@@ -7359,9 +7384,6 @@ msgstr "... ou bien déposez ici"
 
 #~ msgid "Online Status"
 #~ msgstr "État de connexion"
-
-#~ msgid "Open Link"
-#~ msgstr "Ouvrir le lien"
 
 #~ msgid "Open Link in Browser"
 #~ msgstr "Ouvrir le lien dans le navigateur"

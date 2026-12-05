@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 11:52+0000\n"
+"POT-Creation-Date: 2026-12-02 17:49+0000\n"
 "PO-Revision-Date: 2009-08-19 23:42+0200\n"
 "Last-Translator: Ihar Hrachyshka <ihar.hrachyshka@gmail.com>\n"
 "Language-Team: Belarusian <i18n@mova.org>\n"
@@ -180,6 +180,10 @@ msgstr ""
 
 #, python-format
 msgid "%s is not a valid loglevel"
+msgstr ""
+
+#, python-format
+msgid "%s is not online at this moment"
 msgstr ""
 
 #, fuzzy, python-format
@@ -539,6 +543,10 @@ msgstr "_Дадаць чалавека..."
 #, fuzzy
 msgid "Add Account…"
 msgstr "_Дадаць чалавека..."
+
+#, fuzzy
+msgid "Add Address"
+msgstr "_Адрас:"
 
 #, fuzzy
 msgid "Add Contact"
@@ -1559,6 +1567,17 @@ msgstr "Пакой:"
 #, fuzzy
 msgid "Copy Address"
 msgstr "_Скапіяваць JID / паштовы адрас"
+
+#, fuzzy
+msgid "Copy Email Address"
+msgstr "_Скапіяваць JID / паштовы адрас"
+
+#, fuzzy
+msgid "Copy Link Address"
+msgstr "_Скапіяваць JID / паштовы адрас"
+
+msgid "Copy Phone Number"
+msgstr ""
 
 #, fuzzy
 msgid "Copy Text"
@@ -3657,12 +3676,20 @@ msgid "Open Emoji Chooser"
 msgstr "_Напісаць ліст"
 
 #, fuzzy
+msgid "Open File"
+msgstr "_Адкрыць дырэкторыю з файлам"
+
+#, fuzzy
 msgid "Open File?"
 msgstr "_Адкрыць дырэкторыю з файлам"
 
 #, fuzzy
 msgid "Open Folder"
 msgstr "_Адкрыць дырэкторыю з файлам"
+
+#, fuzzy
+msgid "Open Link"
+msgstr "Адкрыць _спасылку"
 
 #, fuzzy
 msgid "Open Link in _Browser"
@@ -5529,10 +5556,17 @@ msgid ""
 "note that this can have other side effects."
 msgstr ""
 
+msgid "The content of the clipboard can't be pasted."
+msgstr ""
+
 msgid ""
 "The following warnings came up while trying to verify the provider's "
 "certificate"
 msgstr ""
+
+#, fuzzy
+msgid "The image could not be read from the clipboard."
+msgstr "Немагчыма знайсці сервіс"
 
 msgid "The last message was written on a mobile client"
 msgstr ""
@@ -7432,10 +7466,6 @@ msgstr ""
 #~ msgstr "Асабістыя звесткі"
 
 #, fuzzy
-#~ msgid "Copy Email Address"
-#~ msgstr "_Скапіяваць JID / паштовы адрас"
-
-#, fuzzy
 #~ msgid "Copy Link"
 #~ msgstr "_Скапіяваць адрас спасылкі"
 
@@ -7825,10 +7855,6 @@ msgstr ""
 #, fuzzy
 #~ msgid "Online Status"
 #~ msgstr "Стан"
-
-#, fuzzy
-#~ msgid "Open Link"
-#~ msgstr "Адкрыць _спасылку"
 
 #, fuzzy
 #~ msgid "Open Link in Browser"

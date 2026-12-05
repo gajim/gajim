@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 11:52+0000\n"
+"POT-Creation-Date: 2026-12-02 17:49+0000\n"
 "PO-Revision-Date: 2025-05-19 16:12+0000\n"
 "Last-Translator: Rui Simoes <ruisimoes@centrauto.pt>\n"
 "Language-Team: Portuguese <https://translate.gajim.org/projects/gajim/master/"
@@ -188,6 +188,10 @@ msgstr "%s está chamando"
 #, python-format
 msgid "%s is not a valid loglevel"
 msgstr "%s não é um nível de log válido"
+
+#, python-format
+msgid "%s is not online at this moment"
+msgstr ""
 
 #, fuzzy, python-format
 msgid "%s is typing…"
@@ -520,6 +524,10 @@ msgstr "Adicionar Conta"
 #, fuzzy
 msgid "Add Account…"
 msgstr "_Adicionar Contato…"
+
+#, fuzzy
+msgid "Add Address"
+msgstr "Endereço"
 
 msgid "Add Contact"
 msgstr "Adicionar Contato"
@@ -1472,6 +1480,16 @@ msgstr "Copiar"
 
 msgid "Copy Address"
 msgstr "Copiar Endereço"
+
+msgid "Copy Email Address"
+msgstr "Copiar Endereço de Email"
+
+#, fuzzy
+msgid "Copy Link Address"
+msgstr "Copiar Endereço"
+
+msgid "Copy Phone Number"
+msgstr ""
 
 #, fuzzy
 msgid "Copy Text"
@@ -3455,11 +3473,19 @@ msgid "Open Emoji Chooser"
 msgstr "Abrir Compositor de E-mail"
 
 #, fuzzy
+msgid "Open File"
+msgstr "Abrir Pasta"
+
+#, fuzzy
 msgid "Open File?"
 msgstr "Abrir Pasta"
 
 msgid "Open Folder"
 msgstr "Abrir Pasta"
+
+#, fuzzy
+msgid "Open Link"
+msgstr "Abra com _Link"
 
 msgid "Open Link in _Browser"
 msgstr "Abrir Link no _Navegador"
@@ -5212,12 +5238,19 @@ msgstr ""
 "O contato será informado de que você parou de compartilhar seu status. "
 "Observe que isso pode ter outros efeitos colaterais."
 
+msgid "The content of the clipboard can't be pasted."
+msgstr ""
+
 #, fuzzy
 msgid ""
 "The following warnings came up while trying to verify the provider's "
 "certificate"
 msgstr ""
 "Os seguintes avisos surgiram ao tentar verificar o certificado do servidor"
+
+#, fuzzy
+msgid "The image could not be read from the clipboard."
+msgstr "A imagem selecionada não pôde ser carregada."
 
 msgid "The last message was written on a mobile client"
 msgstr "A última mensagem foi escrita em um cliente móvel"
@@ -7120,9 +7153,6 @@ msgstr "…ou solte aqui"
 #~ msgid "Copy Certificate Information"
 #~ msgstr "Copiar Informações do Certificado"
 
-#~ msgid "Copy Email Address"
-#~ msgstr "Copiar Endereço de Email"
-
 #, fuzzy
 #~ msgid "Copy Link"
 #~ msgstr "_Copiar Link"
@@ -7636,10 +7666,6 @@ msgstr "…ou solte aqui"
 
 #~ msgid "Online Status"
 #~ msgstr "Status Online"
-
-#, fuzzy
-#~ msgid "Open Link"
-#~ msgstr "Abra com _Link"
 
 #~ msgid "Open Link in Browser"
 #~ msgstr "Abrir link no Navegador"

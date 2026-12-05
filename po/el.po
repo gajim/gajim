@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 11:52+0000\n"
+"POT-Creation-Date: 2026-12-02 17:49+0000\n"
 "PO-Revision-Date: 2026-03-29 09:19+0000\n"
 "Last-Translator: Suiberis <suiberis@proton.me>\n"
 "Language-Team: Greek <https://translate.gajim.org/projects/gajim/master/el/"
@@ -192,6 +192,10 @@ msgstr ""
 
 #, python-format
 msgid "%s is not a valid loglevel"
+msgstr ""
+
+#, python-format
+msgid "%s is not online at this moment"
 msgstr ""
 
 #, fuzzy, python-format
@@ -550,6 +554,10 @@ msgstr "_Προσθήκη επαφής..."
 #, fuzzy
 msgid "Add Account…"
 msgstr "_Προσθήκη επαφής..."
+
+#, fuzzy
+msgid "Add Address"
+msgstr "Διεύθυνση"
 
 #, fuzzy
 msgid "Add Contact"
@@ -1568,6 +1576,17 @@ msgstr "Δωμάτιο:"
 #, fuzzy
 msgid "Copy Address"
 msgstr "Α_ντιγραφή JID/Email διεύθυνσης"
+
+#, fuzzy
+msgid "Copy Email Address"
+msgstr "Α_ντιγραφή JID/Email διεύθυνσης"
+
+#, fuzzy
+msgid "Copy Link Address"
+msgstr "Α_ντιγραφή JID/Email διεύθυνσης"
+
+msgid "Copy Phone Number"
+msgstr ""
 
 #, fuzzy
 msgid "Copy Text"
@@ -3666,12 +3685,20 @@ msgid "Open Emoji Chooser"
 msgstr "_Άνοιγμα προγράμματος αλληλογραφίας"
 
 #, fuzzy
+msgid "Open File"
+msgstr "_Άνοιγμα του περιέχοντος φακέλου"
+
+#, fuzzy
 msgid "Open File?"
 msgstr "_Άνοιγμα του περιέχοντος φακέλου"
 
 #, fuzzy
 msgid "Open Folder"
 msgstr "_Άνοιγμα του περιέχοντος φακέλου"
+
+#, fuzzy
+msgid "Open Link"
+msgstr "Το άνοιγμα του συνδέσμου απέτυχε"
 
 #, fuzzy
 msgid "Open Link in _Browser"
@@ -5536,10 +5563,17 @@ msgid ""
 "note that this can have other side effects."
 msgstr ""
 
+msgid "The content of the clipboard can't be pasted."
+msgstr ""
+
 msgid ""
 "The following warnings came up while trying to verify the provider's "
 "certificate"
 msgstr ""
+
+#, fuzzy
+msgid "The image could not be read from the clipboard."
+msgstr "Η υπηρεσία δεν ήταν δυνατό να βρεθεί"
 
 msgid "The last message was written on a mobile client"
 msgstr ""
@@ -7454,10 +7488,6 @@ msgstr ""
 #~ msgstr "Πληροφορίες επαφής"
 
 #, fuzzy
-#~ msgid "Copy Email Address"
-#~ msgstr "Α_ντιγραφή JID/Email διεύθυνσης"
-
-#, fuzzy
 #~ msgid "Copy Link"
 #~ msgstr "_Αντιγραφή τοποθεσίας δεσμού"
 
@@ -7837,10 +7867,6 @@ msgstr ""
 #, fuzzy
 #~ msgid "Online Status"
 #~ msgstr "Κατάσταση"
-
-#, fuzzy
-#~ msgid "Open Link"
-#~ msgstr "Το άνοιγμα του συνδέσμου απέτυχε"
 
 #, fuzzy
 #~ msgid "Open Link in Browser"

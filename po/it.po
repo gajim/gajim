@@ -22,7 +22,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 11:52+0000\n"
+"POT-Creation-Date: 2026-12-02 17:49+0000\n"
 "PO-Revision-Date: 2026-03-09 10:19+0000\n"
 "Last-Translator: Roberto Resoli <roberto@resolutions.it>\n"
 "Language-Team: Italian <https://translate.gajim.org/projects/gajim/master/it/"
@@ -205,6 +205,10 @@ msgstr "%s sta chiamando"
 #, python-format
 msgid "%s is not a valid loglevel"
 msgstr "%s non è un livello di registro valido"
+
+#, python-format
+msgid "%s is not online at this moment"
+msgstr ""
 
 #, python-format
 msgid "%s is typing…"
@@ -530,6 +534,10 @@ msgstr "Aggiungi Account"
 #, fuzzy
 msgid "Add Account…"
 msgstr "_Aggiungi Account…"
+
+#, fuzzy
+msgid "Add Address"
+msgstr "Indirizzo"
 
 msgid "Add Contact"
 msgstr "Aggiungi Contatto"
@@ -1450,6 +1458,16 @@ msgstr "Copia"
 
 msgid "Copy Address"
 msgstr "Copia Indirizzo"
+
+msgid "Copy Email Address"
+msgstr "Copia Indirizzo Email"
+
+#, fuzzy
+msgid "Copy Link Address"
+msgstr "Copia Indirizzo"
+
+msgid "Copy Phone Number"
+msgstr ""
 
 msgid "Copy Text"
 msgstr "Copia testo"
@@ -3326,11 +3344,19 @@ msgid "Open Emoji Chooser"
 msgstr "Apri Compositore Email"
 
 #, fuzzy
+msgid "Open File"
+msgstr "Apri Cartella"
+
+#, fuzzy
 msgid "Open File?"
 msgstr "Apri Cartella"
 
 msgid "Open Folder"
 msgstr "Apri Cartella"
+
+#, fuzzy
+msgid "Open Link"
+msgstr "Apri come _Collegamento"
 
 msgid "Open Link in _Browser"
 msgstr "Apri Collegamento nel _Browser"
@@ -5011,11 +5037,18 @@ msgstr ""
 "Il contatto sarà informato che avrete smesso di condividere lo stato. Questa "
 "operazione può avere altri effetti collaterali."
 
+msgid "The content of the clipboard can't be pasted."
+msgstr ""
+
 msgid ""
 "The following warnings came up while trying to verify the provider's "
 "certificate"
 msgstr ""
 "Durante la verifica del certificato del server sono apparsi i seguenti avvisi"
+
+#, fuzzy
+msgid "The image could not be read from the clipboard."
+msgstr "L'immagine selezionata non può essere caricata."
 
 msgid "The last message was written on a mobile client"
 msgstr "L'ultimo messaggio è stato scritto su un client mobile"
@@ -6876,9 +6909,6 @@ msgstr "…o trascinalo qui"
 #~ msgid "Copy Certificate Information"
 #~ msgstr "Copia Informazioni Certificato"
 
-#~ msgid "Copy Email Address"
-#~ msgstr "Copia Indirizzo Email"
-
 #~ msgid "Copy Link"
 #~ msgstr "Copia collegamento"
 
@@ -7408,10 +7438,6 @@ msgstr "…o trascinalo qui"
 #, fuzzy
 #~ msgid "Online Status"
 #~ msgstr "Nuovo Stato"
-
-#, fuzzy
-#~ msgid "Open Link"
-#~ msgstr "Apri come _Collegamento"
 
 #~ msgid "Open Link in Browser"
 #~ msgstr "Apri Collegamento nel Browser"

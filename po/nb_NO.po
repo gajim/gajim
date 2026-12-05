@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 11:52+0000\n"
+"POT-Creation-Date: 2026-12-02 17:49+0000\n"
 "PO-Revision-Date: 2025-04-18 08:12+0000\n"
 "Last-Translator: lovetox <philipp@hoerist.com>\n"
 "Language-Team: Norwegian Bokmål <https://translate.gajim.org/projects/gajim/"
@@ -187,6 +187,10 @@ msgstr ""
 #, python-format
 msgid "%s is not a valid loglevel"
 msgstr "%s er ikke et gyldig loggnivå"
+
+#, python-format
+msgid "%s is not online at this moment"
+msgstr ""
 
 #, fuzzy, python-format
 msgid "%s is typing…"
@@ -540,6 +544,10 @@ msgstr "Legg til kontakt…"
 #, fuzzy
 msgid "Add Account…"
 msgstr "Legg til kontakt…"
+
+#, fuzzy
+msgid "Add Address"
+msgstr "Adresse"
 
 #, fuzzy
 msgid "Add Contact"
@@ -1556,6 +1564,17 @@ msgstr "Rom-JID"
 #, fuzzy
 msgid "Copy Address"
 msgstr "_Kopier JID/E-postadresse"
+
+#, fuzzy
+msgid "Copy Email Address"
+msgstr "_Kopier JID/E-postadresse"
+
+#, fuzzy
+msgid "Copy Link Address"
+msgstr "_Kopier JID/E-postadresse"
+
+msgid "Copy Phone Number"
+msgstr ""
 
 #, fuzzy
 msgid "Copy Text"
@@ -3650,12 +3669,20 @@ msgid "Open Emoji Chooser"
 msgstr "_Åpne E-post-behandler"
 
 #, fuzzy
+msgid "Open File"
+msgstr "_Åpne inneholdende katalog"
+
+#, fuzzy
 msgid "Open File?"
 msgstr "_Åpne inneholdende katalog"
 
 #, fuzzy
 msgid "Open Folder"
 msgstr "_Åpne inneholdende katalog"
+
+#, fuzzy
+msgid "Open Link"
+msgstr "Åpne som _lenke"
 
 #, fuzzy
 msgid "Open Link in _Browser"
@@ -5511,10 +5538,17 @@ msgid ""
 "note that this can have other side effects."
 msgstr ""
 
+msgid "The content of the clipboard can't be pasted."
+msgstr ""
+
 msgid ""
 "The following warnings came up while trying to verify the provider's "
 "certificate"
 msgstr ""
+
+#, fuzzy
+msgid "The image could not be read from the clipboard."
+msgstr "Tjenesten ble ikke funnet"
 
 msgid "The last message was written on a mobile client"
 msgstr ""
@@ -7450,10 +7484,6 @@ msgstr ""
 #~ msgstr "Kontaktinformasjon"
 
 #, fuzzy
-#~ msgid "Copy Email Address"
-#~ msgstr "_Kopier JID/E-postadresse"
-
-#, fuzzy
 #~ msgid "Copy Link"
 #~ msgstr "_Kopier lenke-plassering"
 
@@ -7877,10 +7907,6 @@ msgstr ""
 #, fuzzy
 #~ msgid "Online Status"
 #~ msgstr "Status"
-
-#, fuzzy
-#~ msgid "Open Link"
-#~ msgstr "Åpne som _lenke"
 
 #, fuzzy
 #~ msgid "Open Link in Browser"

@@ -6,11 +6,11 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 11:52+0000\n"
-"PO-Revision-Date: 2026-10-17 05:20+0000\n"
+"POT-Creation-Date: 2026-12-02 17:49+0000\n"
+"PO-Revision-Date: 2026-12-05 19:20+0000\n"
 "Last-Translator: Baurzhan Muftakhidinov <baurthefirst@gmail.com>\n"
-"Language-Team: Kazakh <https://translate.gajim.org/projects/gajim/master/kk/"
-">\n"
+"Language-Team: Kazakh <https://translate.gajim.org/projects/gajim/master/kk/>"
+"\n"
 "Language: kk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -189,6 +189,10 @@ msgstr "%s қоңырау шалуда"
 #, python-format
 msgid "%s is not a valid loglevel"
 msgstr "%s дұрыс loglevel емес"
+
+#, python-format
+msgid "%s is not online at this moment"
+msgstr "%s қазір желіде емес"
 
 #, python-format
 msgid "%s is typing…"
@@ -509,6 +513,9 @@ msgstr "Тіркелгі қосу"
 msgid "Add Account…"
 msgstr "Тіркелгіні қосу…"
 
+msgid "Add Address"
+msgstr "Адресті қосу"
+
 msgid "Add Contact"
 msgstr "Контакт қосу"
 
@@ -551,9 +558,8 @@ msgstr "Тіркелгіңізге атау мен түс қосу"
 msgid "Add a setting you would like to change"
 msgstr "Өзгерткіңіз келетін баптауды қосыңыз"
 
-#, fuzzy
 msgid "Add affiliation"
-msgstr "Қатысуы"
+msgstr "Қатыстылықты қосу"
 
 msgid "Add new Theme"
 msgstr "Жаңа теманы қосу"
@@ -888,9 +894,8 @@ msgstr "Сақтық көшірме қатесі"
 msgid "Backup Now"
 msgstr "Сақтық көшірмені қазір жасау"
 
-#, fuzzy
 msgid "Backup Password"
-msgstr "Сіздің сақтық көшірме пароліңіз"
+msgstr "Сақтық көшірме паролі"
 
 msgid "Backup Secret Key"
 msgstr "Құпия кілттің сақтық көшірмесін жасау"
@@ -1200,7 +1205,7 @@ msgid "Clear Sound"
 msgstr "Дыбысты тазарту"
 
 msgid "Click Gajim’s icon in the Dock to restore the window."
-msgstr ""
+msgstr "Терезені қалпына келтіру үшін Dock ішіндегі Gajim таңбашасын шертіңіз."
 
 msgid "Click on contacts you would like to invite to this group chat."
 msgstr "Осы топтық чатқа шақырғыңыз келетін контакттарға шертіңіз."
@@ -1417,6 +1422,15 @@ msgstr "Көшіріп алу"
 
 msgid "Copy Address"
 msgstr "Адресін көшіріп алу"
+
+msgid "Copy Email Address"
+msgstr "Эл. пошта адресін көшіру"
+
+msgid "Copy Link Address"
+msgstr "Сілтеме адресін көшіріп алу"
+
+msgid "Copy Phone Number"
+msgstr "Телефон нөмірін көшіріп алу"
 
 msgid "Copy Text"
 msgstr "Мәтінді көшіріп алу"
@@ -2370,9 +2384,8 @@ msgstr "HTTPS тексеру"
 msgid "Hello, I am $name. %s"
 msgstr "Сәлем, мен - $name. %s"
 
-#, fuzzy
 msgid "Help"
-msgstr "_Көмек"
+msgstr "Көмек"
 
 msgid "Here you can add some feedback which helps reproducing this problem."
 msgstr ""
@@ -2570,7 +2583,7 @@ msgstr "Архивтен орнату"
 
 #, python-format
 msgid "Install the %s Plugin to use this encryption method."
-msgstr ""
+msgstr "Бұл шифрлеу әдісін пайдалану үшін %s плагинін орнатыңыз."
 
 msgid "Installation failed"
 msgstr "Орнату сәтсіз аяқталды"
@@ -2903,7 +2916,7 @@ msgstr "Әртүрлі"
 
 #, python-format
 msgid "Missing %s Plugin"
-msgstr ""
+msgstr "Жоқ болған %s плагині"
 
 msgid "Missing necessary encryption plugin"
 msgstr "Қажетті шифрлеу плагині жоқ"
@@ -3252,11 +3265,17 @@ msgstr "Эл. пошта құрастырушысын ашу"
 msgid "Open Emoji Chooser"
 msgstr "Эмодзи таңдау терезесін ашу"
 
+msgid "Open File"
+msgstr "Файлды ашу"
+
 msgid "Open File?"
 msgstr "Файлды ашу керек пе?"
 
 msgid "Open Folder"
 msgstr "Буманы ашу"
+
+msgid "Open Link"
+msgstr "Сілтемені ашу"
 
 msgid "Open Link in _Browser"
 msgstr "Сілтемені _браузерде ашу"
@@ -3871,9 +3890,8 @@ msgstr "Теманы өшіру"
 msgid "Remove Workspace?"
 msgstr "Жұмыс орнын өшіру керек пе?"
 
-#, fuzzy
 msgid "Remove affiliation"
-msgstr "Хабарландыруды өшіру"
+msgstr "Қатыстылықты өшіру"
 
 msgid "Remove from Contact List…"
 msgstr "Контактілер тізімінен өшіру…"
@@ -4459,7 +4477,7 @@ msgstr ""
 "көрсету"
 
 msgid "Show matching rules for addresses"
-msgstr ""
+msgstr "Адрестер үшін сәйкестендіру ережелерін көрсету"
 
 msgid ""
 "Show message meta data (avatar, nickname, timestamp) only once, if there are "
@@ -4700,7 +4718,7 @@ msgstr "Кілт сәтті импортталды."
 msgid "Support"
 msgstr "Қолдау"
 
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid ""
 "Sure you want to quit Gajim?\n"
 "You won’t be able to send and receive messages if you do.\n"
@@ -4708,12 +4726,11 @@ msgid ""
 "Alternatively, you can either minimize Gajim’s window, or hide it "
 "completely. {restore_hint}"
 msgstr ""
-"Gajim-нен шығуға сенімдісіз бе?\n"
-"Шықсаңыз, хабарламаларды жібере және ала алмайсыз.\n"
+"Gajim қолданбасынан шығу керек пе?\n"
+"Олай істесеңіз, хабарламаларды жібере және қабылдай алмайсыз.\n"
 "\n"
-"Оның орнына Gajim терезесін жиырып қоюға немесе оны толығымен жасыруға "
-"болады. Терезені қалпына келтіру үшін Gajim жүйелік трей таңбашасын "
-"пайдаланыңыз."
+"Балама ретінде, Gajim терезесін қайыруға немесе оны толығымен жасыруға "
+"болады. {restore_hint}"
 
 msgid "Switch to Chat 1"
 msgstr "1-ші чатқа ауысу"
@@ -4874,10 +4891,16 @@ msgstr ""
 "Контакт қалып-күйіңізді бөлісуді тоқтатқаныңыз туралы хабарланады. Бұның "
 "басқа жанама әсерлері болуы мүмкін екенін ескеріңіз."
 
+msgid "The content of the clipboard can't be pasted."
+msgstr "Алмасу буферінің мазмұнын кірістіру мүмкін емес."
+
 msgid ""
 "The following warnings came up while trying to verify the provider's "
 "certificate"
 msgstr "Провайдер сертификатын тексеру кезінде келесі ескертулер пайда болды"
+
+msgid "The image could not be read from the clipboard."
+msgstr "Суретті алмасу буферінен оқу мүмкін болмады."
 
 msgid "The last message was written on a mobile client"
 msgstr "Соңғы хабарлама мобильді клиентте жазылған"
@@ -5400,9 +5423,8 @@ msgstr "Аватар суретін жүктеу сәтсіз аяқталды: 
 msgid "Uploading via HTTP File Upload…"
 msgstr "HTTP File Upload арқылы жүктеп салу…"
 
-#, fuzzy
 msgid "Uptime"
-msgstr "Сервердің жұмыс уақыты"
+msgstr "Жұмыс уақыты"
 
 msgid "Use \"//\" to start a message with a slash \"/\"."
 msgstr ""
@@ -5413,6 +5435,7 @@ msgstr "GSSAPI қолдану"
 
 msgid "Use Gajim’s system tray icon to restore the window."
 msgstr ""
+"Терезені қалпына келтіру үшін Gajim жүйелік трей таңбашасын пайдаланыңыз."
 
 msgid "Use HTTP2 for requests if there is server support"
 msgstr "Сервер қолдауы болса, сұраулар үшін HTTP2 пайдалану"
@@ -5881,9 +5904,8 @@ msgctxt "User status"
 msgid "_Free for Chat"
 msgstr "Чат үшін б_ос"
 
-#, fuzzy
 msgid "_Hide (Dock Icon)"
-msgstr "_Жасыру (трей таңбашасы)"
+msgstr "_Жасыру (Dock таңбашасы)"
 
 msgid "_Hide (Tray Icon)"
 msgstr "_Жасыру (трей таңбашасы)"
@@ -6689,9 +6711,6 @@ msgstr "…немесе оны осында тастаңыз"
 #~ msgid "Copy Certificate Information"
 #~ msgstr "Сертификат ақпаратын көшіріп алу"
 
-#~ msgid "Copy Email Address"
-#~ msgstr "Эл. пошта адресін көшіру"
-
 #~ msgid "Copy Link"
 #~ msgstr "Сілтемені көшіріп алу"
 
@@ -7205,9 +7224,6 @@ msgstr "…немесе оны осында тастаңыз"
 
 #~ msgid "Online Status"
 #~ msgstr "Желідегі күйі"
-
-#~ msgid "Open Link"
-#~ msgstr "Сілтемені ашу"
 
 #~ msgid "Open Link in Browser"
 #~ msgstr "Сілтемені браузерде ашу"

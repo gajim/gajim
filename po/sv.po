@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 11:52+0000\n"
+"POT-Creation-Date: 2026-12-02 17:49+0000\n"
 "PO-Revision-Date: 2024-09-22 06:13+0000\n"
 "Last-Translator: John Doe <imsv@linuxkompis.se>\n"
 "Language-Team: Swedish <https://translate.gajim.org/projects/gajim/master/sv/"
@@ -182,6 +182,10 @@ msgstr "%s ringer"
 #, python-format
 msgid "%s is not a valid loglevel"
 msgstr "%s är inte en giltig loggnivå"
+
+#, python-format
+msgid "%s is not online at this moment"
+msgstr ""
 
 #, python-format
 msgid "%s is typing…"
@@ -509,6 +513,10 @@ msgstr "Lägg till konto"
 #, fuzzy
 msgid "Add Account…"
 msgstr "_Lägg till kontakt..."
+
+#, fuzzy
+msgid "Add Address"
+msgstr "Adress"
 
 msgid "Add Contact"
 msgstr "Lägg till kontakt"
@@ -1484,6 +1492,17 @@ msgstr "Kopiera"
 
 msgid "Copy Address"
 msgstr "Kopiera adress"
+
+#, fuzzy
+msgid "Copy Email Address"
+msgstr "_Kopiera JID/e-postadress"
+
+#, fuzzy
+msgid "Copy Link Address"
+msgstr "Kopiera adress"
+
+msgid "Copy Phone Number"
+msgstr ""
 
 #, fuzzy
 msgid "Copy Text"
@@ -3474,11 +3493,18 @@ msgid "Open Emoji Chooser"
 msgstr "Öppna e-postkompositör"
 
 #, fuzzy
+msgid "Open File"
+msgstr "Öppna mapp"
+
+#, fuzzy
 msgid "Open File?"
 msgstr "Öppna mapp"
 
 msgid "Open Folder"
 msgstr "Öppna mapp"
+
+msgid "Open Link"
+msgstr "Öppna länk"
 
 msgid "Open Link in _Browser"
 msgstr "Öppna länk i _Webbläsaren"
@@ -5309,10 +5335,17 @@ msgid ""
 "note that this can have other side effects."
 msgstr ""
 
+msgid "The content of the clipboard can't be pasted."
+msgstr ""
+
 msgid ""
 "The following warnings came up while trying to verify the provider's "
 "certificate"
 msgstr ""
+
+#, fuzzy
+msgid "The image could not be read from the clipboard."
+msgstr "Denna tjänst kunde inte hittas"
 
 msgid "The last message was written on a mobile client"
 msgstr ""
@@ -7262,10 +7295,6 @@ msgstr ""
 #~ msgid "Copy Certificate Information"
 #~ msgstr "Kontaktinformation"
 
-#, fuzzy
-#~ msgid "Copy Email Address"
-#~ msgstr "_Kopiera JID/e-postadress"
-
 #~ msgid "Copy Link"
 #~ msgstr "Kopiera länk"
 
@@ -7707,9 +7736,6 @@ msgstr ""
 
 #~ msgid "Online Status"
 #~ msgstr "Onlinestatus"
-
-#~ msgid "Open Link"
-#~ msgstr "Öppna länk"
 
 #~ msgid "Open Link in Browser"
 #~ msgstr "Öppna länk i webbläsaren"

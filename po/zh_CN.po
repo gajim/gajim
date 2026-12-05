@@ -16,8 +16,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 11:52+0000\n"
-"PO-Revision-Date: 2026-08-24 01:20+0000\n"
+"POT-Creation-Date: 2026-12-02 17:49+0000\n"
+"PO-Revision-Date: 2026-12-03 01:20+0000\n"
 "Last-Translator: Footboard3754 <Footboard3754@users.noreply.translate.gajim."
 "org>\n"
 "Language-Team: Chinese (Simplified) <https://translate.gajim.org/projects/"
@@ -191,6 +191,10 @@ msgid "%s is not a valid loglevel"
 msgstr "%s 不是有效的日志级别"
 
 #, python-format
+msgid "%s is not online at this moment"
+msgstr "%s 目前不在线"
+
+#, python-format
 msgid "%s is typing…"
 msgstr "%s 正在输入…"
 
@@ -281,10 +285,10 @@ msgstr "1 年"
 msgid "1 hour"
 msgstr "1 小时"
 
-#, fuzzy, python-format
+#, python-format
 msgid "1 message will be deleted from you local chat history"
 msgid_plural "%(count)d messages will be deleted from your local chat history"
-msgstr[0] "此消息将从您的本地聊天记录中删除"
+msgstr[0] "%(count)d 条消息将从您的本地聊天记录中删除"
 
 msgid "2 Days"
 msgstr "2 天"
@@ -505,6 +509,9 @@ msgstr "添加账号"
 msgid "Add Account…"
 msgstr "添加账号…"
 
+msgid "Add Address"
+msgstr "添加地址"
+
 msgid "Add Contact"
 msgstr "添加联系人"
 
@@ -547,9 +554,8 @@ msgstr "为您的账号添加名称和颜色"
 msgid "Add a setting you would like to change"
 msgstr "添加要更改的设置"
 
-#, fuzzy
 msgid "Add affiliation"
-msgstr "从属关系"
+msgstr "添加从属关系"
 
 msgid "Add new Theme"
 msgstr "添加新主题"
@@ -869,9 +875,8 @@ msgstr "备份错误"
 msgid "Backup Now"
 msgstr "立即备份"
 
-#, fuzzy
 msgid "Backup Password"
-msgstr "您的备份密码"
+msgstr "备份密码"
 
 msgid "Backup Secret Key"
 msgstr "备份私钥"
@@ -1053,9 +1058,8 @@ msgstr "更改密码"
 msgid "Change Subject"
 msgstr "更改主题"
 
-#, fuzzy
 msgid "Change group chat’s picture"
-msgstr "更改头像"
+msgstr "更改群聊头像"
 
 msgid "Change your account’s password, etc."
 msgstr "更改您的账号密码等"
@@ -1174,7 +1178,7 @@ msgid "Clear Sound"
 msgstr "清除声音"
 
 msgid "Click Gajim’s icon in the Dock to restore the window."
-msgstr ""
+msgstr "点击 Dock 栏中的 Gajim 图标以恢复窗口。"
 
 msgid "Click on contacts you would like to invite to this group chat."
 msgstr "点击要邀请加入此群聊的联系人。"
@@ -1388,6 +1392,15 @@ msgstr "复制"
 msgid "Copy Address"
 msgstr "复制地址"
 
+msgid "Copy Email Address"
+msgstr "复制电子邮件地址"
+
+msgid "Copy Link Address"
+msgstr "复制链接地址"
+
+msgid "Copy Phone Number"
+msgstr "复制电话号码"
+
 msgid "Copy Text"
 msgstr "复制文本"
 
@@ -1549,7 +1562,6 @@ msgstr "删除指纹？"
 msgid "Delete Message Locally?"
 msgstr "删除本地消息？"
 
-#, fuzzy
 msgctxt "Message row action"
 msgid "Delete Messages Locally…"
 msgstr "删除本地消息…"
@@ -1560,9 +1572,8 @@ msgstr "删除节点？"
 msgid "Delete Theme?"
 msgstr "删除主题？"
 
-#, fuzzy
 msgid "Delete messages…"
-msgstr "选择消息…"
+msgstr "删除消息…"
 
 msgid "Deny"
 msgstr "拒绝"
@@ -1966,10 +1977,10 @@ msgstr ""
 "状态更新，让您的表达更生动传神。"
 
 msgid "Extend selection one word left"
-msgstr ""
+msgstr "向左扩展选择（一个单词）"
 
 msgid "Extend selection one word right"
-msgstr ""
+msgstr "向右扩展选择（一个单词）"
 
 msgid "Extended Address"
 msgstr "扩展地址"
@@ -2324,9 +2335,8 @@ msgstr "HTTPS 验证"
 msgid "Hello, I am $name. %s"
 msgstr "您好，我是 $name。%s"
 
-#, fuzzy
 msgid "Help"
-msgstr "帮助(_H)"
+msgstr "帮助"
 
 msgid "Here you can add some feedback which helps reproducing this problem."
 msgstr "您可以在此处添加一些有助于重现此问题的反馈。"
@@ -2515,7 +2525,7 @@ msgstr "从归档文件安装"
 
 #, python-format
 msgid "Install the %s Plugin to use this encryption method."
-msgstr ""
+msgstr "安装 %s 插件以使用此加密方法。"
 
 msgid "Installation failed"
 msgstr "安装失败"
@@ -2790,9 +2800,8 @@ msgctxt "Group chat feature"
 msgid "Members Only"
 msgstr "仅成员"
 
-#, fuzzy
 msgid "Mention…"
-msgstr "添加回应…"
+msgstr "提及…"
 
 msgid "Message"
 msgstr "消息"
@@ -2847,7 +2856,7 @@ msgstr "杂项"
 
 #, python-format
 msgid "Missing %s Plugin"
-msgstr ""
+msgstr "缺少 %s 插件"
 
 msgid "Missing necessary encryption plugin"
 msgstr "缺少必要的加密插件"
@@ -2900,10 +2909,10 @@ msgid "Move Contact to New Group?"
 msgstr "将联系人移动到新分组？"
 
 msgid "Move cursor one word left"
-msgstr ""
+msgstr "向左移动光标（一个单词）"
 
 msgid "Move cursor one word right"
-msgstr ""
+msgstr "向右移动光标（一个单词）"
 
 msgid "Move to Group"
 msgstr "移动到分组"
@@ -3195,11 +3204,17 @@ msgstr "打开电子邮件编辑器"
 msgid "Open Emoji Chooser"
 msgstr "打开表情符号选择器"
 
+msgid "Open File"
+msgstr "打开文件"
+
 msgid "Open File?"
 msgstr "打开文件？"
 
 msgid "Open Folder"
 msgstr "打开文件夹"
+
+msgid "Open Link"
+msgstr "打开链接"
 
 msgid "Open Link in _Browser"
 msgstr "在浏览器中打开链接(_B)"
@@ -3803,9 +3818,8 @@ msgstr "移除主题"
 msgid "Remove Workspace?"
 msgstr "移除工作区？"
 
-#, fuzzy
 msgid "Remove affiliation"
-msgstr "移除通知"
+msgstr "移除从属关系"
 
 msgid "Remove from Contact List…"
 msgstr "从联系人列表移除…"
@@ -4383,7 +4397,7 @@ msgid ""
 msgstr "如果服务器支持 XEP-0258，则显示描述消息机密性的标签"
 
 msgid "Show matching rules for addresses"
-msgstr ""
+msgstr "显示地址匹配规则"
 
 msgid ""
 "Show message meta data (avatar, nickname, timestamp) only once, if there are "
@@ -4607,14 +4621,13 @@ msgstr "已成功与设备 {device_id} 建立新会话。"
 msgid "Successfully imported key from server."
 msgstr "已成功从服务器导入密钥。"
 
-#, fuzzy
 msgid "Successfully imported key."
-msgstr "已成功从服务器导入密钥。"
+msgstr "已成功导入密钥。"
 
 msgid "Support"
 msgstr "支持"
 
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid ""
 "Sure you want to quit Gajim?\n"
 "You won’t be able to send and receive messages if you do.\n"
@@ -4625,8 +4638,7 @@ msgstr ""
 "确定要退出 Gajim？\n"
 "退出后，您将无法发送和接收消息。\n"
 "\n"
-"另外，您可以最小化或完全隐藏 Gajim 的窗口。使用 Gajim 的系统托盘图标恢复窗"
-"口。"
+"另外，您可以最小化或完全隐藏 Gajim 的窗口。{restore_hint}"
 
 msgid "Switch to Chat 1"
 msgstr "切换至聊天 1"
@@ -4786,10 +4798,16 @@ msgid ""
 msgstr ""
 "联系人将收到您已停止分享状态的通知。请注意，此操作可能会有其他连带影响。"
 
+msgid "The content of the clipboard can't be pasted."
+msgstr "无法粘贴剪贴板的内容。"
+
 msgid ""
 "The following warnings came up while trying to verify the provider's "
 "certificate"
 msgstr "尝试验证提供者的证书时出现以下警告"
+
+msgid "The image could not be read from the clipboard."
+msgstr "无法从剪贴板读取图片。"
 
 msgid "The last message was written on a mobile client"
 msgstr "最后一条消息是在移动客户端上写的"
@@ -4972,12 +4990,12 @@ msgstr "此消息已使用新版 OpenPGP 加密且无法解密。"
 msgid ""
 "This participant will be removed and will be prevented from joining the chat "
 "again. You can specify a reason (optional)."
-msgstr ""
+msgstr "此参与者将被移除，并将被禁止再次加入聊天。您可以指定原因（选填）。"
 
 msgid ""
 "This participant will be removed from the chat, but they can join again "
 "later. You can specify a reason (optional)."
-msgstr ""
+msgstr "此参与者将被从聊天中移除，但稍后仍可再次加入。您可以指定原因（选填）。"
 
 msgid "This plugin is managed by your operating system"
 msgstr "此插件由您的操作系统管理"
@@ -5292,9 +5310,8 @@ msgstr "上传头像图片失败：%s"
 msgid "Uploading via HTTP File Upload…"
 msgstr "正在通过 HTTP 文件上传进行上传…"
 
-#, fuzzy
 msgid "Uptime"
-msgstr "服务器运行时间"
+msgstr "运行时间"
 
 msgid "Use \"//\" to start a message with a slash \"/\"."
 msgstr "使用“//”以斜杠“/”开始消息。"
@@ -5303,7 +5320,7 @@ msgid "Use GSSAPI"
 msgstr "使用 GSSAPI"
 
 msgid "Use Gajim’s system tray icon to restore the window."
-msgstr ""
+msgstr "使用 Gajim 的系统托盘图标以恢复窗口。"
 
 msgid "Use HTTP2 for requests if there is server support"
 msgstr "如果服务器支持，为请求使用 HTTP2"
@@ -5615,7 +5632,7 @@ msgstr "您将对此联系人显示为离线，且不会继续接收其消息。
 msgid ""
 "You will not see further messages from %(name)s, but they can still see your "
 "messages."
-msgstr ""
+msgstr "您将无法再看到来自 %(name)s 的消息，但对方仍能看到您的消息。"
 
 msgid "Your Backup Password"
 msgstr "您的备份密码"
@@ -5761,9 +5778,8 @@ msgctxt "User status"
 msgid "_Free for Chat"
 msgstr "有空聊天(_F)"
 
-#, fuzzy
 msgid "_Hide (Dock Icon)"
-msgstr "隐藏(托盘图标)(_H)"
+msgstr "隐藏(Dock 图标)(_H)"
 
 msgid "_Hide (Tray Icon)"
 msgstr "隐藏(托盘图标)(_H)"
@@ -6607,9 +6623,6 @@ msgstr "…或将其拖放到此处"
 #~ msgid "Copy Certificate Information"
 #~ msgstr "复制证书信息"
 
-#~ msgid "Copy Email Address"
-#~ msgstr "复制电子邮件地址"
-
 #~ msgid "Copy Link"
 #~ msgstr "复制链接"
 
@@ -7130,9 +7143,6 @@ msgstr "…或将其拖放到此处"
 
 #~ msgid "Online Status"
 #~ msgstr "在线状态"
-
-#~ msgid "Open Link"
-#~ msgstr "打开链接"
 
 #~ msgid "Open Link in Browser"
 #~ msgstr "在浏览器中打开链接"

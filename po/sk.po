@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 11:52+0000\n"
+"POT-Creation-Date: 2026-12-02 17:49+0000\n"
 "PO-Revision-Date: 2010-02-28 20:43+0100\n"
 "Last-Translator: Pavol Klačanský <pavol@klacansky.com>\n"
 "Language-Team: Slovak <sk-i18n@lists.linux.sk>\n"
@@ -181,6 +181,10 @@ msgstr ""
 
 #, python-format
 msgid "%s is not a valid loglevel"
+msgstr ""
+
+#, python-format
+msgid "%s is not online at this moment"
 msgstr ""
 
 #, fuzzy, python-format
@@ -543,6 +547,10 @@ msgstr "_Pridať kontakt..."
 #, fuzzy
 msgid "Add Account…"
 msgstr "_Pridať kontakt..."
+
+#, fuzzy
+msgid "Add Address"
+msgstr "_Adresa:"
 
 #, fuzzy
 msgid "Add Contact"
@@ -1570,6 +1578,17 @@ msgstr "JID miestnosti"
 #, fuzzy
 msgid "Copy Address"
 msgstr "_Kopírovať JID/e-mailovú adresu"
+
+#, fuzzy
+msgid "Copy Email Address"
+msgstr "_Kopírovať JID/e-mailovú adresu"
+
+#, fuzzy
+msgid "Copy Link Address"
+msgstr "_Kopírovať JID/e-mailovú adresu"
+
+msgid "Copy Phone Number"
+msgstr ""
 
 #, fuzzy
 msgid "Copy Text"
@@ -3658,12 +3677,20 @@ msgid "Open Emoji Chooser"
 msgstr "_Otvoriť tvorbu E-mailu"
 
 #, fuzzy
+msgid "Open File"
+msgstr "_Otvoriť priečinok s obsahom"
+
+#, fuzzy
 msgid "Open File?"
 msgstr "_Otvoriť priečinok s obsahom"
 
 #, fuzzy
 msgid "Open Folder"
 msgstr "_Otvoriť priečinok s obsahom"
+
+#, fuzzy
+msgid "Open Link"
+msgstr "Otvoriť ako _odkaz"
 
 #, fuzzy
 msgid "Open Link in _Browser"
@@ -5529,10 +5556,17 @@ msgid ""
 "note that this can have other side effects."
 msgstr ""
 
+msgid "The content of the clipboard can't be pasted."
+msgstr ""
+
 msgid ""
 "The following warnings came up while trying to verify the provider's "
 "certificate"
 msgstr ""
+
+#, fuzzy
+msgid "The image could not be read from the clipboard."
+msgstr "Služba nebola nájdená"
 
 msgid "The last message was written on a mobile client"
 msgstr ""
@@ -7454,10 +7488,6 @@ msgstr ""
 #~ msgstr "Kontaktné informácie"
 
 #, fuzzy
-#~ msgid "Copy Email Address"
-#~ msgstr "_Kopírovať JID/e-mailovú adresu"
-
-#, fuzzy
 #~ msgid "Copy Link"
 #~ msgstr "_Kopírovať umiestnenie odkazu"
 
@@ -7845,10 +7875,6 @@ msgstr ""
 #, fuzzy
 #~ msgid "Online Status"
 #~ msgstr "Stav"
-
-#, fuzzy
-#~ msgid "Open Link"
-#~ msgstr "Otvoriť ako _odkaz"
 
 #, fuzzy
 #~ msgid "Open Link in Browser"
