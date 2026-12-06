@@ -177,27 +177,6 @@ build-windows:
     paths:
       - windows_build/*.json
 
-build-windows-nightly:
-  image: registry.gitlab.com/gajim/gajim/build:latest
-  stage: build
-  rules:
-    - if: '$NIGHTLY_BUILD'
-    - if: '$WINDOWS_BUILD'
-  script:
-    - >
-      release-helper build-windows-pkg \
-        --account=lovetox \
-        --repository=https://gitlab.com/gajim/gajim \
-        --branch=$CI_COMMIT_BRANCH \
-        --version=$CURRENT_DATE_2 \
-        --commit-sha=$CI_COMMIT_SHA \
-        --api-key=$APPVEYOR_API_KEY \
-        .ci/appveyor.yml
-  artifacts:
-    expire_in: 1 day
-    paths:
-      - windows_build/*.json
-
 deploy-unix:
   image: registry.gitlab.com/gajim/gajim/deploy:latest
   stage: deploy
@@ -271,28 +250,6 @@ deploy-windows:
         --user=$FTP_USER \
         --password=$FTP_PASS \
         --directory=downloads/$GAJIM_SHORT_VERSION \
-        windows_build
-
-deploy-windows-nightly:
-  image: registry.gitlab.com/gajim/gajim/deploy:latest
-  stage: deploy
-  needs: ["prepare-build", "build-windows-nightly"]
-  rules:
-    - if: '$NIGHTLY_BUILD'
-    - if: '$WINDOWS_BUILD'
-  allow_failure:
-    exit_codes:
-      - 100
-  script:
-    - release-helper nightly-check
-    - release-helper download-appveyor-artifacts "$(find windows_build/*.json)" windows_build
-    - rm windows_build/*.json
-    - >
-      release-helper deploy-to-ftp \
-        --host=$FTP_HOST \
-        --user=$FTP_USER \
-        --password=$FTP_PASS \
-        --directory=downloads/snap/win \
         windows_build
 
 deploy-flatpak:
