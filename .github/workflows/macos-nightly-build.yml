@@ -3,7 +3,8 @@ name: macOS Nightly Build
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 1 * * *"
+    - cron: "0 2 * * *"
+      timezone: "Etc/GMT+2"
 
 env:
   GAJIM_CI_BUILD: '1'

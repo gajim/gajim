@@ -3,7 +3,8 @@ name: Gajim Flatpak Nightly Build
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 1 * * *"
+    - cron: "0 2 * * *"
+      timezone: "Etc/GMT+2"
 
 jobs:
   flatpak:
