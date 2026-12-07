@@ -157,26 +157,6 @@ build-debian-nightly:
     paths:
       - debian_build/*
 
-build-windows:
-  image: registry.gitlab.com/gajim/gajim/build:latest
-  stage: build
-  rules:
-    - if: '$CI_COMMIT_TAG =~ $WINDOWS_RELEASE'
-  script:
-    - >
-      release-helper build-windows-pkg \
-        --account=lovetox \
-        --repository=https://gitlab.com/gajim/gajim \
-        --branch=master \
-        --version=$GAJIM_VERSION \
-        --commit-sha=$CI_COMMIT_SHA \
-        --api-key=$APPVEYOR_API_KEY \
-        .ci/appveyor.yml
-  artifacts:
-    expire_in: 1 day
-    paths:
-      - windows_build/*.json
-
 deploy-unix:
   image: registry.gitlab.com/gajim/gajim/deploy:latest
   stage: deploy
@@ -235,23 +215,6 @@ deploy-debian-nightly:
         --directory=debian/gajim/$CURRENT_DATE_1 \
         debian_build
 
-deploy-windows:
-  image: registry.gitlab.com/gajim/gajim/deploy:latest
-  stage: deploy
-  needs: ["prepare-build", "build-windows"]
-  rules:
-    - if: '$CI_COMMIT_TAG =~ $WINDOWS_RELEASE'
-  script:
-    - release-helper download-appveyor-artifacts "$(find windows_build/*.json)" windows_build
-    - rm windows_build/*.json
-    - >
-      release-helper deploy-to-ftp \
-        --host=$FTP_HOST \
-        --user=$FTP_USER \
-        --password=$FTP_PASS \
-        --directory=downloads/$GAJIM_SHORT_VERSION \
-        windows_build
-
 deploy-flatpak:
   image: registry.gitlab.com/gajim/gajim/deploy:latest
   stage: deploy
@@ -279,6 +242,7 @@ publish-website:
   dependencies: ["prepare-build"]
   rules:
     - if: '$CI_COMMIT_TAG'
+      when: manual
   before_script:
     - git config --global user.email "$CI_GIT_USER_EMAIL"
     - git config --global user.name "$CI_GIT_USER_USERNAME"
