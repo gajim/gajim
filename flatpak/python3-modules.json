@@ -81,13 +81,13 @@
                 },
                 {
                     "type": "file",
-                    "url": "https://files.pythonhosted.org/packages/66/7c/20362d5cb203f5be2b182128967b5fb77dbeb159a5bcda4402468c9b24b0/httpcore2-2.18.0-py3-none-any.whl",
-                    "sha256": "6e41b9eb2ab5ec4a295cdb5aafe829bc927870fea18c08b68a59e38401727486"
+                    "url": "https://files.pythonhosted.org/packages/3a/99/f09b0debe5548a1c72bda118309d664b281d463670d7afc54094e21784ab/httpcore2-2.18.1-py3-none-any.whl",
+                    "sha256": "7efa2a2bb6ee1c499859276252e65083b7ac434f9781a96c9a6d7178b9eec252"
                 },
                 {
                     "type": "file",
-                    "url": "https://files.pythonhosted.org/packages/a8/a5/fe74fb4529649e553510ab82feb8108e2994935b52ff7e6afe7188d895ed/httpx2-2.18.0-py3-none-any.whl",
-                    "sha256": "38208e71fc37da11d103abdcfa47811d3c18eb0f4d1bcab87c7734fc8857e9bf"
+                    "url": "https://files.pythonhosted.org/packages/ec/bc/be583006efe6a5bd50d64d3bbbea90d2bd42a5541868eda4d13359e17d18/httpx2-2.18.1-py3-none-any.whl",
+                    "sha256": "72412b3d2491b60287ed0d261b197e3b1b884212a2054925cc486a8f3d878372"
                 },
                 {
                     "type": "file",
@@ -190,7 +190,7 @@
             "name": "python3-nbxmpp",
             "buildsystem": "simple",
             "build-commands": [
-                "pip3 install --verbose --exists-action=i --no-index --find-links=\"file://${PWD}\" --prefix=${FLATPAK_DEST} \"nbxmpp>=7.5.0,<8.0.0\" --no-build-isolation"
+                "pip3 install --verbose --exists-action=i --no-index --find-links=\"file://${PWD}\" --prefix=${FLATPAK_DEST} \"nbxmpp>=7.6.0,<8.0.0\" --no-build-isolation"
             ],
             "sources": [
                 {
@@ -200,8 +200,8 @@
                 },
                 {
                     "type": "file",
-                    "url": "https://files.pythonhosted.org/packages/48/5a/a351a1e981f1f9d20fbea675790d8b23b1bf5a9a8e4932fae30482974636/nbxmpp-7.5.0-py3-none-any.whl",
-                    "sha256": "d1b683cb459fb21f73367de5f92a0d91ac803756a5a61856c62a45896e0ad0a2"
+                    "url": "https://files.pythonhosted.org/packages/6d/43/3e35c937910a5bbd2d7054985e9c1d573942ae528cbe2f56e2e51318d275/nbxmpp-7.6.0-py3-none-any.whl",
+                    "sha256": "1aa11f8722d381fb86012674e2b108f793a2f6117f8e62a32956135a949c28fb"
                 },
                 {
                     "type": "file",
