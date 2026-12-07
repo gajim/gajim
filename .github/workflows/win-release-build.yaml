@@ -44,13 +44,16 @@ jobs:
         run: echo "minor_version=$(echo '${{ github.ref_name }}' | cut -d '.' -f 1,2)" >> $GITHUB_OUTPUT
 
       - name: Upload
-        run: |
-          curl -T win/_build_root/Gajim.exe --ssl-reqd "ftp://${{ secrets.ftp_user }}:${{ secrets.ftp_password }}@${{ secrets.ftp_server }}/./downloads/${{ steps.minor_version.outputs.minor_version }}/Gajim-${{ github.ref_name }}.exe"
+        run: >-
+          curl -T win/_build_root/Gajim.exe
+          --ssl-reqd ftp://${{ secrets.ftp_user }}:${{ secrets.ftp_password }}@${{ secrets.ftp_server }}/./downloads/${{ steps.minor_version.outputs.minor_version }}/Gajim-${{ github.ref_name }}.exe
 
       - name: Upload Portable
-        run: |
-          curl -T win/_build_root/Gajim-Portable.exe --ssl-reqd "ftp://${{ secrets.ftp_user }}:${{ secrets.ftp_password }}@${{ secrets.ftp_server }}/./downloads/${{ steps.minor_version.outputs.minor_version }}/Gajim-${{ github.ref_name }}-Portable.exe"
+        run: >-
+          curl -T win/_build_root/Gajim-Portable.exe
+          --ssl-reqd ftp://${{ secrets.ftp_user }}:${{ secrets.ftp_password }}@${{ secrets.ftp_server }}/./downloads/${{ steps.minor_version.outputs.minor_version }}/Gajim-${{ github.ref_name }}-Portable.exe
 
       - name: Upload MSIX
-        run: |
-          curl -T win/_build_root/Gajim.msixbundle --ssl-reqd "ftp://${{ secrets.ftp_user }}:${{ secrets.ftp_password }}@${{ secrets.ftp_server }}/./downloads/${{ steps.minor_version.outputs.minor_version }}/Gajim-${{ github.ref_name }}.msixbundle"
+        run: >-
+          curl -T win/_build_root/Gajim.msixbundle
+          --ssl-reqd ftp://${{ secrets.ftp_user }}:${{ secrets.ftp_password }}@${{ secrets.ftp_server }}/./downloads/${{ steps.minor_version.outputs.minor_version }}/Gajim-${{ github.ref_name }}.msixbundle

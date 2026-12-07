@@ -45,14 +45,14 @@ jobs:
       - name: Upload
         run: >-
           curl -T win/_build_root/Gajim.exe
-          --ssl-reqd "ftp://${{ secrets.ftp_user }}:${{ secrets.ftp_password }}@${{ secrets.ftp_server }}/./downloads/snap/win/Gajim-${{ steps.date.outputs.date }}.exe"
+          --ssl-reqd ftp://${{ secrets.ftp_user }}:${{ secrets.ftp_password }}@${{ secrets.ftp_server }}/./downloads/snap/win/Gajim-${{ steps.date.outputs.date }}.exe
 
       - name: Upload Portable
         run: >-
           curl -T win/_build_root/Gajim-Portable.exe
-          --ssl-reqd "ftp://${{ secrets.ftp_user }}:${{ secrets.ftp_password }}@${{ secrets.ftp_server }}/./downloads/snap/win/Gajim-${{ steps.date.outputs.date }}-Portable.exe"
+          --ssl-reqd ftp://${{ secrets.ftp_user }}:${{ secrets.ftp_password }}@${{ secrets.ftp_server }}/./downloads/snap/win/Gajim-${{ steps.date.outputs.date }}-Portable.exe
 
       - name: Upload MSIX
         run: >-
           curl -T win/_build_root/Gajim.msixbundle
-          --ssl-reqd "ftp://${{ secrets.ftp_user }}:${{ secrets.ftp_password }}@${{ secrets.ftp_server }}/./downloads/snap/win/Gajim-${{ steps.date.outputs.date }}.msixbundle"
+          --ssl-reqd ftp://${{ secrets.ftp_user }}:${{ secrets.ftp_password }}@${{ secrets.ftp_server }}/./downloads/snap/win/Gajim-${{ steps.date.outputs.date }}.msixbundle
