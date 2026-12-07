@@ -244,7 +244,15 @@ class Message(BaseModule):
 
         correction_id = None
         if properties.correction is not None:
-            correction_id = properties.correction.id
+            if len(properties.correction.id) < 7:
+                # Ugly workaround for old clients which send non-unique
+                # message ids e.g. Psi+ 1.5
+                self._log.warning(
+                    "Ignore correction because message-id is not unique enough: %s",
+                    properties.correction.id,
+                )
+            else:
+                correction_id = properties.correction.id
 
         og_data = get_open_graph(properties.open_graph)
 
