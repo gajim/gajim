@@ -77,6 +77,6 @@ modules:
     sources:
       - type: git
         url: https://gitlab.com/gajim/gajim.git
-        tag: 2.7.0
+        tag: 2.8.0
     post-install:
       - install -d /app/plugins

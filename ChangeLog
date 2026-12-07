@@ -1,3 +1,98 @@
+Gajim 2.8.0 (07 Dec 2026)
+
+  New
+
+  * Allow correcting older messages than the last one
+  * Use Glycin for loading images
+  * Commands: Make all commands available in completion
+
+  Improvements
+
+  * MessageActionsBox: Show an error if the clipboard content can't be pasted
+  * Clipboard: Send pasted photos as JPEG
+  * Clipboard: Paste images in any format GTK can read
+  * ContactPopover: Simplify the context menu of links
+  * Remember the main window position on macOS
+  * Add optional HEIF support via pillow-heif
+  * Group chat: Show hint when mentioning offline user
+  * Switch to hovered workspace when dragging image preview (#12600)
+  * ContactCompletion: Improve sort and performance
+  * NicknameCompletion: Improve sort and performance (#12743)
+  * ReactionBar: Sort reactions and simplify logic
+  * Shortcuts: Use Adw.ShortcutLabel to display shortcuts
+  * StartChatDialog: Make it modal and transient for the main window
+  * WorkspaceDialog: Make it modal and transient for the main window
+
+  Change
+
+  * Raise nbxmpp to 7.6.0
+  * Flatpak: Change path from which setting overrides are loaded
+  * ChatListRow: Preview first line instead of last
+  * Remove emoji dependency
+  * Raise min adw version to 1.8.0
+
+  Performance
+
+  * Clipboard: Encode pasted images in a thread
+  * ChatListRow: Remove spin animation for 'join/sync' icon
+
+  Bug Fixes
+
+  * Corrections: Ignore corrections for messages with non-unique message id
+  * SecurityLabels: Don't encrypt security label tags
+  * Conversation: Don't merge corrected messages with other messages
+  * GroupChatNickChooser: Set the popover directly
+  * Application: Skip auto-connect during shutdown
+  * MessageActionsBox: Give up a stalled clipboard image read (#12831)
+  * Application: Release the logout inhibitor after the core shutdown (#12868)
+  * Conversation: Show long messages as plain text
+  * Styling: Avoid quadratic runtime on long messages
+  * Styling: Strip text blocks before parsing
+  * ChatListRow: Keep markup valid for multi-line /me messages
+  * ContactPopover: Fix info row leak
+  * ContactPopover: Close popover when a link is activated
+  * Styling: Don't include trailing punctuation in links (#12772)
+  * Application: Complete the shutdown when the session ends (#12868)
+  * HTTP: Check the expected hash of empty responses
+  * ComponentSearch: Don't allow to send invalid form
+  * ComponentSearch: Make search work again (#12869)
+  * RemoveAccount: Don't fail to remove not connected accounts (#11704)
+  * ActivityList: Display reactions received in PMs
+  * ActivityList: Display reactions received via MAM
+  * Set the macOS quarantine attribute on received files
+  * Bring Gajim to the front when it is started on macOS
+  * URL preview: Apply redirect rules to og:image
+  * Show the audio player for m4a files on macOS
+  * MacOS: Fix voice messages and audio previews
+  * Voice messages: Record in mono
+  * ChatStack: Focus input after function page is finished
+  * Preview mime types: Add missing matroska types (only legacy type was present) (#12866)
+  * GroupChat: Show kicked/banned info message also if there is no reason
+  * ActivityList: Display reactions received via MAM
+  * MessageActionsBox: Paste links as text instead of sending them as files (#12863)
+  * ConversationView: Hide message row actions when no row is hovered
+  * ConversationView: Scroll to the new message when sending while scrolled up
+  * ConversationView: Don't start a drag selection when the view scrolls
+  * ConversationView: Don't select messages when dragging the scrollbar (#12862)
+  * RemoveAccount: Escape the hostname in markup
+  * ServerInfo: Escape contact addresses
+  * Timezone hint: Escape the contact name
+  * Reactions: Escape nicknames in the reaction tooltip
+  * Security labels: Escape colors in markup
+  * Discovery: Don't render remote names and nodes as markup
+  * ContactPopover: Escape vCard values
+  * Preview: Show the real extension of shared files
+  * Text: Only create links for web URLs in make_href_markup
+  * Add macOS app and script types to executable extensions
+  * Open file URIs through open_file()
+  * Preview: Add 'Open File' menu entry for preview context menu (#12855)
+  * Shortcuts: Use ⌘ instead of Ctrl on macOS (#12852)
+  * Preview: Apply min width and height for animated previews (#12804)
+  * HTTP: Disable compression by default, limit uncompressed size
+  * ChatList: Refresh last message content on event
+  * Show Message Row Actions correctly in some cases
+  * HTTP: Validate every redirect hop
+
 Gajim 2.7.0 (03 Nov 2026)
 
   New
