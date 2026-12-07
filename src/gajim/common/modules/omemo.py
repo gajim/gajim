@@ -86,6 +86,7 @@ ALLOWED_TAGS = [
     ("fallback", Namespace.FALLBACK),
     ("origin-id", Namespace.SID),
     ("reactions", Namespace.REACTIONS),
+    ("securitylabel", Namespace.SECLABEL),
 ]
 
 DeviceIdT = int

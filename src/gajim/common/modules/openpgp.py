@@ -74,6 +74,7 @@ NOT_ENCRYPTED_TAGS = [
     ("no-copy", Namespace.HINTS),
     ("no-permanent-store", Namespace.HINTS),
     ("origin-id", Namespace.SID),
+    ("securitylabel", Namespace.SECLABEL),
     ("thread", ""),
 ]
 BACKUP_PASSWORD_ALPHABET: Final = "123456789ABCDEFGHIJKLMNPQRSTUVWXYZ"  # noqa: S105
