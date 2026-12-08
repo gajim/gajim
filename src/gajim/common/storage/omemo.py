@@ -593,7 +593,8 @@ class OMEMOStorage(Store):
     def get_our_device_id(self) -> int:
         query = "SELECT device_id FROM secret LIMIT 1"
         result = self._con.execute(query).fetchone()
-        assert result is not None
+        if result is None:
+            raise ValueError("No device id found")
         return result.device_id
 
     def set_our_identity(
@@ -739,6 +740,6 @@ class OMEMOStorage(Store):
     def needs_init(self) -> bool:
         try:
             self.get_our_device_id()
-        except AssertionError:
+        except ValueError:
             return True
         return False

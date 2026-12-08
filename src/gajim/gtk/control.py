@@ -1026,7 +1026,7 @@ class ChatControl(EventHelper):
         elif isinstance(self._contact, GroupchatParticipant):
             contact = self._contact.room
         else:
-            raise AssertionError
+            raise ValueError(f"Unexpected contact: {self.contact!r}")
 
         if not contact.settings.get("print_status"):
             return
