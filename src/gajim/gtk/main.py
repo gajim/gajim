@@ -355,7 +355,12 @@ class MainWindow(Adw.ApplicationWindow, EventHelper):  # ty: ignore[invalid-meth
 
         return self._emoji_chooser
 
-    def show_toast(self, toast: Adw.Toast) -> None:
+    def show_toast(self, toast: Adw.Toast, *, show_globally: bool = False) -> None:
+        # In a chat, show toasts above the message input instead of on it,
+        # unless they are meant for the whole window
+        if not show_globally and self.get_chat_stack().show_toast(toast):
+            return
+
         self._toast_overlay.add_toast(toast)
 
     def show(self) -> None:
@@ -1531,7 +1536,12 @@ class MainWindow(Adw.ApplicationWindow, EventHelper):  # ty: ignore[invalid-meth
             self.add_chat(event.account, event.jid, "chat")
 
     def start_shutdown(self) -> None:
-        self.show_toast(Adw.Toast(title=_("Gajim is quitting…"), timeout=0))
+        # Shown in the window, not in the chat: the input can't be used while
+        # quitting, and the window may close before a toast in the chat has
+        # moved in completely
+        self.show_toast(
+            Adw.Toast(title=_("Gajim is quitting…"), timeout=0), show_globally=True
+        )
         self._unread_counter.shutdown()
         app.ged.raise_event(events.PrepareForShutdown())
 

@@ -8,6 +8,7 @@ import logging
 import sys
 import uuid
 
+from gi.repository import Adw
 from gi.repository import Gdk
 from gi.repository import Gio
 from gi.repository import GLib
@@ -96,9 +97,15 @@ class ChatStack(Gtk.Stack, EventHelper, SignalManager):
         self._banner_box.append(self._chat_banner)
         self._banner_box.append(Gtk.Separator(margin_start=12, margin_end=12))
 
+        # Toasts are shown at the bottom of their overlay. Only wrap the
+        # conversation, so toasts don't cover the message input.
+        self._toast_overlay = Adw.ToastOverlay(
+            child=self._chat_control.get_widget(), vexpand=True
+        )
+
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         box.append(self._banner_box)
-        box.append(self._chat_control.get_widget())
+        box.append(self._toast_overlay)
         box.append(self._message_action_box)
 
         dnd_icon = Gtk.Image.new_from_icon_name("lucide-paperclip-symbolic")
@@ -229,6 +236,15 @@ class ChatStack(Gtk.Stack, EventHelper, SignalManager):
 
     def get_message_input(self) -> MessageInputTextView:
         return self._message_action_box.get_message_input()
+
+    def show_toast(self, toast: Adw.Toast) -> bool:
+        # Returns False if no chat is shown, so the toast can be shown
+        # elsewhere
+        if not self.get_mapped() or self.get_visible_child_name() != "controls":
+            return False
+
+        self._toast_overlay.add_toast(toast)
+        return True
 
     def show_chat(self, account: str, jid: JID) -> None:
         # Store (preserve) primary clipboard and restore it after switching
