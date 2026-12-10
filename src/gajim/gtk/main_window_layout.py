@@ -31,7 +31,7 @@ if TYPE_CHECKING:
 
     from gajim.gtk.main import MainWindow
     from gajim.gtk.main_stack import MainStack
-    from gajim.gtk.search_view import SearchView
+    from gajim.gtk.search.view import SearchView
 
 log = logging.getLogger("gajim.gtk.main_window_layout")
 

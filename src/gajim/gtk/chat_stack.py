@@ -55,7 +55,7 @@ from gajim.gtk.main_window_layout import ResolvedLayout
 from gajim.gtk.main_window_layout import RosterMode
 from gajim.gtk.message_actions_box import MessageActionsBox
 from gajim.gtk.message_input import MessageInputTextView
-from gajim.gtk.search_view import SearchView
+from gajim.gtk.search.view import SearchView
 from gajim.gtk.util.classes import SignalManager
 from gajim.gtk.util.misc import allow_send_message
 from gajim.gtk.util.misc import get_ui_string
