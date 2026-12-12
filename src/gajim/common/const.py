@@ -985,11 +985,17 @@ MACOS_EXECUTABLE_EXTENSIONS = {
     "workflow",
 }
 LINUX_EXECUTABLE_EXTENSIONS = {
+    "appimage",
     "deb",
+    "desktop",
+    "jar",
     "pet",
     "pkg",
     "pup",
+    "py",
     "rpm",
+    "run",
+    "sh",
     "slp",
 }
 
