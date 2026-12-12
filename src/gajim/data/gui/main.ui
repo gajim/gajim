@@ -69,6 +69,9 @@
         </child>
         <property name="content">
           <object class="AdwToastOverlay" id="_toast_overlay">
+            <style>
+              <class name="gajim-toast-overlay" />
+            </style>
             <child>
               <object class="AdwOverlaySplitView" id="_split_view">
                 <property name="hexpand">true</property>

@@ -202,6 +202,13 @@ button.flat.link { padding: 0; border: 0; }
     background-color: alpha(var(--accent-blue), 0.1);
 }
 
+/* Toast overlay */
+/* Move toast up, so it does not cover the message input */
+.gajim-toast-overlay > toast {
+    margin-bottom: 60px;
+}
+
+
 /* Drag and drop */
 .dnd-area {
     border: 2px dashed var(--accent-bg-color);
