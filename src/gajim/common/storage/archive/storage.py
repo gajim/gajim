@@ -15,7 +15,7 @@ import datetime as dt
 import itertools
 import logging
 import pprint
-import shutil
+import sqlite3
 from collections.abc import Iterable
 from collections.abc import Iterator
 from collections.abc import Sequence
@@ -138,18 +138,32 @@ class MessageArchiveStorage(AlchemyStorage):
         for account in app.settings.get_accounts():
             app.settings.set_account_setting(account, "roster_version", "")
 
-    def _make_backup(self) -> None:
+    def _make_backup(self) -> Path:
         db_path = configpaths.get("LOG_DB")
         random_string = get_random_string(10)
         db_backup_path = db_path.parent / f"{db_path.name}.{random_string}.bak"
-        shutil.copy(db_path, db_backup_path)
+        # Copy through SQLite, so changes still in the WAL file are included
+        source = sqlite3.connect(db_path)
+        backup = sqlite3.connect(db_backup_path)
+        try:
+            source.backup(backup)
+        finally:
+            backup.close()
+            source.close()
+        db_backup_path.chmod(0o600)
+        self._log.info("Created backup %s", db_backup_path)
+        return db_backup_path
 
     def _migrate(self) -> None:
         user_version = self.get_user_version()
         if user_version < CURRENT_USER_VERSION:
             app.ged.raise_event(DBMigration())
-            self._make_backup()
+            backup_path = self._make_backup()
             migration.run(self, user_version)
+            # The backup is only kept if the migration fails, it contains
+            # history the user may delete later
+            backup_path.unlink()
+            self._log.info("Migration finished, removed backup %s", backup_path)
 
     @timeit
     def _load_jids(self, session: Session) -> None:
