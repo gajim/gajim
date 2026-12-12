@@ -337,12 +337,13 @@ class HTTPFileTransfer(FileTransfer):
         if encryption:
             self._aes_key_data = AESKeyData.init()
 
+        self._size = self._path.stat().st_size
+        if encryption:
+            self._size = +16
+
     @property
     def size(self) -> int:
-        size = self._path.stat().st_size
-        if self._encryption:
-            return size + 16
-        return size
+        return self._size
 
     @size.setter
     def size(self, size: int) -> None:
