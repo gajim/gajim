@@ -1359,9 +1359,10 @@ class MessageArchiveStorage(AlchemyStorage):
                 Message.timestamp < threshold,
             )
 
+            # Delete in this session, so the cleanup is one transaction
             pks = session.scalars(stmt).all()
             for pk in pks:
-                self.delete_message(pk)
+                self._delete_message(session, pk)
 
             log.info("Removed messages older then %s", threshold.isoformat())
 
