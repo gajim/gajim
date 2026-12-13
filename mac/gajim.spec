@@ -31,6 +31,7 @@ gst_include_plugins = [
     "autodetect",
     "base",
     "coreelements",
+    "faad",
     "flac",
     "gtk4",
     "id3demux",
