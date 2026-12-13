@@ -24,10 +24,10 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Build Gajim
-        run: bash mac/gajim-macos-helper.sh build
+        run: bash platform/mac/build.sh build
 
       - name: Create Gajim dmg
-        run: bash mac/gajim-macos-helper.sh create-dmg
+        run: bash platform/mac/build.sh create-dmg
 
       - name: Get current date
         id: date
@@ -35,5 +35,5 @@ jobs:
 
       - name: Upload dmg file via FTPS
         run: >-
-          curl -T gajim-*.dmg
+          curl -T dist/mac/Gajim.dmg
           --ssl-reqd ftp://${{ secrets.ftp_user }}:${{ secrets.ftp_password }}@${{ secrets.ftp_server }}/./downloads/snap/macos/Gajim-Nightly-${{ matrix.arch }}-${{ steps.date.outputs.date }}.dmg

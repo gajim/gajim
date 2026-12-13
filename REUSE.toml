@@ -27,8 +27,8 @@ SPDX-License-Identifier = "CC0-1.0"
 path = [
   "src/gajim/data/gui/**",
   "src/gajim/data/sounds/**",
-  "mac/Gajim.icns",
   "po/**",
+  "platform/mac/**/*.icns",
   "platform/win/**/*.ico",
   "platform/win/nsis/**",
 ]

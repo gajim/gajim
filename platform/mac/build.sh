@@ -11,7 +11,7 @@
 #
 # Notes:
 # - Always execute this script from the root directory of this repository
-# - Run ./mac/gajim-macos_helper.sh to print the help
+# - Run ./platform/mac/build.sh to print the help
 # - Bash on macOS is stuck in version 3.2, so we avoid using recent things in this script
 
 set -e
@@ -22,10 +22,16 @@ VENV_FOLDER="./gajim-venv"
 : ${TAG:=0}
 : ${GAJIM_CI_BUILD:=0}
 
+PLATFORM_DIR=platform/mac
+BUILD_DIR=build
+PYI_BUILD_DIR=$BUILD_DIR/pyinstaller
+DIST_DIR=dist/mac
+
 # Set PATH and DYLD_LIBRARY_PATH for Brew to use Brew Python version (see https://gitlab.com/gajim/gajim/-/work_items/12365)
 DEFAULT_PATH="$PATH"
 DEFAULT_DYLD_LIBRARY_PATH="$DYLD_LIBRARY_PATH"
 DEFAULT_XDG_DATA_DIRS="$XDG_DATA_DIRS"
+
 if [ "$(uname -m)" == "x86_64" ]
 then
     export PATH="/usr/local/bin:/Library/Frameworks/Python.framework/Versions/${PYTHON_VERSION}/bin:$PATH"
@@ -103,9 +109,21 @@ function build_env() {
 
 function create_dmg() {
     activate_env
-    pyinstaller mac/gajim.spec
-    rm -rf dist/launch
-    hdiutil create -volname Gajim -srcfolder dist -ov -format UDZO gajim-build.dmg
+
+    rm -rf $PYI_BUILD_DIR
+    mkdir -p $PYI_BUILD_DIR
+
+    cp -r $PLATFORM_DIR/pyinstaller/* $PYI_BUILD_DIR
+
+    pyinstaller $PYI_BUILD_DIR/gajim.spec --workpath=$PYI_BUILD_DIR/build --distpath=$PYI_BUILD_DIR/dist
+
+    # pyinstaller collects all files into the "app" folder before building the .app bundle
+    # Make sure the dist folder only contains Gajim.app, so only that is packaged into the .dmg
+    rm -rf $PYI_BUILD_DIR/dist/app
+
+    mkdir -p $DIST_DIR
+
+    hdiutil create -volname Gajim -srcfolder $PYI_BUILD_DIR/dist -ov -format UDZO $DIST_DIR/Gajim.dmg
     deactivate_env
 }
 

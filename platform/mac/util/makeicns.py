@@ -24,8 +24,8 @@ def create_icns(icon_path: str) -> None:
             scale_txt = f"@{scale}" if scale != 1 else ""
             png_fn = f"icon_{size_pt}x{size_pt}{scale_txt}.png"
             png_path = os.path.join(tmpdir, png_fn)
-            run(
-                [
+            run(  # noqa: S603
+                [  # noqa: S607
                     "inkscape",
                     "-z",
                     "-e",
@@ -40,7 +40,7 @@ def create_icns(icon_path: str) -> None:
                 ],
                 check=True,
             )
-    run(["iconutil", "-c", "icns", "-o", icon_path, tmpdir], check=True)
+    run(["iconutil", "-c", "icns", "-o", icon_path, tmpdir], check=True)  # noqa: S603,S607
 
     shutil.rmtree(tmpdir)
 

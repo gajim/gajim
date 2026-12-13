@@ -4,21 +4,14 @@
 #
 # SPDX-License-Identifier: GPL-3.0-only
 
+from pathlib import Path
 import typing
-
-import glob
-import os
 
 if typing.TYPE_CHECKING:
     from PyInstaller.building.api import EXE, PYZ, COLLECT
     from PyInstaller.building.build_main import Analysis
+    from PyInstaller.building.osx import BUNDLE
 
-
-modules = glob.glob("../src/gajim/common/modules/*.py")
-modules_list = [
-    os.path.basename(f)[:-3] for f in modules if not f.endswith("__init__.py")
-]
-hiddenimports = ["gajim.common.modules." + m for m in modules_list]
 
 gst_include_plugins = [
     "app",
@@ -58,11 +51,18 @@ gst_include_plugins = [
     "ximagesrc",
 ]
 
+
+CWD = Path.cwd().resolve()
+
+
 a = Analysis(
     ["launch.py"],
-    pathex=[os.getcwd()],
-    datas=[("../src/gajim", "gajim")],  # typos: ignore
-    hiddenimports=hiddenimports,
+    datas=[  # typos: ignore
+        (f"{CWD}/src/gajim/data", "gajim/data"),
+    ],
+    # Exclude this pillow module, because it pulls in a harfbuzz lib build
+    # without GLib support which crashes Gtk
+    excludes=["PIL._imagingft"],
     hooksconfig={
         "gi": {
             "module-versions": {"Gtk": "4.0", "GtkSource": "5"},
@@ -71,34 +71,35 @@ a = Analysis(
             "include_plugins": gst_include_plugins,
         },
     },
-    runtime_hooks=[],
-    excludes=["PIL._imagingft"],
-    win_no_prefer_redirects=False,
-    win_private_assemblies=False,
-    cipher=None,
     noarchive=False,
+    optimize=1,
 )
 
-pyz = PYZ(a.pure, a.zipped_data, cipher=None)
+pyz = PYZ(a.pure, a.zipped_data)
 
 exe = EXE(
     pyz,
     a.scripts,
-    [],
-    exclude_binaries=True,
-    name="launch",
-    debug=False,
-    bootloader_ignore_signals=False,
-    strip=False,
-    upx=True,
+    [("O", None, "OPTION")],
     console=False,
+    debug=False,
+    exclude_binaries=True,
+    name="Gajim",
+    strip=False,
+    upx=False,
 )
 
 coll = COLLECT(
-    exe, a.binaries, a.zipfiles, a.datas, strip=False, upx=True, name="launch"  # typos: ignore
+    exe,
+    a.binaries,
+    a.zipfiles,
+    a.datas,  # typos: ignore
+    name="app",
+    strip=False,
+    upx=False,
 )
 
-app = BUNDLE(  # type: ignore
+app = BUNDLE(
     coll,
     name="Gajim.app",
     icon="Gajim.icns",
