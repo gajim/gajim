@@ -143,6 +143,9 @@ class WorkspaceListBox(Gtk.ListBox):
                     SideBarListBoxRow | None, self.get_selected_row()
                 )
                 assert current_workspace is not None
+                if target_workspace.item_id == "add-workspace":
+                    return Gdk.DragAction.MOVE
+
                 if current_workspace.item_id != target_workspace.item_id:
                     app.window.activate_workspace(target_workspace.item_id)
                     return Gdk.DragAction.COPY
