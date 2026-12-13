@@ -340,14 +340,30 @@ class ImageMediaRow(Adw.PreferencesRow):
     def __init__(self, uri: Uri) -> None:
         Adw.PreferencesRow.__init__(self, activatable=False)
 
-        image = Gtk.Image(pixel_size=170, margin_top=12, margin_bottom=12)
-        image.add_css_class("preview-image")
+        picture = Gtk.Picture(height_request=72, width_request=72)
+        picture.add_css_class("preview-image")
+
+        popover_picture = Gtk.Picture()
+        popover = Gtk.Popover(child=popover_picture)
+
+        menu_button = Gtk.MenuButton(
+            child=picture,
+            popover=popover,
+            tooltip_text=_("Click to enlarge"),
+        )
+
         cid = uri.uri_data.split(":")[1].split("@")[0]
         if (data := app.bob_cache.get(cid)) is not None:
-            pixbuf = load_image(data, size=170, max_image_pixels=MAX_DATAFORM_PIXELS)
-            if pixbuf is not None:
-                image.set_from_paintable(Gdk.Texture.new_for_pixbuf(pixbuf))
-        self.set_child(image)
+            pixbuf = load_image(data, max_image_pixels=MAX_DATAFORM_PIXELS)
+            popover_pixbuf = load_image(
+                data, size=500, max_image_pixels=MAX_DATAFORM_PIXELS
+            )
+            if pixbuf is not None and popover_pixbuf is not None:
+                picture.set_paintable(Gdk.Texture.new_for_pixbuf(pixbuf))
+                popover_picture.set_paintable(
+                    Gdk.Texture.new_for_pixbuf(popover_pixbuf)
+                )
+        self.set_child(child=menu_button)
 
 
 DataFormRowsT = (

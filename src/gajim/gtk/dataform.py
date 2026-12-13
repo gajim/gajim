@@ -893,19 +893,34 @@ class ImageMediaField:
         filename = uri.uri_data.split(":")[1].split("@")[0]
         data = app.bob_cache.get(filename)
         if data is None:
-            self._image = Gtk.Image()
+            self._menu_button = Gtk.MenuButton(sensitive=False)
             return
 
-        pixbuf = load_image(data, size=170, max_image_pixels=MAX_DATAFORM_PIXELS)
+        popover_pixbuf = load_image(
+            data, size=500, max_image_pixels=MAX_DATAFORM_PIXELS
+        )
+        popover_texture = (
+            Gdk.Texture.new_for_pixbuf(popover_pixbuf)
+            if popover_pixbuf is not None
+            else None
+        )
+        popover_picture = Gtk.Picture.new_for_paintable(popover_texture)
+        popover = Gtk.Popover(child=popover_picture)
+
+        pixbuf = load_image(data, max_image_pixels=MAX_DATAFORM_PIXELS)
         texture = Gdk.Texture.new_for_pixbuf(pixbuf) if pixbuf is not None else None
 
-        self._image = Gtk.Image.new_from_paintable(texture)
-        self._image.set_halign(Gtk.Align.CENTER)
-        self._image.set_pixel_size(170)
-        self._image.add_css_class("preview-image")
+        picture = Gtk.Picture.new_for_paintable(texture)
+        picture.set_size_request(72, 72)
+        picture.add_css_class("preview-image")
+        self._menu_button = Gtk.MenuButton(
+            child=picture,
+            popover=popover,
+            tooltip_text=_("Click to enlarge"),
+        )
 
     def add(self, form_grid: FormGrid, row_number: int) -> None:
-        form_grid.attach(self._image, 1, row_number, 1, 1)
+        form_grid.attach(self._menu_button, 1, row_number, 1, 1)
 
 
 class FakeDataFormWidget(Gtk.ScrolledWindow, SignalManager):
