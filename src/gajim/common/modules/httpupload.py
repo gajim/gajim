@@ -339,7 +339,7 @@ class HTTPFileTransfer(FileTransfer):
 
         self._size = self._path.stat().st_size
         if encryption:
-            self._size = +16
+            self._size += 16
 
     @property
     def size(self) -> int:
