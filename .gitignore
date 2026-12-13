@@ -19,14 +19,11 @@ __pycache__/
 
 # Build folders
 
-/flatpak_build
-/flatpak_repo
 /.flatpak-builder
 /debian_build
 /build
 /dist
 gajim.egg-info
-/win/_build_root
 /venv
 /.venv
 /gajim-venv

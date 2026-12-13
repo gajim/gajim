@@ -218,10 +218,11 @@ def cmd_flatpak(args: argparse.Namespace) -> None:
     else:
         installation = "--user"
 
-    dest_dir = Path("flatpak_build")
-    repo_dir = Path("flatpak_repo")
+    build_dir = Path("build/flatpak")
+    dest_dir = build_dir / "build"
+    repo_dir = build_dir / "repo"
     repo_name = "gajim-repo"
-    manifest = Path("flatpak/org.gajim.Gajim.Devel.yaml")
+    manifest = "platform/flatpak/org.gajim.Gajim.Devel.yaml"
 
     steps = [
         [
@@ -239,7 +240,7 @@ def cmd_flatpak(args: argparse.Namespace) -> None:
             "--install-deps-from=flathub",
             "--force-clean",
             dest_dir,
-            str(manifest),
+            manifest,
         ],
         [
             "flatpak",
@@ -248,7 +249,7 @@ def cmd_flatpak(args: argparse.Namespace) -> None:
             "--if-not-exists",
             "--no-gpg-verify",
             repo_name,
-            str(repo_dir),
+            repo_dir,
         ],
         [
             "flatpak",
