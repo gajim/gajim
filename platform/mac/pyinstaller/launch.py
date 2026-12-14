@@ -15,9 +15,10 @@ if getattr(sys, "frozen", False):
     os.makedirs(cache_dir, exist_ok=True)
     os.environ["GST_REGISTRY_1_0"] = os.path.join(cache_dir, "gstreamer-registry.bin")
 
-from gajim.main import run  # noqa: E402
 
 if __name__ == "__main__":
     # Protect the entry point of the application because we use
     # the multiprocessing module with "spawn"
+    from gajim.main import run
+
     sys.exit(run())
