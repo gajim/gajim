@@ -4,8 +4,16 @@
 #
 # SPDX-License-Identifier: GPL-3.0-only
 
+import typing
+
 from pathlib import Path
-import subprocess
+
+if typing.TYPE_CHECKING:
+    from PyInstaller.building.api import COLLECT
+    from PyInstaller.building.api import EXE
+    from PyInstaller.building.api import PYZ
+    from PyInstaller.building.build_main import Analysis
+
 
 gst_include_plugins = [
     "app",
@@ -48,14 +56,10 @@ gst_include_plugins = [
 
 
 CWD = Path.cwd().resolve()
-UCRT64_DIR = subprocess.check_output(["cygpath", "-w", os.environ["MSYSTEM_PREFIX"]], text=True).strip()
 
 
 a = Analysis(
-    ['launch.py'],
-    binaries=[
-        (f"{UCRT64_DIR}/lib/enchant-2/enchant_winspell.dll", "lib/enchant-2"),
-    ],
+    ["launch.py"],
     datas=[  # typos: ignore
         (f"{CWD}/src/gajim/data", "gajim/data"),
     ],
@@ -76,7 +80,7 @@ pyz = PYZ(a.pure)
 exe = EXE(
     pyz,
     a.scripts,
-    [('O', None, 'OPTION')],
+    [("O", None, "OPTION")],
     console=False,
     debug=False,
     disable_windowed_traceback=False,
@@ -85,7 +89,7 @@ exe = EXE(
     name="Gajim",
     strip=False,
     upx=False,
-    version="version.txt"
+    version="version.txt",
 )
 
 coll = COLLECT(
