@@ -203,10 +203,13 @@ class PreviewWidget(Gtk.Box, SignalManager):
     def get_orig_path(self) -> Path:
         return self._orig_path
 
+    def can_drag(self) -> bool:
+        return self._state in (PreviewState.DOWNLOADED, PreviewState.DISPLAY)
+
     def _on_drag_prepare(
         self, _drag_source: Gtk.DragSource, x: float, y: float
     ) -> Gdk.ContentProvider | None:
-        if self._state not in (PreviewState.DOWNLOADED, PreviewState.DISPLAY):
+        if not self.can_drag():
             return None
 
         value = GObject.Value()

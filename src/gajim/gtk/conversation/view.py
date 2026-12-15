@@ -61,6 +61,7 @@ from gajim.gtk.conversation.rows.muc_subject import MUCSubject
 from gajim.gtk.conversation.rows.scroll_hint import ScrollHintRow
 from gajim.gtk.conversation.rows.user_status import UserStatus
 from gajim.gtk.conversation.rows.widgets import MessageRowActions
+from gajim.gtk.preview.preview import PreviewWidget
 from gajim.gtk.structs import SelectMessageParam
 from gajim.gtk.util.misc import check_finalize
 from gajim.gtk.util.misc import iterate_listbox_children
@@ -269,6 +270,14 @@ class ConversationView(Gtk.ScrolledWindow):
                 return True
         return False
 
+    def _is_on_draggable_preview(self, point: Graphene.Point) -> bool:
+        widget = self.pick(point.x, point.y, Gtk.PickFlags.DEFAULT)
+        while widget is not None:
+            if isinstance(widget, PreviewWidget):
+                return widget.can_drag()
+            widget = widget.get_parent()
+        return False
+
     def _get_message_row_at(self, point: Graphene.Point) -> MessageRow | None:
         has_point, list_point = self.compute_point(self._list_box, point)
         if not has_point:
@@ -319,6 +328,10 @@ class ConversationView(Gtk.ScrolledWindow):
 
             point = self._get_event_position(event)
             if point is None or self._is_on_scrollbar(point):
+                return Gdk.EVENT_PROPAGATE
+
+            if self._is_on_draggable_preview(point):
+                # Dragging a preview starts drag and drop, not a selection
                 return Gdk.EVENT_PROPAGATE
 
             self._drag_start_row = self._get_message_row_at(point)
