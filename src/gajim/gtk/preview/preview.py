@@ -124,7 +124,6 @@ class PreviewWidget(Gtk.Box, SignalManager):
         drag_source = Gtk.DragSource(actions=Gdk.DragAction.COPY)
         self._connect(drag_source, "prepare", self._on_drag_prepare)
         self._connect(drag_source, "drag-begin", self._on_drag_begin)
-        self._connect(drag_source, "drag-end", self._on_drag_end)
         self.add_controller(drag_source)
 
         self._connect(
@@ -224,11 +223,15 @@ class PreviewWidget(Gtk.Box, SignalManager):
             hot_y=0,
         )
 
+        # Hovering another workspace during the drag switches the chat, which
+        # removes this widget and disconnects its signal handlers. The drag
+        # outlives the widget, so remove the highlight when the drag ends.
+        drag.connect("dnd-finished", self._on_drag_finished)
+        drag.connect("cancel", self._on_drag_finished)
+
         app.window.highlight_dnd_targets(self, True)
 
-    def _on_drag_end(
-        self, _drag_source: Gtk.DragSource, _drag: Gdk.Drag, _delete_data: bool
-    ) -> None:
+    def _on_drag_finished(self, _drag: Gdk.Drag, *args: Any) -> None:
         app.window.highlight_dnd_targets(self, False)
 
     def _should_auto_preview(self, context: str | None) -> bool:
