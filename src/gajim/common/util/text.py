@@ -180,7 +180,6 @@ def make_href_markup(string: str | None) -> str:
     if not string:
         return ""
 
-    string = process_non_spacing_marks(string)
     string = GLib.markup_escape_text(string)
 
     def _to_href(match: Match[str]) -> str:
@@ -206,16 +205,6 @@ def format_bytes_as_hex(bytes_: bytes, line_count: int = 1) -> str:
     for pos in range(0, len(bytes_), line_length):
         lines.append(":".join(hex_list[pos : pos + line_length]))
     return "\n".join(lines)
-
-
-def process_non_spacing_marks(string: str) -> str:
-    """
-    Helper function for working around unicode non-spacing marks in
-    conjunction with Pango.WrapMode.WORD_CHAR, see:
-    https://gitlab.gnome.org/GNOME/pango/-/issues/798
-    Unbreaks spaces around non-spacing marks.
-    """
-    return regex.NON_SPACING_MARKS_REGEX.sub("\u00a0", string)
 
 
 def normalize_reactions(reactions: list[str]) -> tuple[set[str], set[str]]:

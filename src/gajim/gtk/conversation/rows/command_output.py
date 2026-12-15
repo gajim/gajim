@@ -7,7 +7,6 @@ from gi.repository import Gtk
 
 from gajim.common.const import AvatarSize
 from gajim.common.util.datetime import utc_now
-from gajim.common.util.text import process_non_spacing_marks
 
 from gajim.gtk.conversation.rows.base import BaseRow
 from gajim.gtk.conversation.rows.widgets import DateTimeLabel
@@ -45,7 +44,7 @@ class CommandOutputRow(BaseRow):
             self._label.add_css_class("gajim-command-error")
         else:
             self._label.add_css_class("gajim-command-output")
-        self._label.set_markup(process_non_spacing_marks(markup))
+        self._label.set_markup(markup)
         self.grid.attach(self._label, 1, 1, 1, 1)
 
     def do_unroot(self) -> None:

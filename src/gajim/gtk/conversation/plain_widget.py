@@ -17,7 +17,6 @@ from gajim.common.emoji import EmojiData
 from gajim.common.styling import BaseHyperlink
 from gajim.common.styling import PlainBlock
 from gajim.common.styling import process_uris
-from gajim.common.util.text import process_non_spacing_marks
 from gajim.common.util.uri import parse_uri
 
 from gajim.gtk.const import MAX_MESSAGE_LENGTH
@@ -143,11 +142,11 @@ class MessageLabel(Gtk.Label, SignalManager):
         if len(block.text) > MAX_MESSAGE_LENGTH:
             # Show long text as plain text, without links, styling and
             # emoji detection
-            self.set_text(process_non_spacing_marks(block.text.strip()))
+            self.set_text(block.text.strip())
             return
 
         text = self._build_link_markup(block.text, block.uris)
-        self.set_markup(process_non_spacing_marks(text))
+        self.set_markup(text)
         self.set_attributes(make_pango_attributes(block))
 
         stripped = text.strip()
@@ -162,7 +161,7 @@ class MessageLabel(Gtk.Label, SignalManager):
         text = text.replace("/me", f"* {nickname}", 1)
         uris = process_uris(text)
         text = self._build_link_markup(text, uris)
-        self.set_markup(process_non_spacing_marks(f"<i>{text}</i>"))
+        self.set_markup(f"<i>{text}</i>")
 
     def _on_activate_link(self, _label: Gtk.Label, uri: str) -> int:
         puri = parse_uri(uri)

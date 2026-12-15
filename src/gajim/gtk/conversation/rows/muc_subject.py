@@ -13,7 +13,6 @@ from nbxmpp.structs import MucSubject
 
 from gajim.common.const import AvatarSize
 from gajim.common.i18n import _
-from gajim.common.util.text import process_non_spacing_marks
 
 from gajim.gtk.conversation.message_widget import MessageWidget
 from gajim.gtk.conversation.rows.base import BaseRow
@@ -62,7 +61,7 @@ class MUCSubject(BaseRow):
         meta_str = f"{author}\n{date}"
         meta = Gtk.Label(
             halign=Gtk.Align.START,
-            label=process_non_spacing_marks(meta_str),
+            label=meta_str,
             selectable=True,
             wrap=True,
             wrap_mode=Pango.WrapMode.WORD_CHAR,

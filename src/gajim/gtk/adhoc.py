@@ -29,7 +29,6 @@ from nbxmpp.task import Task
 from gajim.common import app
 from gajim.common.helpers import to_user_string
 from gajim.common.i18n import _
-from gajim.common.util.text import process_non_spacing_marks
 
 from gajim.gtk.assistant import Assistant
 from gajim.gtk.assistant import AssistantErrorPage
@@ -347,7 +346,7 @@ class Stage(AssistantPage):
 
         for note in notes:
             label = Gtk.Label(
-                label=process_non_spacing_marks(note.text),
+                label=note.text,
                 wrap=True,
                 wrap_mode=Pango.WrapMode.WORD_CHAR,
             )
@@ -448,7 +447,7 @@ class Completed(AssistantPage):
                 box.set_halign(Gtk.Align.CENTER)
 
             label = Gtk.Label(
-                label=process_non_spacing_marks(note.text),
+                label=note.text,
                 natural_wrap_mode=Gtk.NaturalWrapMode.WORD,
                 selectable=True,
                 wrap=True,

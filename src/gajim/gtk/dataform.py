@@ -28,7 +28,6 @@ from gajim.common.i18n import _
 from gajim.common.util.image import load_image
 from gajim.common.util.image import MAX_DATAFORM_PIXELS
 from gajim.common.util.text import make_href_markup
-from gajim.common.util.text import process_non_spacing_marks
 
 from gajim.gtk import structs
 from gajim.gtk.dropdown import GajimDropDown
@@ -855,9 +854,7 @@ class TextMultiField(Field):
         length = len(field.value)
 
         if self.read_only:
-            self._textview = MultiLineLabel(
-                label=process_non_spacing_marks(field.value), xalign=0
-            )
+            self._textview = MultiLineLabel(label=field.value, xalign=0)
 
         else:
             self._textview = Gtk.TextView()

@@ -10,7 +10,6 @@ from gajim.common.const import AvatarSize
 from gajim.common.i18n import _
 from gajim.common.util.datetime import utc_now
 from gajim.common.util.status import get_uf_show
-from gajim.common.util.text import process_non_spacing_marks
 
 from gajim.gtk.avatar import get_show_circle
 from gajim.gtk.conversation.message_widget import MessageWidget
@@ -45,7 +44,7 @@ class UserStatus(BaseRow):
 
         self._label = SimpleLabel()
         self._label.set_valign(Gtk.Align.END)
-        self._label.set_text(process_non_spacing_marks(message))
+        self._label.set_text(message)
         self._label.add_css_class("gajim-status-message")
         self.grid.attach(self._label, 2, 0, 1, 1)
 
