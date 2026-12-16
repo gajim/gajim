@@ -47,8 +47,11 @@ class WorkspaceListBox(Gtk.ListBox):
         formats_workspace = Gdk.ContentFormats.new_for_gtype(SideBarListBoxRow)
         formats_chat_list_row = Gdk.ContentFormats.new_for_gtype(ChatListRow)
         formats_image_preview = Gdk.ContentFormats.new_for_gtype(PreviewWidget)
-        formats = formats_workspace.union(formats_chat_list_row).union(
-            formats_image_preview
+        formats_files = Gdk.ContentFormats.new_for_gtype(Gdk.FileList)
+        formats = (
+            formats_workspace.union(formats_chat_list_row)
+            .union(formats_image_preview)
+            .union(formats_files)
         )
 
         drop_target = Gtk.DropTarget(
@@ -129,14 +132,17 @@ class WorkspaceListBox(Gtk.ListBox):
     def _on_drag_motion(
         self, target: Gtk.DropTarget, _x: float, y: float
     ) -> Gdk.DragAction:
-        """Switch to hovered workspace if dragged item is a PreviewWidget"""
+        """Switch to hovered workspace if dragged item is a PreviewWidget or
+        files from outside Gajim"""
         drop = target.get_current_drop()
         if drop is None:
             return Gdk.DragAction.MOVE
 
         offered_formats = drop.get_formats()
-        formats_image_preview = Gdk.ContentFormats.new_for_gtype(PreviewWidget)
-        if formats_image_preview.match(offered_formats):
+        formats_switch = Gdk.ContentFormats.new_for_gtype(PreviewWidget).union(
+            Gdk.ContentFormats.new_for_gtype(Gdk.FileList)
+        )
+        if formats_switch.match(offered_formats):
             target_workspace = self.get_row_at_y(int(y))
             if isinstance(target_workspace, SideBarListBoxRow):
                 current_workspace = cast(

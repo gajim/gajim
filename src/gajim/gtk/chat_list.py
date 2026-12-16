@@ -90,7 +90,20 @@ class ChatList(Gtk.ListBox, EventHelper, SignalManager):
             actions=Gdk.DragAction.COPY,
         )
         self._connect(file_drop_target, "drop", self._on_file_drop)
+        self._connect(file_drop_target, "motion", self._on_drag_motion)
+        self._connect(file_drop_target, "leave", self._on_drag_leave)
         self.add_controller(file_drop_target)
+
+        # Files dragged from outside Gajim (e.g. from a file manager)
+        external_file_drop_target = Gtk.DropTarget(
+            formats=Gdk.ContentFormats.new_for_gtype(Gdk.FileList),
+            actions=Gdk.DragAction.COPY,
+        )
+        self._connect(external_file_drop_target, "drop", self._on_external_file_drop)
+        self._connect(external_file_drop_target, "enter", self._on_external_drag_enter)
+        self._connect(external_file_drop_target, "leave", self._on_external_drag_leave)
+        self._connect(external_file_drop_target, "motion", self._on_drag_motion)
+        self.add_controller(external_file_drop_target)
 
         self._chat_order: list[ChatListRow] = []
 
@@ -373,6 +386,8 @@ class ChatList(Gtk.ListBox, EventHelper, SignalManager):
     def _on_file_drop(
         self, _drop_target: Gtk.DropTarget, value: GObject.Value, _x: float, y: float
     ) -> bool:
+        self.drag_unhighlight_row()
+
         target_row = self.get_row_at_y(int(y))
         if not value or not isinstance(target_row, ChatListRow):
             # Reject drop
@@ -391,6 +406,62 @@ class ChatList(Gtk.ListBox, EventHelper, SignalManager):
         # Reject drop
         log.debug("Unknown item type dropped")
         return False
+
+    def _highlight_rows(self, highlight: bool) -> None:
+        for row in self.get_chat_list_rows():
+            if highlight:
+                row.add_css_class("dnd-target-chatlist")
+            else:
+                row.remove_css_class("dnd-target-chatlist")
+
+    def _on_external_drag_enter(
+        self, _drop_target: Gtk.DropTarget, _x: float, _y: float
+    ) -> Gdk.DragAction:
+        self._highlight_rows(True)
+        return Gdk.DragAction.COPY
+
+    def _on_external_drag_leave(self, _drop_target: Gtk.DropTarget) -> None:
+        self._highlight_rows(False)
+        self.drag_unhighlight_row()
+
+    def _on_drag_motion(
+        self, _drop_target: Gtk.DropTarget, _x: float, y: float
+    ) -> Gdk.DragAction:
+        # Mark the row the file would be dropped on
+        row = self.get_row_at_y(int(y))
+        if isinstance(row, ChatListRow):
+            self.drag_highlight_row(row)
+        else:
+            self.drag_unhighlight_row()
+        return Gdk.DragAction.COPY
+
+    def _on_drag_leave(self, _drop_target: Gtk.DropTarget) -> None:
+        self.drag_unhighlight_row()
+
+    def _on_external_file_drop(
+        self,
+        _drop_target: Gtk.DropTarget,
+        value: Gdk.FileList | None,
+        _x: float,
+        y: float,
+    ) -> bool:
+        self._highlight_rows(False)
+        self.drag_unhighlight_row()
+
+        target_row = self.get_row_at_y(int(y))
+        if not isinstance(value, Gdk.FileList) or not isinstance(
+            target_row, ChatListRow
+        ):
+            # Reject drop
+            return False
+
+        uris = [file.get_uri() for file in value.get_files()]
+        if not uris:
+            return False
+
+        app.window.select_chat(target_row.account, target_row.jid)
+        app.window.activate_action("win.send-file", GLib.Variant("as", uris))
+        return True
 
     def _on_chat_drop(
         self, _drop_target: Gtk.DropTarget, value: GObject.Value, _x: float, y: float

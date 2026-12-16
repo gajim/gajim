@@ -457,6 +457,11 @@ button.flat.link { padding: 0; border: 0; }
     animation-iteration-count: infinite;
     border: 2px dashed var(--accent-bg-color);
 }
+.dnd-target-chatlist:drop(active) {
+    animation-name: none;
+    border-style: solid;
+    background-color: alpha(var(--accent-bg-color), 0.15);
+}
 
 @keyframes composing {
     0%  {
