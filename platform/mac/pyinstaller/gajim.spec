@@ -5,6 +5,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 
 from pathlib import Path
+import subprocess
 import typing
 
 if typing.TYPE_CHECKING:
@@ -54,9 +55,20 @@ gst_include_plugins = [
 
 CWD = Path.cwd().resolve()
 
+# libenchant loads its spell checking providers from <prefix>/lib/enchant-2,
+# launch.py points the prefix to the app bundle. Only the AppleSpell provider
+# is bundled, it uses the dictionaries of macOS.
+ENCHANT_PREFIX = subprocess.check_output(
+    ["brew", "--prefix", "enchant"], text=True
+).strip()
+enchant_providers = [
+    (f"{ENCHANT_PREFIX}/lib/enchant-2/enchant_applespell.so", "lib/enchant-2"),
+]
+
 
 a = Analysis(
     ["launch.py"],
+    binaries=enchant_providers,
     datas=[  # typos: ignore
         (f"{CWD}/src/gajim/data", "gajim/data"),
     ],
