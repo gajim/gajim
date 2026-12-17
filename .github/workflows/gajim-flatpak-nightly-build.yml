@@ -1,4 +1,4 @@
-name: Gajim Flatpak Nightly Build
+name: Flatpak Nightly Build
 
 on:
   workflow_dispatch:
@@ -35,10 +35,13 @@ jobs:
         run: flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
 
       - name: Build flatpak
-        run: flatpak-builder --user --repo=flatpak_repo --install-deps-from=flathub --force-clean flatpak_build flatpak/org.gajim.Gajim.Devel.yaml
+        run: flatpak-builder --user --repo=build/flatpak/repo --install-deps-from=flathub --force-clean build/flatpak/build platform/flatpak/org.gajim.Gajim.Devel.yaml
+
+      - name: Create dist folder
+        run: mkdir -p dist/flatpak
 
       - name: Create single-file bundle
-        run: flatpak build-bundle --runtime-repo=https://flathub.org/repo/flathub.flatpakrepo flatpak_repo "gajim-nightly-${{ matrix.arch }}.flatpak" org.gajim.Gajim.Devel
+        run: flatpak build-bundle --runtime-repo=https://flathub.org/repo/flathub.flatpakrepo build/flatpak/repo "dist/flatpak/gajim-nightly-${{ matrix.arch }}.flatpak" org.gajim.Gajim.Devel
 
       - name: Get current date
         id: date
@@ -46,5 +49,5 @@ jobs:
 
       - name: Upload flatpak bundle via FTPS
         run: >-
-          curl -T gajim-*.flatpak
+          curl -T dist/flatpak/gajim-*.flatpak
           --ssl-reqd ftp://${{ secrets.ftp_user }}:${{ secrets.ftp_password }}@${{ secrets.ftp_server }}/./downloads/snap/linux/Gajim-${{ steps.date.outputs.date }}-${{ matrix.arch }}.flatpak
