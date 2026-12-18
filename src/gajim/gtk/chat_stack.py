@@ -24,7 +24,6 @@ from gajim.common import events
 from gajim.common import ged
 from gajim.common.commands import ChatCommands
 from gajim.common.const import CallType
-from gajim.common.const import Display
 from gajim.common.ged import EventHelper
 from gajim.common.i18n import _
 from gajim.common.modules.contacts import BareContact
@@ -53,7 +52,6 @@ from gajim.gtk.message_actions_box import MessageActionsBox
 from gajim.gtk.message_input import MessageInputTextView
 from gajim.gtk.util.classes import SignalManager
 from gajim.gtk.util.misc import allow_send_message
-from gajim.gtk.util.misc import gi_gui_package_version
 from gajim.gtk.util.misc import transform_to_inverted_bool
 from gajim.gtk.util.window import open_window
 
@@ -809,15 +807,7 @@ class ChatStack(Gtk.Stack, EventHelper, SignalManager):
         offered_formats = drop.get_formats()
 
         log.debug("Offered formats for drop: %s", offered_formats.get_gtypes())
-        if not allowed_formats.match(offered_formats):
-            return False
-
-        # DND on X11 freezes due to a GTK bug:
-        # https://gitlab.com/gajim/gajim/-/work_items/12313
-        if app.is_display(Display.X11):
-            return gi_gui_package_version("Gtk>=4.20.1")
-
-        return True
+        return allowed_formats.match(offered_formats)
 
     def _on_file_drop(
         self,

@@ -19,7 +19,6 @@ from nbxmpp.protocol import JID
 from gajim.common import app
 from gajim.common import configpaths
 from gajim.common import types
-from gajim.common.const import Display
 from gajim.common.i18n import _
 from gajim.common.modules.contacts import BareContact
 from gajim.common.util.filesystem import load_file_async
@@ -41,7 +40,6 @@ from gajim.gtk.clipboard import GajimClipboard
 from gajim.gtk.filechoosers import FileChooserButton
 from gajim.gtk.resource_selector import ResourceSelector
 from gajim.gtk.util.classes import SignalManager
-from gajim.gtk.util.misc import gi_gui_package_version
 from gajim.gtk.util.misc import iterate_listbox_children
 
 PREVIEW_SIZE = 72
@@ -216,11 +214,6 @@ class FileTransferSelector(Gtk.Box, SignalManager):
         return paths
 
     def _on_drop_accept(self, _target: Gtk.DropTarget, drop: Gdk.Drop) -> bool:
-        # DND on X11 freezes due to a GTK bug:
-        # https://gitlab.com/gajim/gajim/-/work_items/12313
-        if app.is_display(Display.X11) and not gi_gui_package_version("Gtk>=4.20.1"):
-            return False
-
         formats = drop.get_formats()
         return bool(formats.contain_gtype(Gdk.FileList))
 
