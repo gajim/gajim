@@ -8,7 +8,9 @@ from __future__ import annotations
 from typing import Any
 from typing import cast
 from typing import Literal
+from typing import ParamSpec
 from typing import TYPE_CHECKING
+from typing import TypeVar
 
 import datetime
 import gc
@@ -18,6 +20,7 @@ import pprint
 import sys
 import weakref
 import xml.etree.ElementTree as ET
+from collections.abc import Callable
 from collections.abc import Iterator
 from functools import partial
 from functools import wraps
@@ -86,6 +89,33 @@ def get_adw_version() -> str:
         Adw.get_minor_version(),
         Adw.get_micro_version(),
     )
+
+
+P = ParamSpec("P")
+R = TypeVar("R")
+
+
+def use_default_main_context(func: Callable[P, R]) -> Callable[P, R]:
+    """Run the decorated function with the default main context as thread-default.
+
+    GTK on macOS emits drop events inside a temporary main context, which it
+    discards when the drop is finished. Async operations started from a drop
+    handler would attach their callbacks to that context and never complete,
+    and other GTK objects should only be used from the default context.
+    Use this on drop handlers. Gdk.Drop.finish() is the exception: it must be
+    called from the context the handler runs in, so not from a decorated handler.
+    """
+
+    @wraps(func)
+    def func_wrapper(*args: P.args, **kwargs: P.kwargs) -> R:
+        context = GLib.MainContext.default()
+        context.push_thread_default()
+        try:
+            return func(*args, **kwargs)
+        finally:
+            context.pop_thread_default()
+
+    return func_wrapper
 
 
 def gi_gui_package_version(requirement: str):

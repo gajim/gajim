@@ -26,6 +26,7 @@ from gajim.gtk.structs import ChatListEntryParam
 from gajim.gtk.util.misc import get_listbox_row_count
 from gajim.gtk.util.misc import get_ui_string
 from gajim.gtk.util.misc import iterate_listbox_children
+from gajim.gtk.util.misc import use_default_main_context
 from gajim.gtk.util.window import open_window
 from gajim.gtk.widgets import GajimPopover
 
@@ -84,6 +85,9 @@ class WorkspaceListBox(Gtk.ListBox):
     def _sort_func(self, row1: SideBarListBoxRow, row2: SideBarListBoxRow) -> int:
         return -1 if row1.index < row2.index else 1
 
+    # GTK on macOS runs drop handlers in a temporary main context,
+    # see use_default_main_context()
+    @use_default_main_context
     def _on_drop(
         self, _drop_target: Gtk.DropTarget, item: GObject.Value, _x: float, y: float
     ) -> bool:

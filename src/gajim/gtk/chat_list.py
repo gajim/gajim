@@ -40,6 +40,7 @@ from gajim.gtk.start_chat import ChatTypeFilter
 from gajim.gtk.util.classes import SignalManager
 from gajim.gtk.util.misc import get_listbox_row_count
 from gajim.gtk.util.misc import iterate_listbox_children
+from gajim.gtk.util.misc import use_default_main_context
 
 log = logging.getLogger("gajim.gtk.chatlist")
 
@@ -383,6 +384,9 @@ class ChatList(Gtk.ListBox, EventHelper, SignalManager):
         self._context_menu_visible = menu_is_visible
         self._schedule_sort()
 
+    # GTK on macOS runs drop handlers in a temporary main context,
+    # see use_default_main_context()
+    @use_default_main_context
     def _on_file_drop(
         self, _drop_target: Gtk.DropTarget, value: GObject.Value, _x: float, y: float
     ) -> bool:
@@ -438,6 +442,9 @@ class ChatList(Gtk.ListBox, EventHelper, SignalManager):
     def _on_drag_leave(self, _drop_target: Gtk.DropTarget) -> None:
         self.drag_unhighlight_row()
 
+    # GTK on macOS runs drop handlers in a temporary main context,
+    # see use_default_main_context()
+    @use_default_main_context
     def _on_external_file_drop(
         self,
         _drop_target: Gtk.DropTarget,
@@ -463,6 +470,9 @@ class ChatList(Gtk.ListBox, EventHelper, SignalManager):
         app.window.activate_action("win.send-file", GLib.Variant("as", uris))
         return True
 
+    # GTK on macOS runs drop handlers in a temporary main context,
+    # see use_default_main_context()
+    @use_default_main_context
     def _on_chat_drop(
         self, _drop_target: Gtk.DropTarget, value: GObject.Value, _x: float, y: float
     ) -> bool:

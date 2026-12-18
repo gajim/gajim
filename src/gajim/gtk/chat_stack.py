@@ -59,6 +59,7 @@ from gajim.gtk.search.view import SearchView
 from gajim.gtk.util.classes import SignalManager
 from gajim.gtk.util.misc import allow_send_message
 from gajim.gtk.util.misc import get_ui_string
+from gajim.gtk.util.misc import use_default_main_context
 from gajim.gtk.util.window import open_window
 
 log = logging.getLogger("gajim.gtk.chatstack")
@@ -802,6 +803,9 @@ class ChatStack(Gtk.Stack, EventHelper, SignalManager):
         log.debug("Offered formats for drop: %s", offered_formats.get_gtypes())
         return allowed_formats.match(offered_formats)
 
+    # GTK on macOS runs drop handlers in a temporary main context,
+    # see use_default_main_context()
+    @use_default_main_context
     def _on_file_drop(
         self,
         target: Gtk.DropTargetAsync,

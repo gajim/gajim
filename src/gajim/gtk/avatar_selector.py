@@ -31,6 +31,7 @@ from gajim.common.util.uri import get_file_path_from_uri
 from gajim.gtk.alert import InformationAlertDialog
 from gajim.gtk.filechoosers import AvatarFileChooserButton
 from gajim.gtk.util.classes import SignalManager
+from gajim.gtk.util.misc import use_default_main_context
 
 log = logging.getLogger("gajim.gtk.avatar_selector")
 
@@ -121,6 +122,9 @@ class AvatarSelector(Gtk.Box, SignalManager):
         formats = drop.get_formats()
         return bool(formats.contain_gtype(Gdk.FileList))
 
+    # GTK on macOS runs drop handlers in a temporary main context,
+    # see use_default_main_context()
+    @use_default_main_context
     def _on_file_drop(
         self, _target: Gtk.DropTarget, value: Gdk.FileList | None, _x: float, _y: float
     ) -> bool:
