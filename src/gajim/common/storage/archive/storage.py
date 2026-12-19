@@ -833,6 +833,7 @@ class MessageArchiveStorage(AlchemyStorage):
             Message.fk_account_pk == correction.fk_account_pk,
             Message.fk_occupant_pk.is_(correction.fk_occupant_pk),
             Message.direction == correction.direction,
+            Message.correction_id.is_(None),
         )
 
         if correction.type == 2 and correction.fk_occupant_pk is None:
