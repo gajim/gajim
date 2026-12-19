@@ -996,8 +996,6 @@ class MessageArchiveStorage(AlchemyStorage):
         returns a list of namedtuples
         """
 
-        # TODO: Does not search in corrections
-
         if before is None:
             before = datetime.now(dt.UTC)
 
