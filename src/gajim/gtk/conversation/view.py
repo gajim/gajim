@@ -46,6 +46,7 @@ from gajim.common.storage.archive.storage import MessageArchiveStorage
 from gajim.common.types import ChatContactT
 from gajim.common.util.datetime import get_start_of_day
 
+from gajim.gtk.clipboard import GajimClipboard
 from gajim.gtk.conversation.rows.base import BaseRow
 from gajim.gtk.conversation.rows.call import CallRow
 from gajim.gtk.conversation.rows.command_output import CommandOutputRow
@@ -213,7 +214,7 @@ class ConversationView(Gtk.ScrolledWindow):
                     f"{timestamp_formatted} - {row.name}:\n{row.get_text()}\n"
                 )
 
-        self.get_clipboard().set(selection_text)
+        GajimClipboard.get_default().set_text(selection_text)
 
         self.disable_row_selection()
 

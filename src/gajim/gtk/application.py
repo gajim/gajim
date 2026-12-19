@@ -47,6 +47,7 @@ from gajim.gtk import structs
 from gajim.gtk.alert import ConfirmationAlertDialog
 from gajim.gtk.alert import InformationAlertDialog
 from gajim.gtk.avatar import AvatarStorage
+from gajim.gtk.clipboard import GajimClipboard
 from gajim.gtk.const import ACCOUNT_ACTIONS
 from gajim.gtk.const import ALWAYS_ACCOUNT_ACTIONS
 from gajim.gtk.const import APP_ACTIONS
@@ -832,7 +833,7 @@ class GajimApplication(Adw.Application, CoreApplication):
 
     @staticmethod
     def _on_copy_text_action(_action: Gio.SimpleAction, param: GLib.Variant) -> None:
-        app.window.get_clipboard().set(param.get_string())
+        GajimClipboard.get_default().set_text(param.get_string())
 
     @staticmethod
     @structs.actionfunction
@@ -965,7 +966,6 @@ class GajimApplication(Adw.Application, CoreApplication):
             app.window.show_toast(
                 Adw.Toast(
                     title=_("File saved"),
-                    timeout=5,
                     button_label=_("Open Folder"),
                     action_name="app.open-folder",
                     action_target=GLib.Variant("s", str(target_path)),

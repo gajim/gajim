@@ -126,6 +126,10 @@ class GajimClipboard(GObject.Object):
     _default: GajimClipboard | None = None
     _primary: GajimClipboard | None = None
 
+    __gsignals__ = {
+        "text-set": (GObject.SignalFlags.RUN_LAST, None, ()),
+    }
+
     def __init__(self, clipboard: Gdk.Clipboard) -> None:
         GObject.Object.__init__(self)
         self._clipboard = clipboard
@@ -151,6 +155,7 @@ class GajimClipboard(GObject.Object):
 
     def set_text(self, text: str) -> None:
         self._clipboard.set(text)
+        self.emit("text-set")
 
     def get_content_type(self) -> ClipboardContentType:
         formats = self._clipboard.get_formats()

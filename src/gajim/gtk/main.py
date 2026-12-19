@@ -54,6 +54,7 @@ from gajim.gtk.app_side_bar import AppSideBar
 from gajim.gtk.chat_list import ChatList
 from gajim.gtk.chat_list_row import ChatListRow
 from gajim.gtk.chat_stack import ChatStack
+from gajim.gtk.clipboard import GajimClipboard
 from gajim.gtk.const import MAIN_WIN_ACTIONS
 from gajim.gtk.emoji_chooser import EmojiChooser
 from gajim.gtk.main_stack import MainStack
@@ -199,6 +200,8 @@ class MainWindow(Adw.ApplicationWindow, EventHelper):  # ty: ignore[invalid-meth
 
         manager = app.app.get_shortcut_manager()
         manager.install_shortcuts(self, "main-win")
+
+        GajimClipboard.get_default().connect("text-set", self._on_clipboard_text_set)
 
     @property
     def about_dialog(self) -> AboutDialog:
@@ -750,7 +753,7 @@ class MainWindow(Adw.ApplicationWindow, EventHelper):  # ty: ignore[invalid-meth
         app.css_config.apply_app_font_size()
 
     def _on_copy_message(self, _action: Gio.SimpleAction, param: GLib.Variant) -> None:
-        self.get_clipboard().set(param.get_string())
+        GajimClipboard.get_default().set_text(param.get_string())
 
     @actionmethod
     def _on_chat_contact_info(
@@ -967,6 +970,9 @@ class MainWindow(Adw.ApplicationWindow, EventHelper):  # ty: ignore[invalid-meth
 
         if self._main_stack.get_chat_list_collapsed():
             self._set_chat_list_visible(False)
+
+    def _on_clipboard_text_set(self, _gajim_clipboard: GajimClipboard) -> None:
+        self.show_toast(Adw.Toast(title=_("Copied to clipboard"), timeout=3))
 
     def _on_close_request(self, _widget: Gtk.ApplicationWindow) -> int:
         if app.settings.get("confirm_on_window_delete"):

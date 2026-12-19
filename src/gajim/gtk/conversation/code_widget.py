@@ -14,6 +14,7 @@ from gajim.common import ged
 from gajim.common.i18n import _
 from gajim.common.styling import PreBlock
 
+from gajim.gtk.clipboard import GajimClipboard
 from gajim.gtk.util.classes import SignalManager
 from gajim.gtk.util.styling import get_source_view_style_scheme
 
@@ -64,7 +65,7 @@ class CodeWidget(Gtk.Box, SignalManager):
         app.check_finalize(self)
 
     def _on_copy(self, _button: Gtk.Button) -> None:
-        self.get_clipboard().set(self._textview.get_code())
+        GajimClipboard.get_default().set_text(self._textview.get_code())
 
     def add_content(self, block: PreBlock):
         code, lang = self._prepare_code(block.text)

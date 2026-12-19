@@ -28,6 +28,7 @@ from gajim.common.storage.archive.const import ChatDirection
 from gajim.common.storage.archive.const import MessageType
 from gajim.common.util.text import make_href_markup
 
+from gajim.gtk.clipboard import GajimClipboard
 from gajim.gtk.contact_popover import ContactPopover
 from gajim.gtk.groupchat_voice_requests_button import VoiceRequestsButton
 from gajim.gtk.menus import get_banner_narrow_menu
@@ -417,7 +418,7 @@ class ChatBanner(Gtk.Box, EventHelper, SignalManager):
         self._qr_code_image.set_visible(True)
 
     def _on_copy_jid_clicked(self, _button: Gtk.Button) -> None:
-        self.get_clipboard().set(self._get_share_uri())
+        GajimClipboard.get_default().set_text(self._get_share_uri())
         self._share_popover.popdown()
 
     def _on_toggle_roster_clicked(self, _button: Gtk.Button) -> None:
