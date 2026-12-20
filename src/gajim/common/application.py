@@ -41,6 +41,7 @@ from gajim.common.events import GajimUpdateAvailable
 from gajim.common.events import SignedIn
 from gajim.common.file_transfer_manager import FileTransfer
 from gajim.common.file_transfer_manager import FileTransferManager
+from gajim.common.helpers import get_uuid
 from gajim.common.settings import Settings
 from gajim.common.storage.archive.storage import MessageArchiveStorage
 from gajim.common.storage.cache import CacheStorage
@@ -385,6 +386,7 @@ class CoreApplication(ged.EventHelper):
             "resource": f"gajim.{get_random_string(8)}",
             "account_label": account_label,
             "anonymous_auth": anonymous,
+            "user_agent_id": get_uuid(),
         }
 
         if proxy_name:

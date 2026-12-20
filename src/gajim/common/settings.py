@@ -28,6 +28,7 @@ from gajim import IS_PORTABLE
 from gajim.common import app
 from gajim.common import configpaths
 from gajim.common.helpers import deep_update
+from gajim.common.helpers import get_uuid
 from gajim.common.setting_values import ACCOUNT_SETTINGS
 from gajim.common.setting_values import AllAccountSettings
 from gajim.common.setting_values import AllAccountSettingsT
@@ -71,7 +72,7 @@ SETTING_TYPE = bool | int | str | object
 
 log = logging.getLogger("gajim.c.settings")
 
-CURRENT_USER_VERSION = 7
+CURRENT_USER_VERSION = 8
 
 CREATE_SQL = """
     CREATE TABLE settings (
@@ -479,6 +480,12 @@ class Settings:
             self._con.execute(sql)
             self._settings["window_sizes"] = {}
             self._set_user_version(7)
+
+        if version < 8:
+            for account, settings in self._account_settings.items():
+                settings["account"]["user_agent_id"] = get_uuid()
+                self._commit_account_settings(account)
+            self._set_user_version(8)
 
     def close(self) -> None:
         log.info("Close settings")
