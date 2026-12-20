@@ -27,34 +27,40 @@
                   </object>
                 </child>
                 <child>
-                  <object class="GtkBox" id="query_box">
+                  <object class="AdwClamp" id="query_clamp">
                     <property name="hexpand">1</property>
                     <property name="margin-start">24</property>
                     <property name="margin-end">24</property>
-                    <style>
-                      <class name="linked"/>
-                    </style>
-                    <child>
-                      <object class="GtkSearchEntry" id="search_entry">
-                        <property name="hexpand">1</property>
-                        <property name="width-chars">8</property>
-                        <property name="focusable">1</property>
-                        <property name="placeholder-text" translatable="yes">Search…</property>
-                      </object>
-                    </child>
-                    <child>
-                      <object class="GtkButton" id="search_button">
-                        <property name="sensitive">0</property>
-                        <property name="focusable">1</property>
-                        <property name="focus-on-click">0</property>
-                        <property name="tooltip-text" translatable="yes">Search</property>
+                    <property name="maximum-size" bind-source="results_clamp" bind-property="maximum-size" bind-flags="sync-create"/>
+                    <property name="tightening-threshold">500</property>
+                    <property name="child">
+                      <object class="GtkBox">
+                        <style>
+                          <class name="linked"/>
+                        </style>
                         <child>
-                          <object class="GtkImage">
-                            <property name="icon-name">lucide-search-symbolic</property>
+                          <object class="GtkSearchEntry" id="search_entry">
+                            <property name="hexpand">1</property>
+                            <property name="width-chars">8</property>
+                            <property name="focusable">1</property>
+                            <property name="placeholder-text" translatable="yes">Search…</property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="GtkButton" id="search_button">
+                            <property name="sensitive">0</property>
+                            <property name="focusable">1</property>
+                            <property name="focus-on-click">0</property>
+                            <property name="tooltip-text" translatable="yes">Search</property>
+                            <child>
+                              <object class="GtkImage">
+                                <property name="icon-name">lucide-search-symbolic</property>
+                              </object>
+                            </child>
                           </object>
                         </child>
                       </object>
-                    </child>
+                    </property>
                     <layout>
                       <property name="column">1</property>
                       <property name="row">0</property>
@@ -105,12 +111,23 @@
                     </layout>
                   </object>
                 </child>
-              </object>
-            </child>
-            <child>
-              <object class="SearchFilters" id="_search_filters">
-                <property name="width-request">260</property>
-                <property name="margin-top">6</property>
+                <child>
+                  <object class="AdwClamp" id="filters_clamp">
+                    <property name="margin-start">24</property>
+                    <property name="margin-end">24</property>
+                    <property name="maximum-size" bind-source="query_clamp" bind-property="maximum-size" bind-flags="sync-create"/>
+                    <property name="tightening-threshold" bind-source="query_clamp" bind-property="tightening-threshold" bind-flags="sync-create"/>
+                    <property name="child">
+                      <object class="SearchFilters" id="_search_filters">
+                        <property name="margin-top">6</property>
+                      </object>
+                    </property>
+                    <layout>
+                      <property name="column">1</property>
+                      <property name="row">1</property>
+                    </layout>
+                  </object>
+                </child>
               </object>
             </child>
             <child>
@@ -123,7 +140,7 @@
                 <property name="child">
                   <object class="GtkViewport">
                     <property name="child">
-                      <object class="AdwClamp">
+                      <object class="AdwClamp" id="results_clamp">
                         <property name="maximum-size">1000</property>
                         <property name="tightening-threshold">800</property>
                         <property name="child">
@@ -155,10 +172,19 @@
           </object>
         </property>
         <child>
+          <object class="AdwBreakpoint" id="filters_breakpoint">
+            <condition>max-width: 450sp</condition>
+            <setter object="filters_clamp" property="margin-start">0</setter>
+            <setter object="filters_clamp" property="margin-end">0</setter>
+          </object>
+        </child>
+        <child>
           <object class="AdwBreakpoint" id="compact_breakpoint">
             <condition>max-width: 500sp</condition>
-            <setter object="query_box" property="margin-start">0</setter>
-            <setter object="query_box" property="margin-end">0</setter>
+            <setter object="query_clamp" property="margin-start">0</setter>
+            <setter object="query_clamp" property="margin-end">0</setter>
+            <setter object="filters_clamp" property="margin-start">0</setter>
+            <setter object="filters_clamp" property="margin-end">0</setter>
           </object>
         </child>
       </object>

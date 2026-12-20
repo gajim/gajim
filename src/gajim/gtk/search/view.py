@@ -64,8 +64,10 @@ class SearchView(Gtk.Box, SignalManager, EventHelper):
     _search_button: Gtk.Button = Gtk.Template.Child("search_button")
     _search_entry: Gtk.SearchEntry = Gtk.Template.Child("search_entry")
     _search_header: Gtk.Grid = Gtk.Template.Child("search_header")
-    _query_box: Gtk.Box = Gtk.Template.Child("query_box")
+    _query_clamp: Adw.Clamp = Gtk.Template.Child("query_clamp")
+    _filters_clamp: Adw.Clamp = Gtk.Template.Child("filters_clamp")
     _search_actions: Gtk.Box = Gtk.Template.Child("search_actions")
+    _filters_breakpoint: Adw.Breakpoint = Gtk.Template.Child("filters_breakpoint")
     _compact_breakpoint: Adw.Breakpoint = Gtk.Template.Child("compact_breakpoint")
     _status_page: Adw.StatusPage = Gtk.Template.Child("status_page")
     _contact_label: BadgedContactLabel = Gtk.Template.Child()
@@ -89,6 +91,7 @@ class SearchView(Gtk.Box, SignalManager, EventHelper):
         self._results_listbox.set_adjustment(self._results_scrolled.get_vadjustment())
 
         self._setup_search_layout()
+        self._connect(self, "map", self._update_filters_breakpoint)
 
         self._connect(
             self._search_filters, "filter-changed", self._on_search_filters_changed
@@ -117,8 +120,9 @@ class SearchView(Gtk.Box, SignalManager, EventHelper):
         header = self._search_header
         layout = header.get_layout_manager()
         assert isinstance(layout, Gtk.GridLayout)
-        query = layout.get_layout_child(self._query_box)
+        query = layout.get_layout_child(self._query_clamp)
         actions = layout.get_layout_child(self._search_actions)
+        filters = layout.get_layout_child(self._filters_clamp)
 
         # GtkBuilder's <layout> properties have no object IDs for setters.
         compact = self._compact_breakpoint
@@ -127,8 +131,38 @@ class SearchView(Gtk.Box, SignalManager, EventHelper):
             (query, "column", 0),
             (query, "column-span", 2),
             (actions, "column", 1),
+            (filters, "row", 2),
         ):
-            compact.add_setter(widget, prop, GObject.Value(GObject.TYPE_INT, value))
+            compact.add_setter(widget, prop, value)
+
+        maximum_size = self._filters_clamp.get_maximum_size()
+        for narrow, columns in ((self._filters_breakpoint, 3), (compact, 2)):
+            narrow.add_setter(filters, "column", 0)
+            narrow.add_setter(filters, "column-span", columns)
+            narrow.add_setter(self._filters_clamp, "tightening-threshold", maximum_size)
+
+        self._query_spacing = (
+            self._query_clamp.get_margin_start()
+            + self._query_clamp.get_margin_end()
+            + 2 * header.get_column_spacing()
+        )
+        self._update_filters_breakpoint()
+
+    def _update_filters_breakpoint(self, _widget: Gtk.Widget | None = None) -> None:
+        container = self._search_header.get_parent()
+        assert container is not None
+        padding = container.get_style_context().get_padding()
+        horizontal = Gtk.Orientation.HORIZONTAL
+        _, contact_width, _, _ = self._contact_label.measure(horizontal, -1)
+        _, actions_width, _, _ = self._search_actions.measure(horizontal, -1)
+        width = Adw.length_unit_to_px(Adw.LengthUnit.SP, 450, self.get_settings())
+        width += contact_width + actions_width
+        width += self._query_spacing + padding.left + padding.right
+        self._filters_breakpoint.set_condition(
+            Adw.BreakpointCondition.new_length(
+                Adw.BreakpointConditionLengthType.MAX_WIDTH, width, Adw.LengthUnit.PX
+            )
+        )
 
     def close_search_session(self) -> None:
         results = self._results_iterator
@@ -139,6 +173,7 @@ class SearchView(Gtk.Box, SignalManager, EventHelper):
     def set_popped_out(self, popped_out: bool) -> None:
         self._pop_out_button.set_visible(not popped_out)
         self._close_button.set_visible(not popped_out)
+        self._update_filters_breakpoint()
 
     def _on_account_state(self, _event: Any) -> None:
         self._select_contact(*self._selected_contact, force=True)
@@ -401,6 +436,7 @@ class SearchView(Gtk.Box, SignalManager, EventHelper):
             assert not isinstance(contact, ResourceContact)
             self._contact_label.set_contact(contact)
 
+        self._update_filters_breakpoint()
         self._search_filters.set_contact(contact)
         self._clear()
 
