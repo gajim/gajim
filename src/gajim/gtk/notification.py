@@ -43,13 +43,8 @@ if (
     and int(platform.version().split(".")[2]) >= MIN_WINDOWS_TOASTS_WIN_VERSION
 ) or TYPE_CHECKING:
     # Importing windows_toasts on an unsupported OS will throw an Exception
-    from windows_toasts import InteractableWindowsToaster
-    from windows_toasts import Toast
-    from windows_toasts import ToastActivatedEventArgs
-    from windows_toasts import ToastButton
-    from windows_toasts import ToastDisplayImage
-    from windows_toasts import ToastImage
-    from windows_toasts import ToastImagePosition
+    import windows_toasts as wintoast
+
 
 log = logging.getLogger("gajim.gtk.notification")
 
@@ -148,45 +143,38 @@ class WindowsToastNotification(NotificationBackend):
             aumid = "Gajim.ToastNotification"
             self._register_notifier_aumid(aumid)
 
-        self._toaster = InteractableWindowsToaster(
+        self._toaster = wintoast.InteractableWindowsToaster(
             applicationText="Gajim", notifierAUMID=aumid
         )
 
     def _register_notifier_aumid(self, aumid: str) -> None:
         """Register an AUMID for Gajim's toast notifications.
-        This allows notifications issued by Gajim to have the right icon and title.
-        Code taken from: https://github.com/DatGuy1/Windows-Toasts/blob/main/scripts/register_hkey_aumid.py
+        Code taken from: https://github.com/DatGuy1/Windows-Toasts/blob/main/src/windows_toasts/register_hkey_aumid.py
+        The lib does not allow to register a png file, also we need to convert the path
+        to use backslashes because msys patched python to always use posix forward slahes
+        in paths, but the registry wants backslashes.
         """
         key_path = f"SOFTWARE\\Classes\\AppUserModelId\\{aumid}"
 
-        image_path = (
-            Path(sys.executable).parent.parent
-            / "share"
-            / "icons"
-            / "hicolor"
-            / "96x96"
-            / "apps"
-            / "gajim.png"
-        )
+        image_path = configpaths.get("ICONS") / "hicolor/96x96/apps/gajim.png"
+        image_path = str(image_path.resolve()).replace("/", "\\")
 
         import winreg
 
         winreg.ConnectRegistry(None, winreg.HKEY_CURRENT_USER)
         with winreg.CreateKeyEx(winreg.HKEY_CURRENT_USER, key_path) as master_key:
             winreg.SetValueEx(master_key, "DisplayName", 0, winreg.REG_SZ, "Gajim")
-            winreg.SetValueEx(
-                master_key, "IconUri", 0, winreg.REG_SZ, str(image_path.resolve())
-            )
+            winreg.SetValueEx(master_key, "IconUri", 0, winreg.REG_SZ, image_path)
 
     def _send(self, event: events.Notification) -> None:
-        toast = Toast()
+        toast = wintoast.Toast()
         toast.text_fields = [event.title, event.text]
 
         toast_image = self._get_toast_image(event)
         if toast_image is not None:
-            toast_display_image = ToastDisplayImage(
+            toast_display_image = wintoast.ToastDisplayImage(
                 image=toast_image,
-                position=ToastImagePosition.AppLogo,
+                position=wintoast.ToastImagePosition.AppLogo,
             )
             toast.AddImage(toast_display_image)
 
@@ -200,7 +188,7 @@ class WindowsToastNotification(NotificationBackend):
     def _withdraw(self, details: list[Any]) -> None:
         self._toaster.clear_toasts()
 
-    def _on_activated(self, event: ToastActivatedEventArgs) -> None:
+    def _on_activated(self, event: wintoast.ToastActivatedEventArgs) -> None:
         # Calls need to be executed with GLib.idle_add to avoid threading issues,
         # because Toasts run in a different thread.
         if event.arguments is None:
@@ -235,23 +223,27 @@ class WindowsToastNotification(NotificationBackend):
 
         GLib.idle_add(app.window.present)
 
-    def _get_toast_image(self, event: events.Notification) -> ToastImage | None:
+    def _get_toast_image(
+        self, event: events.Notification
+    ) -> wintoast.ToastImage | None:
         if event.type == "incoming-message":
             assert event.jid is not None
             texture = _get_avatar_texture_for_notification(
                 event.account, event.jid, event.resource
             )
-            return ToastImage(_get_path_for_avatar_texture(texture))
+            return wintoast.ToastImage(_get_path_for_avatar_texture(texture))
 
         icon_name = event.sub_type or event.type
         icon_name = NOTIFICATION_ICONS.get(icon_name)
         if icon_name is None:
             return None
 
-        return ToastImage(_get_icon_path(icon_name, AvatarSize.NOTIFICATION))
+        return wintoast.ToastImage(_get_icon_path(icon_name, AvatarSize.NOTIFICATION))
 
-    def _get_toast_buttons(self, event: events.Notification) -> list[ToastButton]:
-        toast_buttons: list[ToastButton] = []
+    def _get_toast_buttons(
+        self, event: events.Notification
+    ) -> list[wintoast.ToastButton]:
+        toast_buttons: list[wintoast.ToastButton] = []
 
         jid = "" if event.jid is None else str(event.jid)
 
@@ -263,7 +255,7 @@ class WindowsToastNotification(NotificationBackend):
             context_id=event.context_id,
         )
 
-        button = ToastButton(
+        button = wintoast.ToastButton(
             content=_("Open"), arguments=f"open-event-{params.serialize()}"
         )
         toast_buttons.append(button)
@@ -272,7 +264,7 @@ class WindowsToastNotification(NotificationBackend):
             assert isinstance(event.jid, JID)
             params = AccountJidParam(account=event.account, jid=event.jid)
 
-            button = ToastButton(
+            button = wintoast.ToastButton(
                 content=_("Mark as Read"),
                 arguments=f"mark-as-read-{params.serialize()}",
             )

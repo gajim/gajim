@@ -3,11 +3,16 @@ Name=Hicolor
 Comment=Fallback icon theme
 Hidden=true
 
-Directories=32x32/status,96x96/status,scalable/apps,scalable/categories,scalable/devices,scalable/status
+Directories=32x32/status,96x96/apps,96x96/status,scalable/apps,scalable/categories,scalable/devices,scalable/status
 
 [32x32/status]
 Size=32
 Context=Status
+Type=Fixed
+
+[96x96/apps]
+Size=96
+Context=Applications
 Type=Fixed
 
 [96x96/status]
