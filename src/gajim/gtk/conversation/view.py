@@ -1460,7 +1460,7 @@ class ConversationView(Gtk.ScrolledWindow):
     def _scroll_and_highlight(self, pk: int) -> None:
         highlight_row = None
         for row in cast(list[BaseRow], iterate_listbox_children(self._list_box)):
-            if row.pk == pk:
+            if row.pk == pk or (isinstance(row, MessageRow) and row.orig_pk == pk):
                 highlight_row = row
                 break
 
