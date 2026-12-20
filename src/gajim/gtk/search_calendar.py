@@ -165,7 +165,9 @@ class SearchCalendarPopover(Gtk.Popover, SignalManager):
         self._narrow = False
 
         self._connect(self, "show", self._on_show)
-        self._connect(self._calendar, "day-selected", self._on_day_selected)
+        self._day_selected_handler_id = self._connect(
+            self._calendar, "day-selected", self._on_day_selected
+        )
         self._connect(self._first_day_button, "clicked", self._on_boundary_clicked)
         self._connect(self._last_day_button, "clicked", self._on_boundary_clicked)
         self._connect(self._previous_day_button, "clicked", self._on_step_clicked)
@@ -204,7 +206,9 @@ class SearchCalendarPopover(Gtk.Popover, SignalManager):
         self._dialog.dismiss()
 
     def _prepare(self) -> None:
-        available = self._calendar.prepare()
+        # Keep the conversation at its current position while setting the date.
+        with self._calendar.handler_block(self._day_selected_handler_id):
+            available = self._calendar.prepare()
         for button in (
             self._first_day_button,
             self._previous_day_button,
