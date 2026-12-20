@@ -299,6 +299,8 @@ BoolAccountSettings = Literal[
 StringAccountSettings = Literal[
     "account_color",
     "account_label",
+    "user_agent_device",
+    "user_agent_id",
     "address",
     "avatar_sha",
     "client_cert",
@@ -378,6 +380,8 @@ ACCOUNT_SETTINGS = {
     "account": {
         "account_color": "rgb(85, 85, 85)",
         "account_label": "",
+        "user_agent_device": "",
+        "user_agent_id": "",
         "active": False,
         "address": "",
         "anonymous_auth": False,

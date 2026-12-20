@@ -183,6 +183,11 @@ class Client(Observable, ClientModules):
         client.set_username(self._address.localpart)
         client.set_resource(get_resource(self._account))
         client.set_supported_fallback_ns([Namespace.REPLY])
+        client.set_user_agent(
+            app.settings.get_account_setting(self._account, "user_agent_id"),
+            "Gajim",
+            app.settings.get_account_setting(self._account, "user_agent_device"),
+        )
 
         client.subscribe("resume-failed", self._on_resume_failed)
         client.subscribe("resume-successful", self._on_resume_successful)

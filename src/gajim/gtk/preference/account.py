@@ -547,6 +547,16 @@ class AccountConnectionGroup(GajimPreferencesGroup):
                 ),
             ),
             Setting(
+                SettingKind.ENTRY,
+                _("Device Name"),
+                SettingType.ACCOUNT_CONFIG,
+                "user_agent_device",
+                desc=_(
+                    "This name is sent to the server as human readable name for this device. "
+                    "It may be utilized as part of device administration procedures."
+                ),
+            ),
+            Setting(
                 SettingKind.SWITCH,
                 _("Use Unencrypted Connection"),
                 SettingType.ACCOUNT_CONFIG,
