@@ -25,10 +25,17 @@
               </object>
             </child>
             <child>
-              <object class="ConversationClamp" id="_message_actions_clamp">
-                <style>
-                  <class name="message-actions-clamp"/>
-                </style>
+              <object class="GtkBox">
+                <child>
+                  <object class="ConversationClamp" id="_message_actions_clamp">
+                    <property name="hexpand">1</property>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkBox" id="_scrollbar_spacer">
+                    <property name="visible">0</property>
+                  </object>
+                </child>
               </object>
             </child>
           </object>

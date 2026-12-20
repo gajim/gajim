@@ -74,6 +74,7 @@ class ChatControl(Gtk.Box, EventHelper, SignalManager):
     _toast_overlay: Adw.ToastOverlay = Gtk.Template.Child()
     _conv_view_overlay: Gtk.Overlay = Gtk.Template.Child()
     _message_actions_clamp: ConversationClamp = Gtk.Template.Child()
+    _scrollbar_spacer: Gtk.Box = Gtk.Template.Child()
     _roster: GroupchatRoster = Gtk.Template.Child()
 
     def __init__(self) -> None:
@@ -98,6 +99,19 @@ class ChatControl(Gtk.Box, EventHelper, SignalManager):
         )
         self._connect(self._scrolled_view, "request-history", self._request_history)
         self._conv_view_overlay.set_child(self._scrolled_view)
+
+        scrollbar = self._scrolled_view.get_vscrollbar()
+        spacer = self._scrollbar_spacer
+        size_group = Gtk.SizeGroup(mode=Gtk.SizeGroupMode.HORIZONTAL)
+        size_group.add_widget(scrollbar)
+        size_group.add_widget(spacer)
+
+        def set_spacer_visible(_scrollbar: Gtk.Widget, visible: bool) -> None:
+            spacer.set_visible(visible)
+
+        self._connect(scrollbar, "map", set_spacer_visible, True)
+        self._connect(scrollbar, "unmap", set_spacer_visible, False)
+
         self._connect(
             self._conv_view_overlay,
             "get-child-position",

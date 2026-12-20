@@ -550,7 +550,7 @@ entry.field-missing {
 }
 
 /* MessageActionsBox */
-.message-actions-clamp { margin: 2px 13px 8px 8px; }
+.message-actions-box { margin: 2px 2px 8px 8px; }
 .message-input-card {
     padding: 6px;
     background-color: var(--window-bg-color);
