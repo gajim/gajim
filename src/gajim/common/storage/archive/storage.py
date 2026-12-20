@@ -205,6 +205,14 @@ class MessageArchiveStorage(AlchemyStorage):
         self._jid_pks[jid] = pk
         return pk
 
+    def _get_groupchat_pm_pks(self, jid: JID) -> list[int]:
+        pks: list[int] = []
+        for pm_jid, pk in self._jid_pks.items():
+            if pm_jid.bare_match(jid):
+                pks.append(pk)
+
+        return pks
+
     def _get_existing_jid_pks(self, jids: Iterable[JID]) -> list[int]:
         fk_remote_pks: list[int] = []
         for jid in jids:
@@ -1269,7 +1277,7 @@ class MessageArchiveStorage(AlchemyStorage):
         """
 
         fk_account_pk = self._get_account_pk(session, account)
-        fk_remote_pk = self._get_jid_pk(session, jid)
+        fk_remote_pks = [self._get_jid_pk(session, jid)]
 
         # It is intended that the Encryption table is missing
         # as it contains no JID or Message related fields
@@ -1287,6 +1295,9 @@ class MessageArchiveStorage(AlchemyStorage):
         ]
 
         if forget_groupchat:
+            # Delete all data of PM conversations
+            fk_remote_pks += self._get_groupchat_pm_pks(jid)
+
             tables += [
                 Occupant,
                 MAMArchiveState,
@@ -1295,7 +1306,7 @@ class MessageArchiveStorage(AlchemyStorage):
         for table in tables:
             stmt = delete(table).where(
                 table.fk_account_pk == fk_account_pk,
-                table.fk_remote_pk == fk_remote_pk,
+                table.fk_remote_pk.in_(fk_remote_pks),
             )
 
             session.execute(stmt)
