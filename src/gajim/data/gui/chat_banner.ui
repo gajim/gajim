@@ -20,6 +20,10 @@
           <object class="GtkImage" id="_qr_code_image">
             <property name="halign">center</property>
             <property name="pixel-size">200</property>
+            <property name="overflow">hidden</property>
+            <style>
+              <class name="preview-image" />
+            </style>
           </object>
         </child>
         <child>
