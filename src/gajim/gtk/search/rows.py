@@ -22,35 +22,45 @@ from gajim.common.storage.archive.const import ChatDirection
 from gajim.common.storage.archive.const import MessageType
 from gajim.common.storage.archive.models import Message
 
-from gajim.gtk.builder import get_builder
 from gajim.gtk.conversation.message_widget import MessageWidget
 from gajim.gtk.util.misc import check_finalize
+from gajim.gtk.util.misc import get_ui_string
 
 
+@Gtk.Template(string=get_ui_string("search_result_header.ui"))
 class RowHeader(Gtk.Box):
+    __gtype_name__ = "SearchResultHeader"
+
+    _name_label: Gtk.Label = Gtk.Template.Child()
+    _date_label: Gtk.Label = Gtk.Template.Child()
+
     def __init__(self, account: str, jid: JID, timestamp: dt.datetime) -> None:
         Gtk.Box.__init__(self)
-        self.set_hexpand(True)
-
-        self._ui = get_builder("search_result.ui", widgets=["header_box"])
-        self.append(self._ui.header_box)
 
         client = app.get_client(account)
         contact = client.get_module("Contacts").get_contact(jid)
         assert isinstance(
             contact, BareContact | GroupchatContact | GroupchatParticipant
         )
-        self._ui.header_name_label.set_text(contact.name or "")
+        self._name_label.set_text(contact.name or "")
 
         local_timestamp = timestamp.astimezone()
 
         format_string = app.settings.get("time_format")
         if local_timestamp.date() <= dt.datetime.today().date():
             format_string = app.settings.get("date_format")
-        self._ui.header_date_label.set_text(local_timestamp.strftime(format_string))
+        self._date_label.set_text(local_timestamp.strftime(format_string))
 
 
+@Gtk.Template(string=get_ui_string("search_result_row.ui"))
 class ResultRow(Gtk.ListBoxRow):
+    __gtype_name__ = "SearchResultRow"
+
+    _grid: Gtk.Grid = Gtk.Template.Child()
+    _avatar: Gtk.Image = Gtk.Template.Child()
+    _time_label: Gtk.Label = Gtk.Template.Child()
+    _name_label: Gtk.Label = Gtk.Template.Child()
+
     def __init__(self, message: Message) -> None:
         Gtk.ListBoxRow.__init__(self)
 
@@ -78,32 +88,26 @@ class ResultRow(Gtk.ListBoxRow):
             self.contact, BareContact | GroupchatContact | GroupchatParticipant
         )
 
-        self.add_css_class("search-view-row")
-        self.add_css_class("opacity-0")
-
-        self._ui = get_builder("search_result.ui", widgets=["result_row_grid"])
-        self.set_child(self._ui.result_row_grid)
-
         contact_name = self.contact.name
         if self.type == MessageType.GROUPCHAT:
             contact_name = message.resource or self.remote_jid.localpart
             assert contact_name is not None
 
-        self._ui.row_name_label.set_text(contact_name)
+        self._name_label.set_text(contact_name)
 
         avatar = self._get_avatar(self.direction, contact_name)
-        self._ui.row_avatar.set_pixel_size(AvatarSize.ROSTER)
-        self._ui.row_avatar.set_from_paintable(avatar)
+        self._avatar.set_pixel_size(AvatarSize.ROSTER)
+        self._avatar.set_from_paintable(avatar)
 
         format_string = app.settings.get("time_format")
-        self._ui.row_time_label.set_text(self.local_timestamp.strftime(format_string))
+        self._time_label.set_text(self.local_timestamp.strftime(format_string))
 
         text = message.text
         assert text is not None
 
         message_widget = MessageWidget(self.account, selectable=False)
         message_widget.add_with_styling(text, nickname=contact_name)
-        self._ui.result_row_grid.attach(message_widget, 1, 1, 2, 1)
+        self._grid.attach(message_widget, 1, 1, 2, 1)
 
         GLib.timeout_add(100, self.remove_css_class, "opacity-0")
 

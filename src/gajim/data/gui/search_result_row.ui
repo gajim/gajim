@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <template class="SearchResultRow" parent="GtkListBoxRow">
+    <style>
+      <class name="search-view-row"/>
+      <class name="opacity-0"/>
+    </style>
+    <property name="child">
+      <object class="GtkGrid" id="_grid">
+        <property name="row-spacing">3</property>
+        <property name="column-spacing">12</property>
+        <style>
+          <class name="search-view-row-grid"/>
+        </style>
+        <child>
+          <object class="GtkImage" id="_avatar">
+            <property name="valign">start</property>
+            <layout>
+              <property name="column">0</property>
+              <property name="row">0</property>
+              <property name="row-span">2</property>
+            </layout>
+          </object>
+        </child>
+        <child>
+          <object class="GtkLabel" id="_time_label">
+            <property name="halign">end</property>
+            <property name="single-line-mode">1</property>
+            <style>
+              <class name="dimmed"/>
+            </style>
+            <layout>
+              <property name="column">2</property>
+              <property name="row">0</property>
+            </layout>
+          </object>
+        </child>
+        <child>
+          <object class="GtkLabel" id="_name_label">
+            <property name="halign">start</property>
+            <property name="ellipsize">end</property>
+            <property name="single-line-mode">1</property>
+            <style>
+              <class name="bold"/>
+            </style>
+            <layout>
+              <property name="column">1</property>
+              <property name="row">0</property>
+            </layout>
+          </object>
+        </child>
+      </object>
+    </property>
+  </template>
+</interface>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <template class="SearchResultHeader" parent="GtkBox">
+    <property name="hexpand">1</property>
+    <child>
+      <object class="GtkBox">
+        <property name="hexpand">1</property>
+        <property name="spacing">6</property>
+        <child>
+          <object class="GtkSeparator">
+            <property name="hexpand">1</property>
+            <property name="valign">center</property>
+          </object>
+        </child>
+        <child>
+          <object class="GtkLabel" id="_name_label">
+            <property name="ellipsize">end</property>
+            <property name="max-width-chars">15</property>
+          </object>
+        </child>
+        <child>
+          <object class="GtkLabel" id="_date_label"/>
+        </child>
+        <child>
+          <object class="GtkSeparator">
+            <property name="hexpand">1</property>
+            <property name="valign">center</property>
+          </object>
+        </child>
+        <style>
+          <class name="search-view-header"/>
+        </style>
+      </object>
+    </child>
+  </template>
+</interface>

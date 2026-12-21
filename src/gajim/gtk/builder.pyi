@@ -547,15 +547,6 @@ class RosterItemExchangeBuilder(Builder):
     cancel_button: Gtk.Button
     accept_button: Gtk.Button
 
-class SearchResultBuilder(Builder):
-    header_box: Gtk.Box
-    header_name_label: Gtk.Label
-    header_date_label: Gtk.Label
-    result_row_grid: Gtk.Grid
-    row_avatar: Gtk.Image
-    row_time_label: Gtk.Label
-    row_name_label: Gtk.Label
-
 class ServiceDiscoveryWindowBuilder(Builder):
     service_discovery: Gtk.Box
     banner_agent_icon: Gtk.Image
@@ -876,12 +867,6 @@ def get_builder(
     instance: Any = None,
     widgets: list[str] = ...,
 ) -> RosterItemExchangeBuilder: ...  # noqa
-@overload
-def get_builder(
-    file_name: Literal["search_result.ui"],
-    instance: Any = None,
-    widgets: list[str] = ...,
-) -> SearchResultBuilder: ...  # noqa
 @overload
 def get_builder(
     file_name: Literal["service_discovery_window.ui"],
