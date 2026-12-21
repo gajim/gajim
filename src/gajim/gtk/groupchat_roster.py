@@ -89,6 +89,7 @@ class GroupchatRoster(Gtk.Revealer, EventHelper):
 
         self._contact = None
         self._scroll_id = None
+        self._roster_loaded = False
 
         self._ui = get_builder("groupchat_roster.ui")
         self.set_child(self._ui.box)
@@ -134,7 +135,8 @@ class GroupchatRoster(Gtk.Revealer, EventHelper):
             return
 
         if revealer.get_reveal_child():
-            self._load_roster()
+            if self._contact.is_joined:
+                self._load_roster()
         else:
             self._unload_roster()
 
@@ -163,10 +165,11 @@ class GroupchatRoster(Gtk.Revealer, EventHelper):
             self._load_roster()
 
     def _load_roster(self) -> None:
-        if not self.get_reveal_child():
+        if not self.get_reveal_child() or self._roster_loaded:
             return
 
         log.info("Load Roster")
+        self._roster_loaded = True
         assert self._contact is not None
         self._contact.multi_connect(
             {
@@ -199,7 +202,11 @@ class GroupchatRoster(Gtk.Revealer, EventHelper):
         GLib.idle_add(scroll_to, self._ui.scrolled, "top")
 
     def _unload_roster(self) -> None:
+        if not self._roster_loaded:
+            return
+
         log.info("Unload Roster")
+        self._roster_loaded = False
         self._contact_view.unbind_model()
         self._contact_view.remove_all()
         self.notify("total-count")
