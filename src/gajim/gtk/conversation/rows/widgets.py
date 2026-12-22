@@ -59,6 +59,7 @@ class MessageRowActions(Gtk.Box):
         )
 
         self._message_row: weakref.ReferenceType[MessageRow] | None = None
+        self._row_y = 0.0
         self._contact: ChatContactT | None = None
 
         self._has_cursor = False
@@ -149,29 +150,24 @@ class MessageRowActions(Gtk.Box):
             return None
         return self._message_row()
 
+    def get_y_position(self, height: int) -> int:
+        # Let the actions overlap the top of the row, with a larger offset
+        # for merged rows which have no header.
+        row = self.get_message_row()
+        offset = min(28, height - 6) if row is not None and row.is_merged else 12
+        y = max(self._row_y, height) - offset
+        return max(int(y), 0)
+
     def update(self, y_coord: float, message_row: MessageRow) -> None:
         if self._is_menu_open:
             return
 
         self._message_row = weakref.ref(message_row)
+        self._row_y = y_coord
 
         if self._timeout_id is not None:
             GLib.source_remove(self._timeout_id)
             self._timeout_id = None
-
-        self_height = self.get_height()
-        y_coord = max(y_coord, self_height)
-
-        # Subtract some space to let MessageRowActions 'flow' above the row,
-        # but make sure to make offset smaller than row height.
-        offset = 12
-        if message_row.is_merged:
-            offset = min(28, self_height - 6)
-
-        adjusted_y_coord = y_coord - offset
-        adjusted_y_coord = max(adjusted_y_coord, 0)
-
-        self.set_margin_top(int(adjusted_y_coord))
 
         message_row_width = message_row.get_width()
         reactions_visible = message_row.can_react()
@@ -190,6 +186,8 @@ class MessageRowActions(Gtk.Box):
 
         self._reply_button.set_visible(message_row.can_reply())
         self.set_visible(True)
+        if parent := self.get_parent():
+            parent.queue_allocate()
 
     def switch_contact(self, contact: ChatContactT) -> None:
         self._message_row = None

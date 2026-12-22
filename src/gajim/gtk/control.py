@@ -147,12 +147,25 @@ class ChatControl(Gtk.Box, EventHelper, SignalManager):
         # Align the hover actions with the clamped message list inside the overlay.
         bounds = self._scrolled_view.get_message_list_bounds(overlay)
         if bounds is None:
-            return False
+            x, width = 0, overlay.get_width()
+        else:
+            x, width = round(bounds.get_x()), round(bounds.get_width())
 
-        allocation.x = round(bounds.get_x())
-        allocation.y = 0
-        allocation.width = round(bounds.get_width())
-        allocation.height = self._scrolled_view.get_height()
+        minimum_width, natural_width, *_ = child.measure(Gtk.Orientation.HORIZONTAL, -1)
+        allocation.width = max(width, minimum_width)
+        allocation.x = x
+        if child.get_direction() == Gtk.TextDirection.LTR:
+            allocation.x += width - allocation.width
+
+        # Measure the toolbar independently of its position in the overlay.
+        _, height, *_ = child.measure(
+            Gtk.Orientation.VERTICAL, min(allocation.width, natural_width)
+        )
+        allocation.height = height
+        allocation.y = min(
+            self._message_row_actions.get_y_position(height),
+            max(self._scrolled_view.get_height() - height, 0),
+        )
         return True
 
     def add_message_actions(self, message_actions: Gtk.Widget) -> None:
