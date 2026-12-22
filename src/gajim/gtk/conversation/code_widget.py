@@ -9,6 +9,7 @@ from gi.repository import GtkSource
 
 from gajim.common import app
 from gajim.common import ged
+from gajim.common.helpers import idle_add_once
 from gajim.common.i18n import _
 from gajim.common.styling import PreBlock
 
@@ -129,3 +130,6 @@ class CodeTextview(GtkSource.View):
             # Add some space at the bottom so that scrollbar
             # does not overlap content, which makes text hard to select
             self.set_pixels_below_lines(10)
+
+            # GTK can discard the resize requested during initial text layout.
+            idle_add_once(self.queue_resize)
