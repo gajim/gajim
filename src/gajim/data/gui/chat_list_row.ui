@@ -69,11 +69,9 @@
                   </object>
                 </child>
                 <child>
-                  <object class="GtkLabel" id="timestamp_label">
-                    <property name="valign">end</property>
-                    <style>
-                      <class name="dimmed"/>
-                    </style>
+                  <object class="DateTimeLabel" id="timestamp_label">
+                    <property name="margin-start">0</property>
+                    <property name="margin-end">0</property>
                   </object>
                 </child>
               </object>

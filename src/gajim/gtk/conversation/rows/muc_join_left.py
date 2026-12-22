@@ -58,9 +58,8 @@ class MUCJoinLeft(BaseRow):
         self._label.add_css_class("gajim-status-message")
         self.grid.attach(self._label, 2, 0, 1, 1)
 
-        timestamp_widget = DateTimeLabel(self.timestamp)
-        timestamp_widget.set_halign(Gtk.Align.START)
-        timestamp_widget.set_valign(Gtk.Align.FILL)
+        timestamp_widget = DateTimeLabel(halign="start")
+        timestamp_widget.set_timestamp(self.timestamp)
         self.grid.attach(timestamp_widget, 3, 0, 1, 1)
 
     def do_unroot(self) -> None:

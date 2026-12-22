@@ -40,9 +40,8 @@ class InfoMessage(BaseRow):
         self._label.set_text(text)
         self.grid.attach(self._label, 2, 0, 1, 1)
 
-        timestamp_widget = DateTimeLabel(self.timestamp)
-        timestamp_widget.set_halign(Gtk.Align.START)
-        timestamp_widget.set_valign(Gtk.Align.END)
+        timestamp_widget = DateTimeLabel(halign="start", valign="end")
+        timestamp_widget.set_timestamp(self.timestamp)
         self.grid.attach(timestamp_widget, 3, 0, 1, 1)
 
     def do_unroot(self) -> None:

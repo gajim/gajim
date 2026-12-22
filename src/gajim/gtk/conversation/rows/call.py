@@ -133,9 +133,8 @@ class CallRow(BaseRow):
         name_widget.set_halign(Gtk.Align.START)
         name_widget.set_valign(Gtk.Align.START)
 
-        timestamp_widget = DateTimeLabel(self.timestamp)
-        timestamp_widget.set_halign(Gtk.Align.START)
-        timestamp_widget.set_valign(Gtk.Align.START)
+        timestamp_widget = DateTimeLabel(halign="start", valign="start")
+        timestamp_widget.set_timestamp(self.timestamp)
 
         meta_box = Gtk.Box()
         meta_box.set_spacing(6)

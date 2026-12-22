@@ -74,8 +74,8 @@ class MUCSubject(BaseRow):
         subject_box.append(message_widget)
         self.grid.attach(subject_box, 1, 0, 1, 1)
 
-        timestamp_widget = DateTimeLabel(self.timestamp)
-        timestamp_widget.set_valign(Gtk.Align.START)
+        timestamp_widget = DateTimeLabel(halign="start", valign="start")
+        timestamp_widget.set_timestamp(self.timestamp)
         self.grid.attach(timestamp_widget, 2, 0, 1, 1)
 
     def do_unroot(self) -> None:

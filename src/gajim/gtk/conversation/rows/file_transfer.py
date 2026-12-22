@@ -48,9 +48,8 @@ class FileTransferRow(BaseRow):
         avatar_placeholder.set_size_request(AvatarSize.ROSTER, -1)
         self.grid.attach(avatar_placeholder, 0, 0, 1, 1)
 
-        timestamp_widget = DateTimeLabel(self.timestamp)
-        timestamp_widget.set_halign(Gtk.Align.START)
-        timestamp_widget.set_valign(Gtk.Align.START)
+        timestamp_widget = DateTimeLabel(halign="start", valign="start")
+        timestamp_widget.set_timestamp(self.timestamp)
         self.grid.attach(timestamp_widget, 1, 0, 1, 1)
 
         self._ui = get_builder("file_transfer.ui")

@@ -34,7 +34,6 @@ from gajim.common.util.preview import get_preview_data
 from gajim.common.util.text import first_user_message_line
 from gajim.common.util.user_strings import get_moderation_text
 from gajim.common.util.user_strings import get_retraction_text
-from gajim.common.util.user_strings import get_uf_relative_time
 
 from gajim.gtk.builder import get_builder
 from gajim.gtk.menus import get_chat_list_row_menu
@@ -306,7 +305,7 @@ class ChatListRow(Gtk.ListBoxRow, SignalManager):
         if self.timestamp == 0:
             return
         utc_timestamp = dt.datetime.fromtimestamp(self.timestamp, dt.UTC)
-        self._ui.timestamp_label.set_text(get_uf_relative_time(utc_timestamp))
+        self._ui.timestamp_label.set_relative_timestamp(utc_timestamp)
 
     def update_row_state(self) -> None:
         self.update_time()

@@ -6,7 +6,6 @@ from __future__ import annotations
 
 from typing import Any
 
-import datetime as dt
 import logging
 
 from gi.repository import Gdk
@@ -26,6 +25,7 @@ from gajim.common.types import ChatContactT
 from gajim.common.util.preview import get_preview_data
 from gajim.common.util.text import quote_text
 
+from gajim.gtk.conversation.rows.widgets import DateTimeLabel
 from gajim.gtk.util.classes import SignalManager
 from gajim.gtk.util.misc import get_avatar_for_message
 from gajim.gtk.util.misc import get_contact_name_for_message
@@ -91,23 +91,14 @@ class ReferencedMessageWidget(Gtk.Box, SignalManager):
 
         reply_icon = Gtk.Image.new_from_icon_name("lucide-reply-symbolic")
 
-        timestamp = message.timestamp.astimezone()
-        format_string = app.settings.get("time_format")
-        if timestamp.date() < dt.datetime.today().date():
-            format_string = app.settings.get("date_time_format")
-
-        timestamp_label = Gtk.Label(
-            label=timestamp.strftime(format_string),
-            margin_start=6,
-            ellipsize=Pango.EllipsizeMode.END,
-        )
-        timestamp_label.add_css_class("dimmed")
+        time_label = DateTimeLabel(ellipsize="end", halign="start")
+        time_label.set_timestamp(message.timestamp.astimezone())
 
         meta_box = Gtk.Box(spacing=6, valign=Gtk.Align.CENTER)
         meta_box.append(reply_icon)
         meta_box.append(avatar_image)
         meta_box.append(name_label)
-        meta_box.append(timestamp_label)
+        meta_box.append(time_label)
         content_box.append(meta_box)
 
         message_box = Gtk.Box(spacing=12)

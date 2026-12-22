@@ -12,6 +12,7 @@ from datetime import datetime
 from gi.repository import Adw
 from gi.repository import Gdk
 from gi.repository import GLib
+from gi.repository import GObject
 from gi.repository import Gtk
 from gi.repository import Pango
 
@@ -23,10 +24,12 @@ from gajim.common.i18n import p_
 from gajim.common.modules.contacts import GroupchatContact
 from gajim.common.storage.archive.const import MessageState
 from gajim.common.types import ChatContactT
+from gajim.common.util.user_strings import get_uf_relative_time
 
 from gajim.gtk.emoji_chooser import EmojiChooser
 from gajim.gtk.menus import get_groupchat_participant_menu
 from gajim.gtk.util.classes import SignalManager
+from gajim.gtk.util.misc import get_ui_string
 from gajim.gtk.widgets import GajimPopover
 
 if TYPE_CHECKING:
@@ -308,21 +311,47 @@ class QuickReactionButton(Gtk.Button):
         self.add_css_class("image-button")
 
 
+@Gtk.Template(string=get_ui_string("date_time_label.ui"))
 class DateTimeLabel(Gtk.Label):
-    def __init__(self, timestamp: datetime) -> None:
-        Gtk.Label.__init__(self)
+    __gtype_name__ = "DateTimeLabel"
+
+    @GObject.Property(type=object)
+    def timestamp(self) -> datetime | None:  # type: ignore
+        return getattr(self, "_datetime", None)
+
+    @timestamp.setter
+    def timestamp(self, timestamp: datetime | None) -> None:
+        self._datetime = timestamp
+        self._set_timestamp(timestamp)
+
+    def get_timestamp(self, timestamp: datetime | None) -> datetime | None:
+        return getattr(self, "_datetime", None)
+
+    def set_timestamp(self, timestamp: datetime | None) -> None:
+        self._set_timestamp(timestamp)
+
+    def set_relative_timestamp(self, timestamp: datetime | None) -> None:
+        # Timestamp must be an aware datetime object with zoneinfo UTC
+        self._datetime = timestamp
+        if timestamp is None:
+            self.set_text("")
+            self.set_tooltip_text(None)
+            return
+
+        self.set_text(get_uf_relative_time(timestamp))
+
+    def _set_timestamp(self, timestamp: datetime | None) -> None:
+        if timestamp is None:
+            self.set_text("")
+            self.set_tooltip_text(None)
+            return
 
         format_string = app.settings.get("time_format")
         if timestamp.date() < datetime.today().date():
             format_string = app.settings.get("date_time_format")
 
         self.set_text(timestamp.strftime(format_string))
-        self.set_selectable(True)
-        self.set_halign(Gtk.Align.START)
-        self.set_valign(Gtk.Align.END)
-        self.set_margin_start(6)
-        self.set_margin_end(3)
-        self.add_css_class("conversation-meta")
+
         format_string = app.settings.get("date_time_format")
         self.set_tooltip_text(timestamp.strftime(format_string))
 

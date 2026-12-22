@@ -10,6 +10,8 @@ from gi.repository import Adw
 from gi.repository import Gtk
 from gi.repository import GtkSource
 
+from gajim.gtk.conversation.rows.widgets import DateTimeLabel
+
 class GajimBuilder:
     def __init__(
         self,
@@ -141,7 +143,7 @@ class ChatListRowBuilder(Builder):
     name_label: Gtk.Label
     chatstate_image: Gtk.Image
     mute_image: Gtk.Image
-    timestamp_label: Gtk.Label
+    timestamp_label: DateTimeLabel
     nick_label: Gtk.Label
     message_icon: Gtk.Image
     message_label: Gtk.Label

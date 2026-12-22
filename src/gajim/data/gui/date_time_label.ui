@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <template class="DateTimeLabel" parent="GtkLabel">
+      <property name="selectable">true</property>
+      <property name="margin-start">6</property>
+      <property name="margin-end">6</property>
+      <style>
+        <class name="dimmed"/>
+        <class name="numeric"/>
+      </style>
+  </template>
+</interface>

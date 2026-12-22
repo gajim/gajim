@@ -35,9 +35,8 @@ class EncryptionInfoRow(BaseRow):
         avatar_placeholder.append(icon)
         self.grid.attach(avatar_placeholder, 0, 0, 1, 2)
 
-        timestamp_widget = DateTimeLabel(self.timestamp)
-        timestamp_widget.set_valign(Gtk.Align.START)
-        timestamp_widget.set_margin_start(0)
+        timestamp_widget = DateTimeLabel(halign="start", valign="start", margin_start=0)
+        timestamp_widget.set_timestamp(self.timestamp)
         self.grid.attach(timestamp_widget, 1, 0, 1, 1)
 
         self._label = SimpleLabel()

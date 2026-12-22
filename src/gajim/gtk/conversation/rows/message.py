@@ -166,7 +166,9 @@ class MessageRow(BaseRow):
         self._avatar_box.set_name(self.name)
 
         self._meta_box.append(NicknameLabel(self.name, self._is_outgoing))
-        self._meta_box.append(DateTimeLabel(self.timestamp))
+        date_time_label = DateTimeLabel(halign="start", valign="end")
+        date_time_label.set_timestamp(self.timestamp)
+        self._meta_box.append(date_time_label)
 
         self._message_icons = MessageIcons()
         self._meta_box.append(self._message_icons)
