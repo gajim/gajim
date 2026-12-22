@@ -538,7 +538,8 @@ ADVANCED_SETTINGS = {
         "always_english_wikipedia": "",
         "always_english_wiktionary": "",
         "chat_clamp_width": _(
-            "Maximum chat width in pixels. Set to 0 to disable the width limit."
+            "Maximum width of chats and search results in pixels. "
+            "Set to 0 to disable the width limit."
         ),
         "chat_merge_consecutive_nickname": _(
             "Show message meta data (avatar, nickname, timestamp) only once, "

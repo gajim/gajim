@@ -12,10 +12,15 @@ from gajim.common import app
 class ConversationClamp(Adw.Bin):
     __gtype_name__ = "ConversationClamp"
 
-    def __init__(self, child: Gtk.Widget | None = None) -> None:
-        Adw.Bin.__init__(self, child=child)
+    def do_root(self) -> None:
+        Adw.Bin.do_root(self)
         self._set_width(app.settings.get("chat_clamp_width"))
+        # GtkBuilder's construction wrapper may not survive until the widget is rooted.
         app.settings.connect_signal("chat_clamp_width", self._on_width_changed)
+
+    def do_unroot(self) -> None:
+        app.settings.disconnect_signals(self)
+        Adw.Bin.do_unroot(self)
 
     def _on_width_changed(
         self, width: int, _setting: str, _account: str | None, _jid: JID | None

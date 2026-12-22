@@ -27,6 +27,7 @@ from gajim.gtk.alert import AlertDialog
 from gajim.gtk.alert import CancelDialogResponse
 from gajim.gtk.alert import DialogResponse
 from gajim.gtk.badged_contact_label import BadgedContactLabel
+from gajim.gtk.conversation.clamp import ConversationClamp
 from gajim.gtk.search.filters import CSS_CLASS_FIELD_MISSING
 from gajim.gtk.search.filters import SearchFilters
 from gajim.gtk.search.rows import ResultRow
@@ -56,6 +57,7 @@ class SearchView(Gtk.Box, SignalManager, EventHelper):
         ),
     }
 
+    _results_clamp: ConversationClamp = Gtk.Template.Child("results_clamp")
     _results_listbox: Gtk.ListBox = Gtk.Template.Child("results_listbox")
     _results_scrolled: Gtk.ScrolledWindow = Gtk.Template.Child("results_scrolled")
     _reset_button: Gtk.Button = Gtk.Template.Child("reset_button")

@@ -183,7 +183,7 @@ class ConversationView(Gtk.ScrolledWindow):
             "value-changed", self._on_drag_scroll_value_changed
         )
 
-        self._list_box_clamp = ConversationClamp(self._list_box)
+        self._list_box_clamp = ConversationClamp(child=self._list_box)
         self.set_child(self._list_box_clamp)
         self._list_box.set_adjustment(self.get_vadjustment())
 

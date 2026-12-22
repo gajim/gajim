@@ -31,7 +31,7 @@
                     <property name="hexpand">1</property>
                     <property name="margin-start">24</property>
                     <property name="margin-end">24</property>
-                    <property name="maximum-size" bind-source="results_clamp" bind-property="maximum-size" bind-flags="sync-create"/>
+                    <property name="maximum-size">1000</property>
                     <property name="tightening-threshold">500</property>
                     <property name="child">
                       <object class="GtkBox">
@@ -140,9 +140,7 @@
                 <property name="child">
                   <object class="GtkViewport">
                     <property name="child">
-                      <object class="AdwClamp" id="results_clamp">
-                        <property name="maximum-size">1000</property>
-                        <property name="tightening-threshold">800</property>
+                      <object class="ConversationClamp" id="results_clamp">
                         <property name="child">
                           <object class="GtkListBox" id="results_listbox">
                             <property name="selection-mode">none</property>
