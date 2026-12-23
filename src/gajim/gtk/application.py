@@ -568,12 +568,20 @@ class GajimApplication(Adw.Application, CoreApplication):
         account: str,
         address: JID,
         password: str | None,
+        user_agent_id: str,
         proxy_name: str | None,
         custom_host: tuple[str, ConnectionProtocol, ConnectionType] | None,
         anonymous: bool = False,
     ) -> None:
         CoreApplication.create_account(
-            self, account, address, password, proxy_name, custom_host, anonymous
+            self,
+            account,
+            address,
+            password,
+            user_agent_id,
+            proxy_name,
+            custom_host,
+            anonymous,
         )
 
         app.css_config.refresh()

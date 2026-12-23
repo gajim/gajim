@@ -40,6 +40,7 @@ from gajim.common.events import StanzaSent
 from gajim.common.file_transfer_manager import FileTransfer
 from gajim.common.helpers import get_global_proxy
 from gajim.common.helpers import get_proxy
+from gajim.common.helpers import get_uuid
 from gajim.common.i18n import _
 from gajim.common.util.jid import validate_jid
 from gajim.common.util.text import get_country_flag_from_code
@@ -272,6 +273,7 @@ class AccountWizard(Assistant):
         client.set_mode(mode)
         client.set_ignore_tls_errors(ignore_all_errors)
         client.set_accepted_certificates(app.cert_store.get_certificates())
+        client.set_user_agent(get_uuid(), "Gajim", "")
 
         if advanced:
             custom_host = self.get_page("advanced").get_custom_host()
@@ -379,8 +381,16 @@ class AccountWizard(Assistant):
 
         address = JID(localpart=client.username, domain=client.domain, resource=None)
 
+        user_agent = client.get_user_agent()
+        assert user_agent is not None
+
         app.app.create_account(
-            account, address, client.password, proxy_name, client.custom_host
+            account,
+            address,
+            client.password,
+            user_agent.id,
+            proxy_name,
+            client.custom_host,
         )
         self.get_page("success").set_account(account)
         self.show_page("success", Gtk.StackTransitionType.SLIDE_LEFT)
@@ -401,10 +411,14 @@ class AccountWizard(Assistant):
 
         address = JID(localpart=None, domain=client.domain, resource=None)
 
+        user_agent = client.get_user_agent()
+        assert user_agent is not None
+
         app.app.create_account(
             account,
             address,
             client.password,
+            user_agent.id,
             proxy_name,
             client.custom_host,
             anonymous=True,
@@ -562,8 +576,16 @@ class AccountWizard(Assistant):
 
         address = JID(localpart=username, domain=self._client.domain, resource=None)
 
+        user_agent = self._client.get_user_agent()
+        assert user_agent is not None
+
         app.app.create_account(
-            account, address, password, proxy_name, self._client.custom_host
+            account,
+            address,
+            password,
+            user_agent.id,
+            proxy_name,
+            self._client.custom_host,
         )
 
         self.get_page("success").set_account(account)

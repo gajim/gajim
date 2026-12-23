@@ -13,6 +13,7 @@ import gajim.common.i18n
 from gajim.common import app
 from gajim.common import configpaths
 from gajim.common.application import CoreApplication
+from gajim.common.helpers import get_uuid
 
 from gajim.gtk.avatar import AvatarStorage
 from gajim.gtk.util.icons import get_icon_theme
@@ -53,7 +54,7 @@ class GajimTestApplication(Adw.Application, CoreApplication):
 
     def add_account(self, name: str) -> None:
         self.create_account(
-            name, JID.from_string(f"{name}@example.com"), "", None, None
+            name, JID.from_string(f"{name}@example.com"), "", get_uuid(), None, None
         )
         self.enable_account(name, connect=False)
 
