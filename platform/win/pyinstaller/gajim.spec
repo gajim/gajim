@@ -6,6 +6,7 @@
 
 import typing
 
+import subprocess
 from pathlib import Path
 
 if typing.TYPE_CHECKING:
@@ -56,12 +57,18 @@ gst_include_plugins = [
 
 
 CWD = Path.cwd().resolve()
+UCRT64_DIR = subprocess.check_output(
+    ["cygpath", "-w", os.environ["MSYSTEM_PREFIX"]], text=True
+).strip()  # type: ignore
 
 
 a = Analysis(
     ["launch.py"],
     datas=[  # typos: ignore
         (f"{CWD}/src/gajim/data", "gajim/data"),
+        (f"{UCRT64_DIR}/lib/enchant-2/enchant_hunspell.dll", "lib/enchant-2"),
+        (f"{UCRT64_DIR}/share/enchant-2", "share/enchant-2"),
+        (f"{UCRT64_DIR}/share/hunspell", "share/hunspell"),
     ],
     hooksconfig={
         "gi": {

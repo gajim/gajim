@@ -77,6 +77,13 @@ function install_python_deps {
     pip install git+https://github.com/pyinstaller/pyinstaller.git
 }
 
+function install_misc_deps {
+    # Install language dicts
+    mkdir -p /tmp/gajim
+    curl -o /tmp/gajim/speller_dicts.zip https://gajim.org/downloads/snap/win/build/speller_dicts.zip
+    7z x -y -o"${MSYSTEM_PREFIX}"/share /tmp/gajim/speller_dicts.zip
+}
+
 function install_gajim {
     python make.py build --dist=win
     pip install .[sentry,distro] --group=source
@@ -85,6 +92,7 @@ function install_gajim {
 function setup_environment() {
     install_mingw_deps
     install_python_deps
+    install_misc_deps
 }
 
 function makeappx {
