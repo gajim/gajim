@@ -209,6 +209,23 @@ button.flat.link { padding: 0; border: 0; }
     padding: 18px;
 }
 
+/* FileTransferSelector: highlight only the area that receives the files */
+.file-transfer-selector:drop(active) {
+    box-shadow: none;
+}
+.file-transfer-selector:drop(active) .dnd-area {
+    border-style: solid;
+    background-color: alpha(var(--accent-bg-color), 0.15);
+}
+.file-transfer-selector.has-files:drop(active) .file-list {
+    outline: 2px solid var(--accent-bg-color);
+    outline-offset: -2px;
+    border-radius: 6px;
+}
+.file-transfer-selector.has-files:drop(active) .file-list list {
+    background-color: alpha(var(--accent-bg-color), 0.15);
+}
+
 /* Unread counter */
 .unread-counter {
     background-color: var(--accent-blue);

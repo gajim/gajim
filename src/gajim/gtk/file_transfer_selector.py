@@ -56,6 +56,7 @@ class FileTransferSelector(Gtk.Box, SignalManager):
     def __init__(self, contact: types.ChatContactT, method: str | None = None) -> None:
         Gtk.Box.__init__(self)
         SignalManager.__init__(self)
+        self.add_css_class("file-transfer-selector")
 
         self._contact = contact
         self._method = method or app.window.get_preferred_ft_method(contact)
@@ -288,6 +289,13 @@ class FileTransferSelector(Gtk.Box, SignalManager):
 
     def _on_files_changed(self) -> None:
         file_paths = self._get_file_paths()
+
+        # Decides which part is highlighted while files are dragged over
+        if file_paths:
+            self.add_css_class("has-files")
+        else:
+            self.remove_css_class("has-files")
+
         if not file_paths:
             self.emit("changed", False)
             return
