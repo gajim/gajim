@@ -226,7 +226,7 @@ function usage()
         setup                   Install all dependencies and Gajim
         build-installer         Create the Gajim installer .exe and .msix
         clean                   Remove the build and dist folder
-        unpack-msix FILE DEST   Unpack the .msix to a destination folder
+        msix-unpack FILE DEST   Unpack the .msix to a destination folder
 EOS
 }
 

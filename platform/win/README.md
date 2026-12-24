@@ -44,7 +44,7 @@ To test Gajim's Microsoft Store msix bundle, the following steps are necessary:
 
 1. Run `./platform/win/build.sh msix-unpack FILE DEST`, which unpacks the bundle to `DEST`
 2. Open PowerShell and go to `DEST/unpack`
-3. Now register the app by running `Add-AppxPackage –Register AppxManifest.xml` from PowerShell
+3. Now register the app by running `Add-AppxPackage –Register Gajim/AppxManifest.xml` from PowerShell
 5. Registering the app again requires a version bump in `AppxManifest.xml` (or uninstalling the Gajim app)
 
 To modify code, you can replace `.pyc` files by their equivalent `.py` files from this repo. Gajim's code within the App installation can be found in `DEST\unpack\Gajim\_internal\python3.XX\site-packages\gajim`. Code changes do not require to re-register the app.
