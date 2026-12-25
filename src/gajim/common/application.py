@@ -458,10 +458,11 @@ class CoreApplication(ged.EventHelper):
         if client.get_module("MAM").available:
             client.get_module("MAM").request_archive_on_signin()
 
-    def change_status(self, status: str, account: str | None = None) -> None:
-
+    def change_status(
+        self, status: str, message: str | None = None, account: str | None = None
+    ) -> None:
         if account is not None:
-            self._change_status(account, status)
+            app.get_client(account).change_status(status, message)
             return
 
         for client in app.get_clients():
@@ -470,16 +471,4 @@ class CoreApplication(ged.EventHelper):
             ):
                 continue
 
-            self._change_status(client.account, status)
-
-    @staticmethod
-    def _change_status(account: str, status: str) -> None:
-        client = app.get_client(account)
-        message = client.status_message
-
-        if status == "offline":
-            # TODO delete pep
-            # self.delete_pep(app.get_jid_from_account(account), account)
-            pass
-
-        client.change_status(status, message)
+            client.change_status(status, message)

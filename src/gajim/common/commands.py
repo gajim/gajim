@@ -220,16 +220,7 @@ class ChatCommands(Observable):
         return self._generate_help(args.context)
 
     def _status_command(self, args: Any) -> None:
-        for client in app.get_clients():
-            if not app.settings.get_account_setting(
-                client.account, "sync_with_global_status"
-            ):
-                continue
-
-            if not client.is_available():
-                continue
-
-            client.change_status(args.status, args.message or client.status_message)
+        app.app.change_status(args.status, message=args.message or None)
 
     def _check_if_joined(self, contact: ChatContactT) -> None:
         assert isinstance(contact, GroupchatContact)

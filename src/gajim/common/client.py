@@ -488,8 +488,29 @@ class Client(Observable, ClientModules):
         assert jid is not None
         return jid
 
-    def change_status(self, show: str, message: str) -> None:
+    def change_status_message(self, message: str) -> None:
+        self._log.info("Change status message: %r", message)
+
+        self._status_message = message
+        app.settings.set_account_setting(self._account, "last_status_msg", message)
+
+        if not self._state.is_available:
+            self._log.warning(
+                "Unable to change status message because client is not available"
+            )
+            return
+
+        self.update_presence()
+
+    def change_status(self, show: str, message: str | None = None) -> None:
         self._log.info("Change status: (%s, %r)", show, message)
+
+        if show not in ("online", "offline", "away", "xa", "dnd"):
+            raise ValueError(f"Invalid show value {show}")
+
+        if message is None:
+            # if no message is passed, use the current message
+            message = self._status_message
 
         self._automatic_status_enabled = show == "online"
         self._status_message = message

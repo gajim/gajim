@@ -131,7 +131,7 @@ class Discovery(BaseModule):
         self._con.get_module("VCardAvatars").pass_disco(result)
         self._con.get_module("ChatMarkers").pass_disco(result)
 
-        self._con.get_module("Caps").update_caps()
+        self._con.get_module("Caps").update_caps(send_presence=False)
 
     def discover_server_info(self, callback: Callable[[], Any] | None = None) -> None:
         self.disco_info(

@@ -97,7 +97,7 @@ class StatusMessageSelectorRow(Adw.EntryRow, EventHelper):  # ty: ignore[invalid
             )
             if client.account != self._account and not sync:
                 continue
-            client.change_status(client.status, message)
+            client.change_status_message(message)
 
         self.set_show_apply_button(False)
         GLib.timeout_add_seconds(3, self._show_apply_button)

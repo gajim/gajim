@@ -179,20 +179,14 @@ class Caps(BaseModule):
             )
             contact.notify("caps-update")
 
-    def update_caps(self) -> None:
-        if not app.account_is_connected(self._account):
-            return
-
+    def update_caps(self, *, send_presence: bool) -> None:
         optional_features = get_optional_features(self._account)
         self.set_caps(
             self._identities, COMMON_FEATURES + optional_features, "https://gajim.org"
         )
 
-        if not app.account_is_available(self._account):
-            return
-
-        client = app.get_client(self._account)
-        client.change_status(client.status, client.status_message)
+        if send_presence:
+            app.get_client(self._account).update_presence()
 
     def cleanup(self) -> None:
         BaseModule.cleanup(self)

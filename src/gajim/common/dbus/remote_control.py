@@ -290,26 +290,10 @@ class GajimRemote(Server):
         change_status(status, message, account). Account is optional - if not
         specified status is changed for all accounts
         """
-        if status not in ("offline", "online", "chat", "away", "xa", "dnd"):
-            status = ""
+        if status not in ("offline", "online", "away", "xa", "dnd"):
+            status = "online"
 
-        if account:
-            if not status:
-                if account not in app.settings.get_active_accounts():
-                    return False
-                status = app.get_client(account).status
-
-            GLib.idle_add(app.get_client(account).change_status, status, message)
-        else:
-            # account not specified, so change the status of all accounts
-            for acc in app.settings.get_active_accounts():
-                if not app.settings.get_account_setting(acc, "sync_with_global_status"):
-                    continue
-
-                if not status:
-                    status = app.get_client(acc).status
-
-                GLib.idle_add(app.get_client(acc).change_status, status, message)
+        GLib.idle_add(app.app.change_status, status, message, account or None)
         return True
 
     @staticmethod

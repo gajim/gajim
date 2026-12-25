@@ -371,10 +371,11 @@ class MUC(BaseModule):
         self._join(muc_data)
 
     def _join(self, muc_data: MUCData) -> None:
+        status, status_message, _ = self._con.get_presence_state()
         presence = self._con.get_module("Presence").get_presence(
             muc_data.occupant_jid,
-            show=self._con.status,
-            status=self._con.status_message,
+            show=status,
+            status=status_message,
         )
 
         muc_x = presence.setTag(Namespace.MUC + " x")
@@ -388,10 +389,11 @@ class MUC(BaseModule):
         self._con.send_stanza(presence)
 
     def _create(self, muc_data: MUCData) -> None:
+        status, status_message, _ = self._con.get_presence_state()
         presence = self._con.get_module("Presence").get_presence(
             muc_data.occupant_jid,
-            show=self._con.status,
-            status=self._con.status_message,
+            show=status,
+            status=status_message,
         )
 
         presence.setTag(Namespace.MUC + " x")

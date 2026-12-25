@@ -145,9 +145,7 @@ class AppSideBar(Gtk.Box, EventHelper):
         self._bottom_listbox.select_row(self._account_row)
 
     def _on_status_clicked(self, _button: Gtk.Button, status: str) -> None:
-        accounts = app.get_connected_accounts()
-        account = accounts[0] if len(accounts) == 1 else None
-        app.app.change_status(status=status, account=account)
+        app.app.change_status(status)
 
     @Gtk.Template.Callback()
     def _on_account_button_press(
