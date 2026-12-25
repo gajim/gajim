@@ -893,7 +893,7 @@ class MessageActionsBox(Gtk.Grid, EventHelper, SignalManager):
             message = self._message_input.get_text()
 
             try:
-                handled = app.commands.parse(self._contact.type_string, message)
+                handled = app.commands.parse(self._contact, message)
             except CommandFailed:
                 return Gdk.EVENT_STOP
 

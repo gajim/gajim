@@ -21,6 +21,7 @@ from gajim.common import regex
 from gajim.common.helpers import Observable
 from gajim.common.i18n import _
 from gajim.common.modules.contacts import GroupchatContact
+from gajim.common.types import ChatContactT
 from gajim.common.util.muc import is_affiliation_change_allowed
 from gajim.common.util.muc import is_role_change_allowed
 
@@ -136,13 +137,13 @@ class ChatCommands(Observable):
         usage = get_usage_from_command(cmd, name)
         self._commands[name] = Command(name=name, context=context, usage=usage)
 
-    def parse(self, context_: str, arg_string: str) -> bool:
+    def parse(self, contact: ChatContactT, arg_string: str) -> bool:
         if regex.COMMAND_REGEX.match(arg_string) is None:
             return False
 
         arg_list = split_argument_string(arg_string[1:])
 
-        context = CommandContext(context_)
+        context = CommandContext(contact.type_string)
         command_name = arg_list[0]
         command = self._commands.get(command_name)
         if command is None or context not in command.context:
@@ -158,6 +159,7 @@ class ChatCommands(Observable):
             raise CommandFailed
 
         args.context = context
+        args.contact = contact
 
         try:
             result = args.exec(args)
@@ -229,15 +231,13 @@ class ChatCommands(Observable):
 
             client.change_status(args.status, args.message or client.status_message)
 
-    def _check_if_joined(self) -> GroupchatContact:
-        contact = app.window.get_control().contact
+    def _check_if_joined(self, contact: ChatContactT) -> None:
         assert isinstance(contact, GroupchatContact)
         if not contact.is_joined:
             raise CommandError(_("You are currently not joined this group chat"))
-        return contact
 
     def _invite_command(self, args: Any) -> None:
-        contact = self._check_if_joined()
+        self._check_if_joined(args.contact)
 
         try:
             jid = JID.from_string(args.address)
@@ -247,15 +247,16 @@ class ChatCommands(Observable):
         if jid.is_full or jid.localpart is None:
             raise CommandError(_("Invalid address: %s") % args.address)
 
-        client = app.get_client(contact.account)
-        client.get_module("MUC").invite(contact.jid, args.address, args.reason)
+        client = app.get_client(args.contact.account)
+        client.get_module("MUC").invite(args.contact.jid, args.address, args.reason)
 
     def _change_affiliation(
-        self, nick_or_address: str, affiliation: str, reason: str | None
+        self,
+        contact: GroupchatContact,
+        nick_or_address: str,
+        affiliation: str,
+        reason: str | None,
     ) -> None:
-
-        contact = self._check_if_joined()
-
         nick_list = contact.get_user_nicknames()
         if nick_or_address in nick_list:
             participant = contact.get_resource(nick_or_address)
@@ -281,15 +282,16 @@ class ChatCommands(Observable):
         )
 
     def _ban_command(self, args: Any) -> None:
-        self._change_affiliation(args.who, "outcast", args.reason)
+        self._check_if_joined(args.contact)
+        self._change_affiliation(args.contact, args.who, "outcast", args.reason)
 
     def _affiliate_command(self, args: Any) -> None:
-        self._change_affiliation(args.who, args.affiliation, None)
+        self._check_if_joined(args.contact)
+        self._change_affiliation(args.contact, args.who, args.affiliation, None)
 
-    def _change_role(self, nick: str, role: str, reason: str | None) -> None:
-
-        contact = self._check_if_joined()
-
+    def _change_role(
+        self, contact: GroupchatContact, nick: str, role: str, reason: str | None
+    ) -> None:
         nick_list = contact.get_user_nicknames()
         if nick not in nick_list:
             raise CommandError(_("User %s not found") % nick)
@@ -304,10 +306,12 @@ class ChatCommands(Observable):
         client.get_module("MUC").set_role(contact.jid, nick, role, reason)
 
     def _kick_command(self, args: Any) -> None:
-        self._change_role(args.who, "none", args.reason)
+        self._check_if_joined(args.contact)
+        self._change_role(args.contact, args.who, "none", args.reason)
 
     def _role_command(self, args: Any) -> None:
-        self._change_role(args.who, args.role, None)
+        self._check_if_joined(args.contact)
+        self._change_role(args.contact, args.who, args.role, None)
 
     def _me_command(self, _args: Any) -> str:
         app.window.activate_action("win.send-message", None)
