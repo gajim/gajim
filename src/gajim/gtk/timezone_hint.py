@@ -41,9 +41,10 @@ class TimezoneHint(Gtk.Box):
         if self._contact is not None:
             self._contact.disconnect_all_from_obj(self)
 
+        self._contact = None
+        self._remote_timezone = None
+
         if not isinstance(contact, BareContact):
-            self._contact = None
-            self._remote_timezone = None
             return
 
         if contact.subscription != "both":
