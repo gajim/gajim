@@ -10,6 +10,7 @@ import random
 import re
 import string
 import textwrap
+import unicodedata
 from re import Match
 
 from gi.repository import GLib
@@ -228,6 +229,14 @@ def normalize_reactions(reactions: list[str]) -> tuple[set[str], set[str]]:
 
 def convert_to_codepoints(string: str) -> str:
     return "".join(f"\\u{ord(c):04x}" for c in string)
+
+
+def strip_accents(string: str) -> str:
+    return "".join(
+        c
+        for c in unicodedata.normalize("NFD", string)
+        if unicodedata.category(c) != "Mn"
+    )
 
 
 def get_country_flag_from_code(country_code: str) -> str:

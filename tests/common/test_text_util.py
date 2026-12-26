@@ -12,6 +12,7 @@ from gajim.common.util.text import format_bytes_as_hex
 from gajim.common.util.text import format_duration
 from gajim.common.util.text import jid_to_iri
 from gajim.common.util.text import remove_invalid_xml_chars
+from gajim.common.util.text import strip_accents
 
 
 class Test(unittest.TestCase):
@@ -114,6 +115,15 @@ class Test(unittest.TestCase):
                     first_user_message_line(message, nickname=nickname),
                     expected,
                 )
+
+    def test_strip_accents(self) -> None:
+        test_cases = [
+            ("Prosŏdy", "Prosody"),
+            ("François", "Francois"),
+            ("óöôŏòö́", "oooooo"),
+        ]
+        for accented, normalized in test_cases:
+            self.assertEqual(strip_accents(accented), normalized)
 
 
 if __name__ == "__main__":

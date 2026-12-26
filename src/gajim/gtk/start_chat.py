@@ -46,6 +46,7 @@ from gajim.common.util.jid import validate_jid
 from gajim.common.util.muc import get_group_chat_nick
 from gajim.common.util.standards import get_rfc5646_lang
 from gajim.common.util.status import compare_show
+from gajim.common.util.text import strip_accents
 from gajim.common.util.text import to_one_line
 from gajim.common.util.uri import parse_uri
 from gajim.common.util.uri import XmppIri
@@ -984,7 +985,7 @@ class ContactListView(BaseListView[type["ContactListItem"], type["ContactViewIte
             break
 
     def set_search(self, text: str) -> None:
-        self._search_string_list = text.lower().split()
+        self._search_string_list = strip_accents(text.lower()).split()
         self._custom_filter.changed(Gtk.FilterChange.DIFFERENT)
 
     def set_chat_filter(self, value: ChatFilters) -> None:
@@ -1058,7 +1059,7 @@ class ContactListItem(GObject.Object):
             assert isinstance(contact, BareContact | GroupchatContact)
             avatar_paintable = contact.get_avatar(AvatarSize.START_CHAT, scale)
 
-        search_string = "|".join((name, str(jid))).lower()
+        search_string = "|".join((strip_accents(name), str(jid))).lower()
 
         super().__init__(
             account=account,

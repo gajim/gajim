@@ -32,6 +32,7 @@ from gajim.common.util.muc import get_groupchat_name
 from gajim.common.util.muc import message_needs_highlight
 from gajim.common.util.preview import get_preview_data
 from gajim.common.util.text import first_user_message_line
+from gajim.common.util.text import strip_accents
 from gajim.common.util.user_strings import get_moderation_text
 from gajim.common.util.user_strings import get_retraction_text
 
@@ -82,6 +83,10 @@ class ChatListRow(Gtk.ListBoxRow, SignalManager):
         self.timestamp: float = 0
         self.stanza_id: str | None = None
         self.message_id: str | None = None
+
+        self.search_text: str = (
+            f"{self.contact.jid}|{strip_accents(self.contact.name).lower()}"
+        )
 
         self._unread_count: int = 0
         self._needs_muc_highlight: bool = False
@@ -300,6 +305,10 @@ class ChatListRow(Gtk.ListBoxRow, SignalManager):
         if self.jid == self._client.jid:
             self.contact_name = _("Note to myself")
         self._ui.name_label.set_text(self.contact_name)
+
+        self.search_text = (
+            f"{self.contact.jid}|{strip_accents(self.contact.name).lower()}"
+        )
 
     def update_time(self) -> None:
         if self.timestamp == 0:

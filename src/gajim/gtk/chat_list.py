@@ -31,6 +31,7 @@ from gajim.common.setting_values import OpenChatsSettingT
 from gajim.common.storage.archive.const import ChatDirection
 from gajim.common.storage.archive.const import MessageType
 from gajim.common.util.muc import get_group_chat_nick
+from gajim.common.util.text import strip_accents
 
 from gajim.gtk import structs
 from gajim.gtk.chat_filter import ChatFilters
@@ -158,7 +159,7 @@ class ChatList(Gtk.ListBox, EventHelper, SignalManager):
         self.invalidate_filter()
 
     def set_filter_text(self, text: str) -> None:
-        self._current_filter_text = text
+        self._current_filter_text = strip_accents(text).lower()
         self.invalidate_filter()
 
     def get_chat_type(
@@ -535,8 +536,7 @@ class ChatList(Gtk.ListBox, EventHelper, SignalManager):
         if not self._current_filter_text:
             return True
 
-        text = self._current_filter_text.lower()
-        return text in row.contact_name.lower()
+        return self._current_filter_text in row.search_text
 
     @staticmethod
     def _header_func(row: ChatListRow, before: ChatListRow | None) -> None:

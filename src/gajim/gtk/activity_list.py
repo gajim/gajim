@@ -33,6 +33,7 @@ from gajim.common.storage.archive.const import ChatDirection
 from gajim.common.storage.archive.const import MessageType
 from gajim.common.util.datetime import utc_now
 from gajim.common.util.muc import get_groupchat_name
+from gajim.common.util.text import strip_accents
 from gajim.common.util.user_strings import get_uf_relative_time
 from gajim.common.util.user_strings import RELATIVE_TIME_MAX_AGE
 from gajim.plugins.manifest import PluginManifest
@@ -322,7 +323,7 @@ class ActivityListView(Gtk.ListView, SignalManager, EventHelper):
         self._connect(entry, "search-changed", self._on_search_changed)
 
     def _on_search_changed(self, entry: Gtk.SearchEntry) -> None:
-        self._current_filter_text = entry.get_text().lower()
+        self._current_filter_text = strip_accents(entry.get_text()).lower()
         self._custom_filter.changed(Gtk.FilterChange.DIFFERENT)
 
     @staticmethod
@@ -456,7 +457,7 @@ class ActivityListItem(Generic[E], GObject.Object):
             timestamp=timestamp,
             subject=subject,
             read=read,
-            search_text=f"{title} {subject}",
+            search_text=strip_accents(f"{title} {subject}"),
             event=event,
             state={},
             unique=unique,
