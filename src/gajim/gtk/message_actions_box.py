@@ -839,6 +839,8 @@ class MessageActionsBox(Gtk.Grid, EventHelper, SignalManager):
             allow_send_message(has_text, contact)
         )
 
+        app.window.get_action("correct-message").set_enabled(not has_text)
+
         self._message_url_previews.generate_url_previews(self._message_input.get_text())
         self._set_chatstate(True)
 
@@ -867,10 +869,6 @@ class MessageActionsBox(Gtk.Grid, EventHelper, SignalManager):
 
             if keyval == Gdk.KEY_y:
                 self._message_input.redo()
-                return Gdk.EVENT_STOP
-
-            if keyval == Gdk.KEY_Up:
-                self.toggle_message_correction()
                 return Gdk.EVENT_STOP
 
         if keyval in (Gdk.KEY_Return, Gdk.KEY_KP_Enter):

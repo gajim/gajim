@@ -589,7 +589,6 @@ class ChatStack(Gtk.Stack, EventHelper, SignalManager):
             httpupload.get_enabled()
         )
 
-        app.window.get_action("correct-message").set_enabled(online)
         app.window.get_action("edit-message").set_enabled(online)
         app.window.get_action("retract-message").set_enabled(online)
 
