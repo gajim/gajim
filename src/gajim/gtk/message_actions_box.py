@@ -308,6 +308,8 @@ class MessageActionsBox(Gtk.Grid, EventHelper, SignalManager):
             self._enable_reply_mode(original_message)
 
         elif action_name == "correct-message":
+            if self._message_input.get_text():
+                return
             self.toggle_message_correction()
 
         elif action_name == "edit-message":
@@ -877,10 +879,6 @@ class MessageActionsBox(Gtk.Grid, EventHelper, SignalManager):
 
             if keyval == Gdk.KEY_y:
                 self._message_input.redo()
-                return Gdk.EVENT_STOP
-
-            if keyval == Gdk.KEY_Up:
-                self.toggle_message_correction()
                 return Gdk.EVENT_STOP
 
         if keyval in (Gdk.KEY_Return, Gdk.KEY_KP_Enter):

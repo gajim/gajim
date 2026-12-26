@@ -582,9 +582,9 @@ INPUT_SHORTCUTS = GajimShortcutGroup(
             action_name="win.input-clear",
         ),
         GajimShortcut(
-            label=_("Correct Message"),
+            label=_("Edit Last Message"),
             category="messages",
-            accelerators=["<Primary>Up"],
+            accelerators=["<Primary>Up", "Up"],
             action_name="win.correct-message",
         ),
         GajimShortcut(
