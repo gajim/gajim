@@ -72,6 +72,7 @@
                   <object class="DateTimeLabel" id="timestamp_label">
                     <property name="margin-start">0</property>
                     <property name="margin-end">0</property>
+                    <property name="selectable">false</property>
                   </object>
                 </child>
               </object>
