@@ -305,7 +305,6 @@ class Stage(AssistantPage):
         form = None
         if self._dataform_widget is not None:
             form = self._dataform_widget.get_submit_form()
-        assert self._dataform_widget is not None
         return self._last_stage_data, form
 
     @property
