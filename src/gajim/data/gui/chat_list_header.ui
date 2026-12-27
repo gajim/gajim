@@ -63,7 +63,7 @@
         <child>
           <object class="GtkSearchEntry" id="_search_entry">
             <property name="hexpand">true</property>
-            <property name="placeholder-text">Search…</property>
+            <property name="placeholder-text" translatable="yes">Search…</property>
           </object>
         </child>
         <child>
@@ -71,7 +71,7 @@
         </child>
         <child>
           <object class="GtkMenuButton" id="_start_chat_menu_button">
-            <property name="tooltip-text">Start Chat…</property>
+            <property name="tooltip-text" translatable="yes">Start Chat…</property>
             <child>
               <object class="GtkImage">
                 <property name="icon-name">lucide-plus-symbolic</property>
