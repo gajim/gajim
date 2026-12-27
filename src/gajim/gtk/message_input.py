@@ -96,7 +96,7 @@ class MessageInputTextView(GtkSource.View, EventHelper):
 
         self._contact: ChatContactT | None = None
 
-        self._text_buffer_manager = TextBufferManager(self)
+        self._text_buffer_manager = TextBufferManager()
         self._text_buffer_manager.connect("buffer-changed", self._on_buffer_changed)
 
         self._completion_popover = CompletionPopover(self)
@@ -216,7 +216,15 @@ class MessageInputTextView(GtkSource.View, EventHelper):
     def switch_contact(self, contact: ChatContactT) -> None:
         self._completion_popover.popdown()
         self._text_buffer_manager.switch_contact(contact)
-        self.clear()
+
+        adapter = self._text_buffer_manager.get_spelling_adapter()
+        spelling_menu = adapter.get_menu_model()
+        self.set_speller_menu(spelling_menu)
+        self.insert_action_group("spelling", adapter)
+
+        buf = self._text_buffer_manager.get_buffer()
+        self.set_buffer(buf)
+
         self._contact = contact
 
     def set_speller_menu(self, menu: Gio.MenuModel) -> None:
@@ -555,71 +563,96 @@ class TextBufferManager(GObject.Object):
         )
     }
 
-    def __init__(self, message_input: MessageInputTextView) -> None:
+    def __init__(self) -> None:
         """A manager for GtkSource.Buffers. Having a Buffer per contact
         allows us to have a GtkSource.UndoManager per contact.
         """
         super().__init__()
 
-        self._message_input = message_input
         self._contact: ChatContactT | None = None
 
         self._text_buffers: dict[ChatContactT, GtkSource.Buffer] = {}
-        self._text_buffer_handlers: dict[ChatContactT, int] = {}
+        self._text_buffer_signal_ids: dict[ChatContactT, int] = {}
 
         self._spelling_adapters: dict[ChatContactT, Spelling.TextBufferAdapter] = {}
-        self._spelling_language_handlers: dict[ChatContactT, int] = {}
+        self._spelling_lang_signal_ids: dict[ChatContactT, int] = {}
 
         app.settings.connect_signal("use_speller", self._on_toggle_spell_check)
 
     def switch_contact(self, contact: ChatContactT) -> None:
-        buf = self._text_buffers.get(contact)
-        if buf is None:
-            buf = GtkSource.Buffer(
-                implicit_trailing_newline=False,
-                highlight_matching_brackets=False,
-            )
-            buf.create_tag("strong", weight=Pango.Weight.BOLD)
-            buf.create_tag("emphasis", style=Pango.Style.ITALIC)
-            buf.create_tag("strike", strikethrough=True)
-            buf.create_tag("pre", family="monospace")
-
-            style_scheme = self._get_style_scheme(buf)
-            if style_scheme is not None:
-                buf.set_style_scheme(style_scheme)
-
-            self._text_buffers[contact] = buf
-
-            self._init_spell_checker(contact)
-        else:
-            buffer_handler = self._text_buffer_handlers[contact]
-            buf.disconnect(buffer_handler)
-
-            self._disconnect_spell_checker(contact)
-
-        # Since the buffer changes when switching contacts, MessageActionsBox
-        # cannot connect to a buffer's 'changed' signal.
-        # Instead, we (re)connect each buffer and relay its 'changed' signal
-        # via a custom 'buffer-changed' signal.
-        self._text_buffer_handlers[contact] = buf.connect(
-            "changed", self._on_buffer_changed
-        )
-        self._message_input.set_buffer(buf)
-
-        self._connect_spell_checker(contact)
+        if self._contact is not None:
+            self._disconnect_text_buffer(self._contact)
+        self._prepare_text_buffer(contact)
 
         self._contact = contact
 
-    def _on_buffer_changed(self, _text_buffer: GtkSource.Buffer) -> None:
+    def get_buffer(self) -> GtkSource.Buffer:
+        assert self._contact is not None
+        return self._text_buffers[self._contact]
+
+    def get_spelling_adapter(self) -> Spelling.TextBufferAdapter:
+        assert self._contact is not None
+        return self._spelling_adapters[self._contact]
+
+    def _on_source_buffer_changed(self, _text_buffer: GtkSource.Buffer) -> None:
         self.emit("buffer-changed")
 
-    def _get_style_scheme(self, buf: GtkSource.Buffer) -> GtkSource.StyleScheme | None:
+    def _create_new_buffer(self) -> GtkSource.Buffer:
+        buf = GtkSource.Buffer(
+            implicit_trailing_newline=False,
+            highlight_matching_brackets=False,
+        )
+        buf.create_tag("strong", weight=Pango.Weight.BOLD)
+        buf.create_tag("emphasis", style=Pango.Style.ITALIC)
+        buf.create_tag("strike", strikethrough=True)
+        buf.create_tag("pre", family="monospace")
+
+        style_scheme = self._get_style_scheme(buf)
+        if style_scheme is not None:
+            buf.set_style_scheme(style_scheme)
+        return buf
+
+    @staticmethod
+    def _get_style_scheme(buf: GtkSource.Buffer) -> GtkSource.StyleScheme | None:
         style_scheme_manager = GtkSource.StyleSchemeManager.get_default()
         if app.css_config.prefer_dark:
             return style_scheme_manager.get_scheme("Adwaita-dark")
         return style_scheme_manager.get_scheme("Adwaita")
 
-    def _init_spell_checker(self, contact: ChatContactT) -> None:
+    def _prepare_text_buffer(self, contact: ChatContactT):
+        buf = self._text_buffers.get(contact)
+        if buf is None:
+            buf = self._create_new_buffer()
+            self._text_buffers[contact] = buf
+            self._init_spell_checker(contact, buf)
+
+        # Since the buffer changes when switching contacts, MessageActionsBox
+        # cannot connect to a buffer's 'changed' signal.
+        # Instead, we (re)connect each buffer and relay its 'changed' signal
+        # via a custom 'buffer-changed' signal.
+        self._text_buffer_signal_ids[contact] = buf.connect(
+            "changed", self._on_source_buffer_changed
+        )
+
+        self._connect_spell_checker(contact)
+
+    def _disconnect_text_buffer(self, contact: ChatContactT) -> None:
+        buf = self._text_buffers.get(contact)
+        if buf is None:
+            return
+
+        signal_id = self._text_buffer_signal_ids[contact]
+        buf.disconnect(signal_id)
+
+        self._disconnect_spell_checker(contact)
+
+        # Clear buffer after use
+        buf = self.get_buffer()
+        buf.delete(*buf.get_bounds())
+
+    def _init_spell_checker(
+        self, contact: ChatContactT, text_buffer: GtkSource.Buffer
+    ) -> None:
         if not app.is_installed("SPELLING"):
             return
 
@@ -628,7 +661,6 @@ class TextBufferManager(GObject.Object):
             provider, self._get_spell_checker_language(contact)
         )
 
-        text_buffer = self._text_buffers[contact]
         self._spelling_adapters[contact] = Spelling.TextBufferAdapter.new(
             text_buffer,
             checker,
@@ -639,16 +671,11 @@ class TextBufferManager(GObject.Object):
             return
 
         adapter = self._spelling_adapters[contact]
-        speller_menu = adapter.get_menu_model()
-
-        self._message_input.set_speller_menu(speller_menu)
-        self._message_input.insert_action_group("spelling", adapter)
-
         adapter.set_enabled(app.settings.get("use_speller"))
 
         checker = adapter.get_checker()
         assert checker is not None
-        self._spelling_language_handlers[contact] = checker.connect(
+        self._spelling_lang_signal_ids[contact] = checker.connect(
             "notify::language", self._on_language_changed
         )
 
@@ -659,10 +686,8 @@ class TextBufferManager(GObject.Object):
         adapter = self._spelling_adapters[contact]
         checker = adapter.get_checker()
         assert checker is not None
-        checker_handler_id = self._spelling_language_handlers[contact]
+        checker_handler_id = self._spelling_lang_signal_ids[contact]
         checker.disconnect(checker_handler_id)
-
-        self._message_input.insert_action_group("spelling", None)
 
     def _on_toggle_spell_check(self, *args: Any) -> None:
         if not app.is_installed("SPELLING"):
@@ -672,7 +697,8 @@ class TextBufferManager(GObject.Object):
         for adapter in self._spelling_adapters.values():
             adapter.set_enabled(use_spell_check)
 
-    def _get_spell_checker_language(self, contact: ChatContactT) -> str:
+    @staticmethod
+    def _get_spell_checker_language(contact: ChatContactT) -> str:
         lang = contact.settings.get("speller_language")
         if not lang:
             # use the default one
@@ -686,6 +712,6 @@ class TextBufferManager(GObject.Object):
         language_code = checker.get_language()
         if language_code is not None:
             assert self._contact is not None
-            handler_id = self._spelling_language_handlers[self._contact]
+            handler_id = self._spelling_lang_signal_ids[self._contact]
             with checker.handler_block(handler_id):
                 self._contact.settings.set("speller_language", language_code)

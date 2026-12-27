@@ -402,6 +402,7 @@ class ChatListRow(Gtk.ListBoxRow, SignalManager):
 
         if draft is None:
             self._ui.message_label.remove_css_class("draft")
+            self._ui.message_label.set_text("")
 
         else:
             self.set_nick("")

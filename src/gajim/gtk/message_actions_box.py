@@ -129,7 +129,9 @@ class MessageActionsBox(Gtk.Grid, EventHelper, SignalManager):
         self._ui.link_previews_box.append(self._message_url_previews)
 
         self._message_input = MessageInputTextView(self)
-        self._connect(self._message_input, "buffer-changed", self._on_buffer_changed)
+        self._buffer_changed_signal_id = self._connect(
+            self._message_input, "buffer-changed", self._on_buffer_changed
+        )
         self._connect(self._message_input, "paste-clipboard", self._on_paste_clipboard)
 
         self._ui.box.append(self._message_input.get_completion_popover())
@@ -352,8 +354,6 @@ class MessageActionsBox(Gtk.Grid, EventHelper, SignalManager):
         self._update_encryption_state()
         self._update_send_file_button_tooltip()
 
-        self._set_chatstate(True)
-
         self._message_url_previews.switch_contact(contact)
         self._message_input.switch_contact(contact)
 
@@ -361,11 +361,16 @@ class MessageActionsBox(Gtk.Grid, EventHelper, SignalManager):
         self._chat_state_indicator.switch_contact(contact)
 
         self._ui.edit_box.set_visible(self._is_correcting)
-        self._restore_draft()
+
+        with self._message_input.handler_block(self._buffer_changed_signal_id):
+            # Don't trigger signal, we evaluate the input state in _on_input_changed()
+            # to ensure that it is executed even if there is no draft and an empty buffer
+            self._restore_draft()
 
         self._security_label_selector.switch_contact(contact)
 
-        self._update_message_input_state()
+        self._on_input_changed(contact)
+        self._update_state()
 
     def _store_draft(self) -> None:
         if self._contact is None:
@@ -551,15 +556,15 @@ class MessageActionsBox(Gtk.Grid, EventHelper, SignalManager):
     def _on_client_state_changed(
         self, _client: Client, _signal_name: str, state: SimpleClientState
     ) -> None:
-        self._update_message_input_state()
+        self._update_state()
 
     def _on_muc_state_changed(self, *args: Any) -> None:
-        self._update_message_input_state()
+        self._update_state()
 
     def _on_user_state_changed(self, *args: Any) -> None:
-        self._update_message_input_state()
+        self._update_state()
 
-    def _update_message_input_state(self) -> None:
+    def _update_state(self) -> None:
         assert self._client
         state = self._client.is_available()
 
@@ -596,19 +601,15 @@ class MessageActionsBox(Gtk.Grid, EventHelper, SignalManager):
 
     def _set_chatstate(self, state: bool) -> None:
         assert self._client is not None
+        module = self._client.get_module("Chatstate")
         if state:
             if self._message_input.has_text:
-                self._client.get_module("Chatstate").set_chatstate(
-                    self._contact, Chatstate.PAUSED
-                )
+                module.set_keyboard_activity(self._contact)
+                module.set_chatstate(self._contact, Chatstate.COMPOSING)
             else:
-                self._client.get_module("Chatstate").set_chatstate(
-                    self._contact, Chatstate.ACTIVE
-                )
+                module.set_chatstate(self._contact, Chatstate.ACTIVE)
         else:
-            self._client.get_module("Chatstate").set_chatstate(
-                self._contact, Chatstate.INACTIVE
-            )
+            module.set_chatstate(self._contact, Chatstate.INACTIVE)
 
     def _change_encryption(self, action: Gio.SimpleAction, param: GLib.Variant) -> None:
         new_state = param.get_string()
@@ -830,27 +831,16 @@ class MessageActionsBox(Gtk.Grid, EventHelper, SignalManager):
         if self._contact is None:
             return
 
+        self._on_input_changed(self._contact)
+
+    def _on_input_changed(self, contact: ChatContactT) -> None:
         has_text = self._message_input.has_text
         app.window.get_action("send-message").set_enabled(
-            allow_send_message(has_text, self._contact)
+            allow_send_message(has_text, contact)
         )
 
         self._message_url_previews.generate_url_previews(self._message_input.get_text())
-
-        encryption_name = self._contact.settings.get("encryption")
-
-        if has_text and encryption_name:
-            app.plugin_manager.extension_point("typing" + encryption_name, self)
-
-        client = app.get_client(self._contact.account)
-        client.get_module("Chatstate").set_keyboard_activity(self._contact)
-        if not has_text:
-            client.get_module("Chatstate").set_chatstate_delayed(
-                self._contact, Chatstate.ACTIVE
-            )
-            return
-
-        client.get_module("Chatstate").set_chatstate(self._contact, Chatstate.COMPOSING)
+        self._set_chatstate(True)
 
     def _on_message_input_key_pressed(
         self,
@@ -859,7 +849,7 @@ class MessageActionsBox(Gtk.Grid, EventHelper, SignalManager):
         _keycode: int,
         state: Gdk.ModifierType,
     ) -> bool:
-        # pylint: disable=too-many-nested-blocks
+
         if state & Gdk.ModifierType.SHIFT_MASK:
             if state & Gdk.ModifierType.CONTROL_MASK:
                 if keyval == Gdk.KEY_ISO_Left_Tab:
