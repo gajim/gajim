@@ -4,6 +4,7 @@
 
 from __future__ import annotations
 
+from typing import Any
 from typing import cast
 from typing import TYPE_CHECKING
 
@@ -21,6 +22,7 @@ from gi.repository import GObject
 from gajim.common import app
 from gajim.common.const import Display
 from gajim.common.const import IdleState
+from gajim.common.helpers import idle_add_once
 
 if TYPE_CHECKING:
     from pywayland.protocol.ext_idle_notify_v1 import ExtIdleNotificationV1Proxy
@@ -31,110 +33,163 @@ if TYPE_CHECKING:
 log = logging.getLogger("gajim.c.idle")
 
 
-class IdleMonitor:
+class IdleMonitorBackend(GObject.Object):
     def __init__(self):
-        self._extended_away = False
+        GObject.Object.__init__(self)
 
-    def get_idle_sec(self) -> int:
+        self._poll_timeout_id: int | None = None
+
+        self._available = False
+        self._idle_time = 0
+        self._force_away = False
+
+    @GObject.Property(
+        type=bool,
+        default=False,
+        flags=GObject.ParamFlags.READWRITE | GObject.ParamFlags.EXPLICIT_NOTIFY,
+    )
+    def available(self) -> bool:
+        return self._available
+
+    def set_available(self, value: bool) -> None:
+        if self._available == value:
+            return
+
+        self._available = value
+        if not self._available:
+            self._idle_time = 0
+
+        self.notify("available")
+
+    @GObject.Property(
+        type=int,
+        default=0,
+        flags=GObject.ParamFlags.READWRITE | GObject.ParamFlags.EXPLICIT_NOTIFY,
+    )
+    def idle_time(self) -> int:
+        return self._idle_time
+
+    def set_idle_time(self, value: int) -> None:
+        self._idle_time = value
+        self.notify("idle-time")
+
+    def init(self) -> None:
         raise NotImplementedError
 
-    def set_extended_away(self, state: bool) -> None:
-        self._extended_away = state
+    def force_away(self, state: bool) -> None:
+        self._force_away = state
 
-    def is_extended_away(self) -> bool:
-        return self._extended_away
+    def is_force_away(self) -> bool:
+        return self._force_away
+
+    def run_destroy(self) -> None:
+        if self._poll_timeout_id is not None:
+            GLib.source_remove(self._poll_timeout_id)
+            self._poll_timeout_id = None
+
+        self.run_dispose()
+
+    def __repr__(self) -> str:
+        return f"{self.__class__.__name__}"
 
 
-class DBusFreedesktop(IdleMonitor):
+class DBusBackend(IdleMonitorBackend):
+    _dbus_name = ""
+    _dbus_object_path = ""
+    _dbus_interface_name = ""
+    _dbus_idle_method = ""
+
     def __init__(self) -> None:
-        IdleMonitor.__init__(self)
-        self._last_idle_time = 0
+        IdleMonitorBackend.__init__(self)
 
-        log.debug("Connecting to org.freedesktop.ScreenSaver")
-        self._dbus_proxy = Gio.DBusProxy.new_for_bus_sync(
-            Gio.BusType.SESSION,
-            Gio.DBusProxyFlags.NONE,
-            None,
-            "org.freedesktop.ScreenSaver",
-            "/org/freedesktop/ScreenSaver",
-            "org.freedesktop.ScreenSaver",
-            None,
-        )
-        log.debug("Connected")
+        self._cancellable = Gio.Cancellable()
 
-        # Only the following call will trigger exceptions if the D-Bus
-        # interface/method/... does not exist. Using the failing method
-        # for class init to allow other idle monitors to be used on failure.
-        self._get_idle_sec_fail()
-        log.debug("Test successful")
-
-    def _get_idle_sec_fail(self) -> int:
-        (idle_time,) = cast(
-            tuple[int],
-            self._dbus_proxy.call_sync(
-                "GetSessionIdleTime", None, Gio.DBusCallFlags.NO_AUTO_START, -1, None
-            ),
-        )
-
-        return idle_time // 1000
-
-    def get_idle_sec(self) -> int:
+    def init(self) -> None:
         try:
-            self._last_idle_time = self._get_idle_sec_fail()
-        except GLib.Error as error:
-            log.warning(
-                "org.freedesktop.ScreenSaver.GetSessionIdleTime() failed: %s", error
+            Gio.DBusProxy.new_for_bus(
+                Gio.BusType.SESSION,
+                Gio.DBusProxyFlags.NONE,
+                None,
+                self._dbus_name,
+                self._dbus_object_path,
+                self._dbus_interface_name,
+                self._cancellable,
+                self._on_proxy_ready,
             )
-
-        return self._last_idle_time
-
-
-class DBusGnome(IdleMonitor):
-    def __init__(self) -> None:
-        IdleMonitor.__init__(self)
-        self._last_idle_time = 0
-
-        log.debug("Connecting to org.gnome.Mutter.IdleMonitor")
-        self._dbus_proxy = Gio.DBusProxy.new_for_bus_sync(
-            Gio.BusType.SESSION,
-            Gio.DBusProxyFlags.NONE,
-            None,
-            "org.gnome.Mutter.IdleMonitor",
-            "/org/gnome/Mutter/IdleMonitor/Core",
-            "org.gnome.Mutter.IdleMonitor",
-            None,
-        )
-        log.debug("Connected")
-
-        # Only the following call will trigger exceptions if the D-Bus
-        # interface/method/... does not exist. Using the failing method
-        # for class init to allow other idle monitors to be used on failure.
-        self._get_idle_sec_fail()
-        log.debug("Test successful")
-
-    def _get_idle_sec_fail(self) -> int:
-        (idle_time,) = cast(
-            tuple[int],
-            self._dbus_proxy.call_sync(
-                "GetIdletime", None, Gio.DBusCallFlags.NO_AUTO_START, -1, None
-            ),
-        )
-
-        return idle_time // 1000
-
-    def get_idle_sec(self) -> int:
-        try:
-            self._last_idle_time = self._get_idle_sec_fail()
         except GLib.Error as error:
-            log.warning("org.gnome.Mutter.IdleMonitor.GetIdletime() failed: %s", error)
+            log.info("%r not found: %s", self, error)
+            return
 
-        return self._last_idle_time
+    def _on_proxy_ready(self, _source: Gio.DBusProxy, result: Gio.AsyncResult) -> None:
+        try:
+            self._dbus_proxy = Gio.DBusProxy.new_for_bus_finish(result)
+        except GLib.Error as error:
+            log.info("%r not found: %s", self, error)
+            return
+
+        self._get_idle_time()
+
+    def _get_idle_time(self) -> bool:
+        self._poll_timeout_id = None
+
+        self._dbus_proxy.call(
+            self._dbus_idle_method,
+            None,
+            Gio.DBusCallFlags.NO_AUTO_START,
+            1000,  # 1 second timeout
+            self._cancellable,
+            self._on_idle_time_result,
+        )
+        return GLib.SOURCE_REMOVE
+
+    def _on_idle_time_result(
+        self, source: Gio.DBusProxy, result: Gio.AsyncResult
+    ) -> None:
+        try:
+            value = source.call_finish(result)
+        except GLib.Error as error:
+            log.info("%s failed: %s", self._dbus_idle_method, error)
+            self.set_available(False)
+            return
+
+        (idle_time_ms,) = value.unpack()
+        idle_time_s = 0 if idle_time_ms <= 0 else idle_time_ms // 1000
+
+        self.set_available(True)
+        self.set_idle_time(idle_time_s)
+
+        self._poll_timeout_id = GLib.timeout_add_seconds(2, self._get_idle_time)
+
+    def run_destroy(self) -> None:
+        IdleMonitorBackend.run_destroy(self)
+
+        self._cancellable.cancel()
+        if hasattr(self, "_dbus_proxy"):
+            del self._dbus_proxy
 
 
-class Xss(IdleMonitor):
-    def __init__(self) -> None:
-        IdleMonitor.__init__(self)
+class GnomeMutter(DBusBackend):
+    _dbus_name = "org.gnome.Mutter.IdleMonitor"
+    _dbus_object_path = "/org/gnome/Mutter/IdleMonitor/Core"
+    _dbus_interface_name = "org.gnome.Mutter.IdleMonitor"
+    _dbus_idle_method = "GetIdletime"
 
+
+class Freedesktop(DBusBackend):
+    _dbus_name = "org.freedesktop.ScreenSaver"
+    _dbus_object_path = "/org/freedesktop/ScreenSaver"
+    _dbus_interface_name = "org.freedesktop.ScreenSaver"
+    _dbus_idle_method = "GetSessionIdleTime"
+
+
+class Xss(IdleMonitorBackend):
+    def init(self) -> None:
+        try:
+            self._init()
+        except Exception as error:
+            log.info("Unable to init Xss backend: %s", error)
+
+    def _init(self) -> None:
         class XScreenSaverInfo(ctypes.Structure):
             _fields_ = [
                 ("window", ctypes.c_ulong),
@@ -196,16 +251,20 @@ class Xss(IdleMonitor):
 
         self.root_window = lib_x11.XDefaultRootWindow(self._dpy_p)
 
-    def get_idle_sec(self) -> int:
+        idle_add_once(self.set_available, True)
+        self._poll_timeout_id = GLib.timeout_add_seconds(2, self._get_idle_time)
+
+    def _get_idle_time(self) -> bool:
         info = self._lib_xss.XScreenSaverQueryInfo(
             self._dpy_p, self.root_window, self._xss_info_p
         )
-        if info == 0:
-            return info
-        return self._xss_info_p.contents.idle // 1000
+        idle_time = 0 if info <= 0 else self._xss_info_p.contents.idle // 1000
+        self.set_idle_time(idle_time)
+
+        return GLib.SOURCE_CONTINUE
 
 
-class WaylandIdleNotify(IdleMonitor):
+class WaylandIdleNotify(IdleMonitorBackend):
     """
     Idle time via the ext-idle-notify-v1 Wayland protocol.
 
@@ -219,9 +278,19 @@ class WaylandIdleNotify(IdleMonitor):
 
     _NOTIFY_TIMEOUT_MS = 5000
 
-    def __init__(self) -> None:
-        IdleMonitor.__init__(self)
+    def __init__(self):
+        IdleMonitorBackend.__init__(self)
 
+        self._io_watch_id: int | None = None
+        self._channel: GLib.IOChannel | None = None
+
+    def init(self) -> None:
+        try:
+            self._init()
+        except Exception as error:
+            log.info("Unable to init wayland backend: %s", error)
+
+    def _init(self) -> None:
         from pywayland.client import Display
 
         self._notifier: ExtIdleNotifierV1Proxy | None = None
@@ -246,18 +315,28 @@ class WaylandIdleNotify(IdleMonitor):
         self._display.flush()
 
         self._channel = GLib.IOChannel.unix_new(self._display.get_fd())
-        GLib.io_add_watch(
+        self._io_watch_id = GLib.io_add_watch(
             self._channel,
             GLib.PRIORITY_DEFAULT,
             GLib.IOCondition.IN | GLib.IOCondition.HUP | GLib.IOCondition.ERR,
             self._on_socket_event,
         )
 
+        idle_add_once(self.set_available, True)
+        self._poll_timeout_id = GLib.timeout_add_seconds(2, self._get_idle_time)
+
     def _on_global(
         self, registry: WlRegistryProxy, name: int, interface: str, version: int
     ) -> None:
         from pywayland.protocol.ext_idle_notify_v1 import ExtIdleNotifierV1
         from pywayland.protocol.wayland import WlSeat
+
+        log.debug(
+            "New interface: (name=%s, interface=%s, version=%s)",
+            name,
+            interface,
+            version,
+        )
 
         if interface == "wl_seat":
             self._seats[name] = registry.bind(name, WlSeat, 1)
@@ -274,6 +353,8 @@ class WaylandIdleNotify(IdleMonitor):
                 self._add_notification(seat_name)
 
     def _on_global_remove(self, _registry: WlRegistryProxy, name: int) -> None:
+        log.debug("Remove interface: name=%s", name)
+
         if name in self._seats:
             self._remove_notification(name)
             del self._seats[name]
@@ -327,25 +408,49 @@ class WaylandIdleNotify(IdleMonitor):
     def _on_socket_event(
         self, _channel: GLib.IOChannel, condition: GLib.IOCondition
     ) -> bool:
+        log.info("Wayland socket event: %s", condition)
         if condition & (GLib.IOCondition.HUP | GLib.IOCondition.ERR) or (
             self._display.dispatch(block=True) == -1
         ):
             log.warning("Wayland connection lost, idle detection stopped")
             self._idle_since.clear()
+            self.set_available(False)
+            self._io_watch_id = None
+            self.run_destroy()
             return GLib.SOURCE_REMOVE
+
         self._display.flush()
         return GLib.SOURCE_CONTINUE
 
-    def get_idle_sec(self) -> int:
+    def _get_idle_time(self) -> None:
         idle_since = list(self._idle_since.values())
         if not idle_since or None in idle_since:
-            return 0
-        return int(time.monotonic() - max(cast(list[float], idle_since)))
+            idle_time = 0
+        else:
+            idle_time = int(time.monotonic() - max(cast(list[float], idle_since)))
+
+        self.set_idle_time(idle_time)
+
+    def run_destroy(self) -> None:
+        IdleMonitorBackend.run_destroy(self)
+
+        self._display.disconnect()
+
+        if self._io_watch_id is not None:
+            GLib.source_remove(self._io_watch_id)
+
+        if self._channel is not None:
+            self._channel.close()
 
 
-class Windows(IdleMonitor):
-    def __init__(self) -> None:
-        IdleMonitor.__init__(self)
+class Windows(IdleMonitorBackend):
+    def init(self) -> None:
+        try:
+            self._init()
+        except Exception as error:
+            log.info("Unable to init Windows backend: %s", error)
+
+    def _init(self) -> None:
         self._OpenInputDesktop = ctypes.windll.user32.OpenInputDesktop
         self._CloseDesktop = ctypes.windll.user32.CloseDesktop
         self._SystemParametersInfo = ctypes.windll.user32.SystemParametersInfoW
@@ -360,14 +465,19 @@ class Windows(IdleMonitor):
         self._lastInputInfo = LastInputInfo()
         self._lastInputInfo.cbSize = ctypes.sizeof(self._lastInputInfo)
 
-    def get_idle_sec(self) -> int:
-        self._GetLastInputInfo(ctypes.byref(self._lastInputInfo))
-        return int(self._GetTickCount() - self._lastInputInfo.dwTime) // 1000
+        idle_add_once(self.set_available, True)
+        self._poll_timeout_id = GLib.timeout_add_seconds(2, self._get_idle_time)
 
-    def set_extended_away(self, state: bool) -> None:
+    def _get_idle_time(self) -> bool:
+        self._GetLastInputInfo(ctypes.byref(self._lastInputInfo))
+        idle_time = int(self._GetTickCount() - self._lastInputInfo.dwTime) // 1000
+        self.set_idle_time(idle_time)
+        return GLib.SOURCE_CONTINUE
+
+    def force_away(self, state: bool) -> None:
         raise NotImplementedError
 
-    def is_extended_away(self) -> bool:
+    def is_force_away(self) -> bool:
         # Check if Screen Saver is running
         # 0x72 is SPI_GETSCREENSAVERRUNNING
         saver_running = ctypes.c_int(0)
@@ -403,35 +513,134 @@ class IdleMonitorManager(GObject.Object):
         )
     }
 
-    def __init__(self):
+    def __init__(self, *args: object, **kwargs: object) -> None:
         GObject.Object.__init__(self)
-        self.set_interval()
+
+        self._backends: list[IdleMonitorBackend] = []
+        self._chosen_backend: IdleMonitorBackend | None = None
+
         self._state = IdleState.AWAKE
-        self._idle_monitor = self._get_idle_monitor()
+        self._idle_time = 0
+        self._away_interval = 10 * 60
+        self._xa_interval = 10 * 60
 
-        if self.is_available():
-            GLib.timeout_add_seconds(5, self._poll)
+    def init(self) -> None:
+        self._init_backends()
 
-    def set_interval(self, away_interval: int = 60, xa_interval: int = 120) -> None:
+        app.settings.connect_signal("autoawaytime", self._on_settings_changed)
+        app.settings.connect_signal("autoxatime", self._on_settings_changed)
+        self._on_settings_changed()
 
-        log.info("Set interval: away: %s, xa: %s", away_interval, xa_interval)
-        self._away_interval = away_interval
-        self._xa_interval = xa_interval
+    def _init_backends(self) -> None:
+        log.info("Init backends")
+        if sys.platform == "darwin":
+            log.info("No backends available for macOS")
+            return
 
-    def set_extended_away(self, state: bool) -> None:
-        if self._idle_monitor is None:
-            raise ValueError("No idle monitor available")
+        if sys.platform == "win32":
+            self._backends = [Windows()]
 
-        self._idle_monitor.set_extended_away(state)
+        else:
+            self._backends = [
+                GnomeMutter(),
+                Freedesktop(),
+            ]
+
+            if app.is_display(Display.WAYLAND):
+                self._backends.append(WaylandIdleNotify())
+            else:
+                self._backends.append(Xss())
+
+        for backend in self._backends:
+            log.info("Init backend: %s", backend)
+            backend.connect("notify::available", self._on_backend_available)
+            backend.connect("notify::idle-time", self._on_backend_idle_time)
+            backend.init()
+
+    def _on_backend_available(
+        self, backend: IdleMonitorBackend, _param: GObject.ParamSpec
+    ) -> None:
+        available = backend.get_property("available")
+        log.info("Received available=%s from %s", available, backend)
+
+        if self._chosen_backend is None:
+            if available:
+                self._chosen_backend = backend
+                log.info("Choose backend: %s", backend)
+
+                self._backends.remove(backend)
+                for backend_ in self._backends:
+                    backend_.run_destroy()
+                self._backends.clear()
+
+        if self._chosen_backend is not backend:
+            log.warning(
+                "Received available change from not active backend: %s", backend
+            )
+            return
+
+        if not available:
+            log.warning("Backend %s has become unavailable")
+            self._state = IdleState.AWAKE
+            self._idle_time = 0
+            return
+
+    def _on_backend_idle_time(
+        self, backend: IdleMonitorBackend, _param: GObject.ParamSpec
+    ) -> None:
+        if self._chosen_backend is not backend:
+            log.warning("Received idle time from not active backend: %s", backend)
+            return
+
+        self._idle_time = backend.get_property("idle-time")
+
+        # log.debug("Received idle_time=%s", self._idle_time)
+
+        assert self._chosen_backend is not None
+        if self._chosen_backend.is_force_away():
+            log.info("Forced Away: Screensaver or Locked Screen")
+            self._set_state(IdleState.XA)
+            return
+
+        # xa is stronger than away so check for xa first
+        if self._idle_time > self._xa_interval:
+            self._set_state(IdleState.XA)
+        elif self._idle_time > self._away_interval:
+            self._set_state(IdleState.AWAY)
+        else:
+            self._set_state(IdleState.AWAKE)
+
+    def _on_settings_changed(self, *args: Any) -> None:
+        self._away_interval = app.settings.get("autoawaytime") * 60
+        self._xa_interval = app.settings.get("autoxatime") * 60
+        log.info(
+            "Set idle interval: away: %s, xa: %s",
+            self._away_interval,
+            self._xa_interval,
+        )
+
+    def force_away(self, state: bool) -> None:
+        if self._chosen_backend is None:
+            return
+
+        self._chosen_backend.force_away(state)
 
     def is_available(self) -> bool:
-        return self._idle_monitor is not None
+        return self._chosen_backend is not None
 
     @property
     def state(self) -> IdleState:
         if not self.is_available():
-            return IdleState.UNKNOWN
+            return IdleState.AWAKE
         return self._state
+
+    def _set_state(self, state: IdleState) -> None:
+        if self._state == state:
+            return
+
+        self._state = state
+        log.info("State changed: %s", state)
+        self.emit("state-changed")
 
     def is_xa(self) -> bool:
         return self.state == IdleState.XA
@@ -442,76 +651,8 @@ class IdleMonitorManager(GObject.Object):
     def is_awake(self) -> bool:
         return self.state == IdleState.AWAKE
 
-    def is_unknown(self) -> bool:
-        return self.state == IdleState.UNKNOWN
-
-    @staticmethod
-    def _get_idle_monitor() -> IdleMonitor | None:
-        if sys.platform == "win32":
-            return Windows()
-
-        try:
-            return DBusFreedesktop()
-        except GLib.Error as error:
-            log.info(
-                "Idle time via org.freedesktop.Screensaver not available: %s", error
-            )
-
-        try:
-            return DBusGnome()
-        except GLib.Error as error:
-            log.info(
-                "Idle time via org.gnome.Mutter.IdleMonitor not available: %s", error
-            )
-
-        if app.is_display(Display.WAYLAND):
-            try:
-                return WaylandIdleNotify()
-            except (ImportError, OSError, RuntimeError, ValueError) as error:
-                log.info("Idle time via ext-idle-notify-v1 not available: %s", error)
-            return None
-
-        try:
-            return Xss()
-        except OSError as error:
-            log.info("Idle time via XScreenSaverInfo not available: %s", error)
-
-        return None
-
-    def get_idle_sec(self) -> int:
-        if self._idle_monitor is None:
-            raise ValueError("No idle monitor available")
-        return self._idle_monitor.get_idle_sec()
-
-    def _poll(self) -> bool:
-        """
-        Check to see if we should change state
-        """
-        assert self._idle_monitor is not None
-
-        if self._idle_monitor.is_extended_away():
-            log.info("Extended Away: Screensaver or Locked Screen")
-            self._set_state(IdleState.XA)
-            return True
-
-        idle_time = self.get_idle_sec()
-
-        # xa is stronger than away so check for xa first
-        if idle_time > self._xa_interval:
-            self._set_state(IdleState.XA)
-        elif idle_time > self._away_interval:
-            self._set_state(IdleState.AWAY)
-        else:
-            self._set_state(IdleState.AWAKE)
-        return True
-
-    def _set_state(self, state: IdleState) -> None:
-        if self._state == state:
-            return
-
-        self._state = state
-        log.info("State changed: %s", state)
-        self.emit("state-changed")
+    def get_idle_time(self) -> int:
+        return self._idle_time
 
 
-Monitor = IdleMonitorManager()
+IdleMonitor = IdleMonitorManager()

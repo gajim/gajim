@@ -127,9 +127,9 @@ class Features(GajimAppWindow):
 
     @staticmethod
     def _idle_available() -> bool:
-        from gajim.common import idle
+        from gajim.common.idle import IdleMonitor
 
-        return idle.Monitor.is_available()
+        return IdleMonitor.is_available()
 
 
 class FeatureItem(Adw.ActionRow):

@@ -43,8 +43,8 @@ from gajim.common.helpers import get_resource
 from gajim.common.helpers import Observable
 from gajim.common.helpers import warn_about_plain_connection
 from gajim.common.i18n import _
+from gajim.common.idle import IdleMonitor
 from gajim.common.idle import IdleMonitorManager
-from gajim.common.idle import Monitor
 from gajim.common.modules.contacts import BareContact
 from gajim.common.modules.message import build_message_stanza
 from gajim.common.modules.util import LogAdapter
@@ -101,13 +101,12 @@ class Client(Observable, ClientModules):
 
         self._create_client(init=True)
 
-        if Monitor.is_available():
-            self._idle_handler_id = Monitor.connect(
-                "state-changed", self._idle_state_changed
-            )
-            self._screensaver_handler_id = app.app.connect(
-                "notify::screensaver-active", self._screensaver_state_changed
-            )
+        self._idle_handler_id = IdleMonitor.connect(
+            "state-changed", self._idle_state_changed
+        )
+        self._screensaver_handler_id = app.app.connect(
+            "notify::screensaver-active", self._screensaver_state_changed
+        )
 
         monitor = Gio.NetworkMonitor.get_default()
         self._network_monitor_id = monitor.connect(
@@ -734,7 +733,7 @@ class Client(Observable, ClientModules):
             self._status_sync_on_resume = True
 
     def _idle_status_active(self) -> bool:
-        if not Monitor.is_available():
+        if not IdleMonitor.is_available():
             return False
 
         if not self._idle_status_enabled:
@@ -752,7 +751,7 @@ class Client(Observable, ClientModules):
         application: Gtk.Application, _param: GObject.ParamSpec
     ) -> None:
         active = application.get_property("screensaver-active")
-        Monitor.set_extended_away(active)
+        IdleMonitor.force_away(active)
 
     def join_mucs(self) -> None:
         """Only used when autojoin_sync is False"""
@@ -767,9 +766,9 @@ class Client(Observable, ClientModules):
     def cleanup(self) -> None:
         self.disconnect_signals()
         self._destroyed = True
-        if Monitor.is_available():
-            Monitor.disconnect(self._idle_handler_id)
-            app.app.disconnect(self._screensaver_handler_id)
+
+        IdleMonitor.disconnect(self._idle_handler_id)
+        app.app.disconnect(self._screensaver_handler_id)
 
         monitor = Gio.NetworkMonitor.get_default()
         monitor.disconnect(self._network_monitor_id)

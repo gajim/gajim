@@ -30,7 +30,6 @@ from gajim.common import app
 from gajim.common import configpaths
 from gajim.common import events
 from gajim.common import ged
-from gajim.common import idle
 from gajim.common.application import CoreApplication
 from gajim.common.const import GAJIM_FAQ_URI
 from gajim.common.const import GAJIM_PRIVACY_POLICY_URI
@@ -38,6 +37,7 @@ from gajim.common.const import GAJIM_SUPPORT_JID
 from gajim.common.const import GAJIM_WIKI_URI
 from gajim.common.helpers import idle_add_once
 from gajim.common.i18n import _
+from gajim.common.idle import IdleMonitor
 from gajim.common.modules.contacts import BareContact
 from gajim.common.modules.contacts import ResourceContact
 from gajim.common.util.image import print_image_debug_info
@@ -207,11 +207,6 @@ class GajimApplication(Adw.Application, CoreApplication):
         option.short_name = 0
         return [option]
 
-    def _update_idle_intervals(self, *args: Any) -> None:
-        idle.Monitor.set_interval(
-            app.settings.get("autoawaytime") * 60, app.settings.get("autoxatime") * 60
-        )
-
     def _startup(self) -> None:
         if sys.platform in ("win32", "darwin"):
             # Changing the PANGOCAIRO_BACKEND is necessary on Windows/macOS
@@ -239,9 +234,7 @@ class GajimApplication(Adw.Application, CoreApplication):
 
         notification.init()
 
-        self._update_idle_intervals()
-        app.settings.connect_signal("autoawaytime", self._update_idle_intervals)
-        app.settings.connect_signal("autoxatime", self._update_idle_intervals)
+        IdleMonitor.init()
 
         from gajim.common.emoji import EmojiData
 

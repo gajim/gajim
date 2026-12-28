@@ -18,7 +18,6 @@ from nbxmpp.structs import PresenceProperties
 from nbxmpp.structs import StanzaHandler
 
 from gajim.common import app
-from gajim.common import idle
 from gajim.common import types
 from gajim.common.events import PresenceReceived
 from gajim.common.events import ShowChanged
@@ -26,6 +25,7 @@ from gajim.common.events import SubscribedPresenceReceived
 from gajim.common.events import SubscribePresenceReceived
 from gajim.common.events import UnsubscribedPresenceReceived
 from gajim.common.i18n import _
+from gajim.common.idle import IdleMonitor
 from gajim.common.modules.base import BaseModule
 from gajim.common.modules.contacts import BareContact
 from gajim.common.modules.contacts import ResourceContact
@@ -294,8 +294,12 @@ class Presence(BaseModule):
             nick_tag = presence.setTag("nick", namespace=Namespace.NICK)
             nick_tag.setData(nick)
 
-        if idle_time and app.is_installed("IDLE") and app.settings.get("autoaway"):
-            idle_sec = idle.Monitor.get_idle_sec()
+        idle_sec = IdleMonitor.get_idle_time()
+        if (
+            idle_time
+            and idle_sec
+            and app.settings.get_account_setting(self._account, "send_idle_time")
+        ):
             time_ = time.strftime(
                 "%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() - idle_sec)
             )

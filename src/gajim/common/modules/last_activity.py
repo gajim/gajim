@@ -9,8 +9,8 @@ from __future__ import annotations
 from nbxmpp.protocol import JID
 
 from gajim.common import app
-from gajim.common import idle
 from gajim.common import types
+from gajim.common.idle import IdleMonitor
 from gajim.common.modules.base import BaseModule
 
 
@@ -26,14 +26,14 @@ class LastActivity(BaseModule):
         BaseModule.__init__(self, con)
 
     def set_enabled(self, enabled: bool) -> None:
-        if not enabled or not app.is_installed("IDLE"):
+        if not enabled or not IdleMonitor.is_available():
             self._nbxmpp("LastActivity").disable()
             return
 
         if not app.settings.get_account_setting(self._account, "send_idle_time"):
             return
 
-        self._nbxmpp("LastActivity").set_idle_func(idle.Monitor.get_idle_sec)
+        self._nbxmpp("LastActivity").set_idle_func(IdleMonitor.get_idle_time)
         self._nbxmpp("LastActivity").set_allow_reply_func(self._allow_reply)
 
     def _allow_reply(self, jid: JID) -> bool:

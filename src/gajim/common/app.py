@@ -101,7 +101,6 @@ _dependencies = {
     "GEOCLUE": False,
     "UPNP": False,
     "SPELLING": False,
-    "IDLE": False,
     "SENTRY_SDK": False,
 }
 
@@ -225,15 +224,6 @@ def detect_dependencies() -> None:
     #     _dependencies['UPNP'] = True
     # except ValueError:
     #     pass
-
-    # IDLE
-    try:
-        from gajim.common import idle
-
-        if idle.Monitor.is_available():
-            _dependencies["IDLE"] = True
-    except Exception:
-        pass
 
     # LIBSPELLING
     try:
