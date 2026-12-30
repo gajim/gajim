@@ -25,6 +25,7 @@ from gajim.common.const import IdleState
 from gajim.common.helpers import idle_add_once
 
 if TYPE_CHECKING:
+    from pywayland.client import Display as PyWaylandDisplay
     from pywayland.protocol.ext_idle_notify_v1 import ExtIdleNotificationV1Proxy
     from pywayland.protocol.ext_idle_notify_v1 import ExtIdleNotifierV1Proxy
     from pywayland.protocol.wayland import WlRegistryProxy
@@ -283,15 +284,7 @@ class WaylandIdleNotify(IdleMonitorBackend):
 
         self._io_watch_id: int | None = None
         self._channel: GLib.IOChannel | None = None
-
-    def init(self) -> None:
-        try:
-            self._init()
-        except Exception as error:
-            log.info("Unable to init wayland backend: %s", error)
-
-    def _init(self) -> None:
-        from pywayland.client import Display
+        self._display: PyWaylandDisplay | None = None
 
         self._notifier: ExtIdleNotifierV1Proxy | None = None
         self._notifier_name = 0
@@ -300,7 +293,17 @@ class WaylandIdleNotify(IdleMonitorBackend):
         self._notifications: dict[int, ExtIdleNotificationV1Proxy] = {}
         self._idle_since: dict[int, float | None] = {}
 
-        self._display = Display()
+    def init(self) -> None:
+        try:
+            self._init()
+        except Exception as error:
+            log.info("Unable to init wayland backend: %s", error)
+            self._disconnect()
+
+    def _init(self) -> None:
+        from pywayland.client import Display as PyWaylandDisplay
+
+        self._display = PyWaylandDisplay()
         self._display.connect()
 
         self._registry = self._display.get_registry()
@@ -408,12 +411,14 @@ class WaylandIdleNotify(IdleMonitorBackend):
     def _on_socket_event(
         self, _channel: GLib.IOChannel, condition: GLib.IOCondition
     ) -> bool:
-        log.info("Wayland socket event: %s", condition)
-        if condition & (GLib.IOCondition.HUP | GLib.IOCondition.ERR) or (
-            self._display.dispatch(block=True) == -1
-        ):
-            log.warning("Wayland connection lost, idle detection stopped")
-            self._idle_since.clear()
+        log.debug("Wayland socket event: %s", condition)
+        assert self._display is not None
+        try:
+            if condition & (GLib.IOCondition.HUP | GLib.IOCondition.ERR):
+                raise RuntimeError(f"socket condition {condition}")
+            self._display.dispatch(block=True)
+        except RuntimeError as error:
+            log.warning("Wayland connection lost, idle detection stopped: %s", error)
             self.set_available(False)
             self._io_watch_id = None
             self.run_destroy()
@@ -422,7 +427,7 @@ class WaylandIdleNotify(IdleMonitorBackend):
         self._display.flush()
         return GLib.SOURCE_CONTINUE
 
-    def _get_idle_time(self) -> None:
+    def _get_idle_time(self) -> bool:
         idle_since = list(self._idle_since.values())
         if not idle_since or None in idle_since:
             idle_time = 0
@@ -430,17 +435,32 @@ class WaylandIdleNotify(IdleMonitorBackend):
             idle_time = int(time.monotonic() - max(cast(list[float], idle_since)))
 
         self.set_idle_time(idle_time)
+        return GLib.SOURCE_CONTINUE
+
+    def _disconnect(self) -> None:
+        # Destroy all proxies before the display, explicitly. Otherwise they
+        # are freed by the garbage collector in random order, and a proxy
+        # freed after its display crashes in wl_proxy_destroy().
+        if self._io_watch_id is not None:
+            GLib.source_remove(self._io_watch_id)
+            self._io_watch_id = None
+
+        # Don't close the channel: the fd belongs to libwayland, which closes
+        # it on disconnect
+        self._channel = None
+
+        if self._display is not None:
+            self._display.disconnect()
+            self._display = None
+
+        self._notifier = None
+        self._seats.clear()
+        self._notifications.clear()
+        self._idle_since.clear()
 
     def run_destroy(self) -> None:
         IdleMonitorBackend.run_destroy(self)
-
-        self._display.disconnect()
-
-        if self._io_watch_id is not None:
-            GLib.source_remove(self._io_watch_id)
-
-        if self._channel is not None:
-            self._channel.close()
+        self._disconnect()
 
 
 class Windows(IdleMonitorBackend):
