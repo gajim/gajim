@@ -2,8 +2,6 @@
 #
 # SPDX-License-Identifier: GPL-3.0-only
 
-from typing import Literal
-
 from nbxmpp.const import PresenceShow
 
 from gajim.common import app
@@ -92,15 +90,9 @@ def get_uf_show(show: str, use_mnemonic: bool = False) -> str:
     return SHOW_STRING[show]
 
 
-def get_idle_status_message(
-    state: Literal["away"] | Literal["xa"], status_message: str
-) -> str:
-    if state == "away":
-        message = app.settings.get("autoaway_message")
-        idle_time = app.settings.get("autoawaytime")
-    else:
-        message = app.settings.get("autoxa_message")
-        idle_time = app.settings.get("autoxatime")
+def get_idle_status_message(status_message: str) -> str:
+    message = app.settings.get("autoaway_message")
+    idle_time = app.settings.get("autoawaytime")
 
     if not message:
         return ""

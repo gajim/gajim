@@ -135,8 +135,6 @@ class ButtonAction(Enum):
 
 @unique
 class IdleState(Enum):
-    UNKNOWN = "unknown"
-    XA = "xa"
     AWAY = "away"
     AWAKE = "online"
 

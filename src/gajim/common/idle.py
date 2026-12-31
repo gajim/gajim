@@ -542,13 +542,11 @@ class IdleMonitorManager(GObject.Object):
         self._state = IdleState.AWAKE
         self._idle_time = 0
         self._away_interval = 10 * 60
-        self._xa_interval = 10 * 60
 
     def init(self) -> None:
         self._init_backends()
 
         app.settings.connect_signal("autoawaytime", self._on_settings_changed)
-        app.settings.connect_signal("autoxatime", self._on_settings_changed)
         self._on_settings_changed()
 
     def _init_backends(self) -> None:
@@ -619,25 +617,17 @@ class IdleMonitorManager(GObject.Object):
         assert self._chosen_backend is not None
         if self._chosen_backend.is_force_away():
             log.info("Forced Away: Screensaver or Locked Screen")
-            self._set_state(IdleState.XA)
+            self._set_state(IdleState.AWAY)
             return
 
-        # xa is stronger than away so check for xa first
-        if self._idle_time > self._xa_interval:
-            self._set_state(IdleState.XA)
-        elif self._idle_time > self._away_interval:
+        if self._idle_time > self._away_interval:
             self._set_state(IdleState.AWAY)
         else:
             self._set_state(IdleState.AWAKE)
 
     def _on_settings_changed(self, *args: Any) -> None:
         self._away_interval = app.settings.get("autoawaytime") * 60
-        self._xa_interval = app.settings.get("autoxatime") * 60
-        log.info(
-            "Set idle interval: away: %s, xa: %s",
-            self._away_interval,
-            self._xa_interval,
-        )
+        log.info("Set auto away to: %s", self._away_interval)
 
     def force_away(self, state: bool) -> None:
         if self._chosen_backend is None:
@@ -661,9 +651,6 @@ class IdleMonitorManager(GObject.Object):
         self._state = state
         log.info("State changed: %s", state)
         self.emit("state-changed")
-
-    def is_xa(self) -> bool:
-        return self.state == IdleState.XA
 
     def is_away(self) -> bool:
         return self.state == IdleState.AWAY

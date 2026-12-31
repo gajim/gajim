@@ -741,16 +741,15 @@ class Client(Observable, ClientModules):
         return "dnd", ""
 
     def _get_idle_state(self) -> tuple[str, str] | None:
-        idle_enabled = app.settings.get("autoaway") or app.settings.get("autoxa")
+        idle_enabled = app.settings.get("autoaway")
         if not idle_enabled:
             return None
 
-        state = IdleMonitor.state.value
-        if state not in ("away", "xa"):
+        if IdleMonitor.is_awake():
             return None
 
-        idle_status_message = get_idle_status_message(state, self._status_message)
-        return state, idle_status_message
+        idle_status_message = get_idle_status_message(self._status_message)
+        return "away", idle_status_message
 
     def _determine_automatic_status(self) -> tuple[str, str, bool]:
         # Returns idle_status, idle_status_message, idle_time_active

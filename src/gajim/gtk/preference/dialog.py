@@ -39,7 +39,6 @@ from gajim.gtk.preference.account import LoginPage
 from gajim.gtk.preference.app import AdvancedPage
 from gajim.gtk.preference.app import AudioVideoPage
 from gajim.gtk.preference.app import AutoAwayPage
-from gajim.gtk.preference.app import AutoExtendedAwayPage
 from gajim.gtk.preference.app import ChatsPage
 from gajim.gtk.preference.app import GeneralPage
 from gajim.gtk.preference.app import MiscellaneousGroup
@@ -109,7 +108,6 @@ class Preferences(GajimAppWindow, EventHelper):  # ty: ignore[invalid-method-ove
             AdvancedPage(),
             # Subpages
             AutoAwayPage(),
-            AutoExtendedAwayPage(),
         ]
 
         for page in preferences:

@@ -64,9 +64,6 @@ class Features(GajimAppWindow):
         # av_available = app.is_installed("AV") and sys.platform != "win32"
         spell_check_enabled: bool = app.settings.get("use_speller")
 
-        auto_status = [app.settings.get("autoaway"), app.settings.get("autoxa")]
-        auto_status_enabled = bool(any(auto_status))
-
         return [
             # Feature(
             #     _("Audio / Video Calls"),
@@ -91,7 +88,7 @@ class Features(GajimAppWindow):
                     "Requires:\norg.freedesktop.ScreenSaver or\norg.gnome.Mutter.IdleMonitor or\npywayland (Wayland) or\nlibxss"
                 ),
                 _("No additional requirements"),
-                auto_status_enabled,
+                app.settings.get("autoaway"),
             ),
             Feature(
                 _("Secure Password Storage"),

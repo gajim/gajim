@@ -591,17 +591,6 @@ class AutomaticStatusGroup(GajimPreferencesGroup):
                 desc=_('Change your status to "Away" after a certain amount of time'),
                 props={"subpage": "auto-away"},
             ),
-            Setting(
-                SettingKind.SUBPAGE,
-                _("Auto Not Available"),
-                SettingType.CONFIG,
-                "autoxa",
-                desc=_(
-                    'Change your status to "Not Available" after a '
-                    "certain amount of time"
-                ),
-                props={"subpage": "auto-extended-away"},
-            ),
         ]
         for setting in settings:
             self.add_setting(setting)
@@ -617,14 +606,6 @@ class AutomaticStatusGroup(GajimPreferencesGroup):
                     enabled_func=DoNotDisturbListener().is_supported,
                 )
             )
-
-    @staticmethod
-    def _get_auto_away() -> bool:
-        return app.settings.get("autoaway")
-
-    @staticmethod
-    def _get_auto_xa() -> bool:
-        return app.settings.get("autoxa")
 
 
 class AutoAwayGroup(GajimPreferencesGroup):
@@ -648,39 +629,6 @@ class AutoAwayGroup(GajimPreferencesGroup):
                 SettingType.CONFIG,
                 "autoaway_message",
                 bind="autoaway",
-            ),
-        ]
-
-        for setting in settings:
-            self.add_setting(setting)
-
-
-class AutoExtendedAwayGroup(GajimPreferencesGroup):
-    def __init__(self) -> None:
-        GajimPreferencesGroup.__init__(self, key="auto-extended-away")
-
-        settings = [
-            Setting(
-                SettingKind.SWITCH,
-                _("Auto Not Available"),
-                SettingType.CONFIG,
-                "autoxa",
-            ),
-            Setting(
-                SettingKind.SPIN,
-                _("Time Until Not Available"),
-                SettingType.CONFIG,
-                "autoxatime",
-                desc=_("Minutes until your status gets changed"),
-                props={"range_": SpinRange(1, 720, 1, 0)},
-                bind="autoxa",
-            ),
-            Setting(
-                SettingKind.ENTRY,
-                _("Status Message"),
-                SettingType.CONFIG,
-                "autoxa_message",
-                bind="autoxa",
             ),
         ]
 
@@ -1324,15 +1272,4 @@ class AutoAwayPage(GajimPreferencePage):
             self,
             title=_("Auto Away"),
             groups=[AutoAwayGroup],
-        )
-
-
-class AutoExtendedAwayPage(GajimPreferencePage):
-    key = "auto-extended-away"
-
-    def __init__(self) -> None:
-        GajimPreferencePage.__init__(
-            self,
-            title=_("Auto Not Available"),
-            groups=[AutoExtendedAwayGroup],
         )
