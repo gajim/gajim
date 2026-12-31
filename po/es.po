@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:49+0000\n"
-"PO-Revision-Date: 2026-12-02 21:20+0000\n"
+"POT-Creation-Date: 2026-12-31 14:12+0000\n"
+"PO-Revision-Date: 2026-12-31 14:12+0000\n"
 "Last-Translator: El gran Pirujo <boina@disroot.org>\n"
 "Language-Team: Spanish <https://translate.gajim.org/projects/gajim/master/es/"
 ">\n"
@@ -654,6 +654,9 @@ msgstr "Todos los estados de chat"
 msgid "All Chats"
 msgstr "Todos los chats"
 
+msgid "All Contacts"
+msgstr "Todos los contactos"
+
 msgid "All Messages"
 msgstr "Todos los mensajes"
 
@@ -847,8 +850,8 @@ msgstr "Autores"
 msgid "Auto Away"
 msgstr "Auto Ausente"
 
-msgid "Auto Not Available"
-msgstr "Auto No Disponible"
+msgid "Auto DND"
+msgstr "DND automático"
 
 msgid "Autodetect"
 msgstr "Autodetectar"
@@ -887,6 +890,9 @@ msgstr "Ausente"
 
 msgid "Back"
 msgstr "Volver"
+
+msgid "Back to Main Window"
+msgstr "Regreso a la ventana principal"
 
 msgid "Backup Error"
 msgstr "Error en la copia de respaldo"
@@ -1089,10 +1095,6 @@ msgstr "Cambiar tu foto de perfil"
 msgid "Change your status to \"Away\" after a certain amount of time"
 msgstr "Cambiar tu estado a 'Ausente' después de una cierta cantidad de tiempo"
 
-msgid "Change your status to \"Not Available\" after a certain amount of time"
-msgstr ""
-"Cambiar tu estado a 'No disponible' después de una cierta cantidad de tiempo"
-
 #, python-format
 msgid "Changed by %s"
 msgstr "Cambiado por %s"
@@ -1205,6 +1207,9 @@ msgstr "Haz clic en el icono de Gajim en el Dock para restaurar la ventana."
 
 msgid "Click on contacts you would like to invite to this group chat."
 msgstr "Selecciona los contactos que te gustaría invitar a este grupo."
+
+msgid "Click to enlarge"
+msgstr "Click para ampliar"
 
 msgid "Click to view location"
 msgstr "Click para ver ubicación"
@@ -1407,6 +1412,9 @@ msgstr "Las conversaciones no están almacenadas en el servidor"
 msgid "Conversations are stored on the server"
 msgstr "Las conversaciones están almacenadas en el servidor"
 
+msgid "Copied to clipboard"
+msgstr "Copiado al portapapeles"
+
 msgid "Copy"
 msgstr "Copiar"
 
@@ -1443,9 +1451,6 @@ msgstr "Copiar al Portapapeles"
 
 msgid "Copy to clipboard"
 msgstr "Copiar al portapapeles"
-
-msgid "Correct Message"
-msgstr "Corregir mensaje"
 
 msgid "Could Not Save File"
 msgstr "No se pudo guardar el fichero"
@@ -1634,6 +1639,9 @@ msgstr "Detalles acerca del certificado usado en esta conexión"
 msgid "Device \"%s\""
 msgstr "Dispositivo \"%s\""
 
+msgid "Device Name"
+msgstr "Nombre de dispositivo"
+
 msgid "Devices"
 msgstr "Dispositivos"
 
@@ -1777,6 +1785,9 @@ msgstr "Soltar ficheros aquí"
 
 msgid "Edit"
 msgstr "Editar"
+
+msgid "Edit Last Message"
+msgstr "Editar el último mensaje"
 
 msgid "Edit Shortcut"
 msgstr "Editar Atajo de Teclado"
@@ -2143,6 +2154,9 @@ msgstr "Posicionarse en Buscar"
 #, python-format
 msgid "Folder: %s"
 msgstr "Carpeta: %s"
+
+msgid "Follow the \"Do Not Disturb\" mode of the system"
+msgstr "Sigue el modo «No molestar» del sistema"
 
 msgid "For example: \"Julia is now online\""
 msgstr "Por ejemplo: \"Julia está ahora conectada\""
@@ -2835,6 +2849,12 @@ msgstr "Marcar como leído"
 msgid "Maximum file size for preview downloads"
 msgstr "Tamaño máximo de fichero para descargar previsualizaciones"
 
+msgid ""
+"Maximum width of chats and search results in pixels. Set to 0 to disable the "
+"width limit."
+msgstr ""
+"Ancho máximo del chat y búsqueda en pixels. El valor 0 deshabilita el límite."
+
 msgid "Me"
 msgstr "Yo"
 
@@ -3282,6 +3302,9 @@ msgstr "Abrir como enlace"
 
 msgid "Open folder"
 msgstr "Abrir carpeta"
+
+msgid "Open in Window"
+msgstr "Abrir en ventana"
 
 msgid "OpenGL accelerated"
 msgstr "OpenGL acelerado"
@@ -3981,11 +4004,13 @@ msgid ""
 "Requires:\n"
 "org.freedesktop.ScreenSaver or\n"
 "org.gnome.Mutter.IdleMonitor or\n"
+"pywayland (Wayland) or\n"
 "libxss"
 msgstr ""
 "Requiere:\n"
 "org.freedesktop.ScreenSaver o\n"
 "org.gnome.Mutter.IdleMonitor o\n"
+"pywayland (Wayland) o\n"
 "libxss"
 
 msgid "Requires: gnome-keyring or kwallet"
@@ -4008,6 +4033,12 @@ msgstr "Restablecer Tamaño de Fuente"
 
 msgid "Reset Hints"
 msgstr "Restablecer sugerencias"
+
+msgid "Reset Search"
+msgstr "Restablecer búsqueda"
+
+msgid "Reset Search?"
+msgstr "¿Restablecer búsqueda?"
 
 msgid "Reset all chats to the current default value"
 msgstr "Reiniciar todos los chats a los valores por defecto actuales"
@@ -4155,9 +4186,6 @@ msgstr "Buscar participantes…"
 
 msgid "Search Result"
 msgstr "Resultado de la busqueda"
-
-msgid "Search all Chats"
-msgstr "Buscar en todos los chats"
 
 msgid "Search all messages"
 msgstr "Buscar todos los mensajes"
@@ -5006,6 +5034,9 @@ msgstr ""
 "{encryption}. Para usar {encryption} en este chat, debe ser no anónimo y "
 "solo para miembros."
 
+msgid "This clears the search query, filters, and results."
+msgstr "Esto borrará la consulta de búsqueda, los filtros y los resultados."
+
 msgid "This contact does not share their status with you"
 msgstr "Este contacto no comparte su estado contigo"
 
@@ -5093,6 +5124,14 @@ msgstr ""
 "Este mensaje fue cifrado con OpenPGP para XMPP y no pudo ser descifrado."
 
 msgid ""
+"This name is sent to the server as human readable name for this device. It "
+"may be utilized as part of device administration procedures."
+msgstr ""
+"Este nombre se envía al servidor como un nombre legible por humanos para "
+"este dispositivo. Puede utilizarse como parte de los procedimientos de "
+"administración del dispositivo."
+
+msgid ""
 "This participant will be removed and will be prevented from joining the chat "
 "again. You can specify a reason (optional)."
 msgstr ""
@@ -5158,9 +5197,6 @@ msgstr "Tres meses"
 
 msgid "Time Until Away"
 msgstr "Tiempo hasta Ausente"
-
-msgid "Time Until Not Available"
-msgstr "Tiempo hasta no disponible"
 
 msgid "Time Zone"
 msgstr "Zona horaria"
@@ -6005,6 +6041,9 @@ msgstr "Informar como spam"
 msgid "_Request"
 msgstr "Petición"
 
+msgid "_Reset"
+msgstr "_Restablecer"
+
 msgid "_Reset Value"
 msgstr "_Restablecer valor"
 
@@ -6605,6 +6644,9 @@ msgstr "…o soltarla aqui"
 #~ msgid "Auto Extended Away Settings"
 #~ msgstr "Configuraciones de auto ausencia extendida"
 
+#~ msgid "Auto Not Available"
+#~ msgstr "Auto No Disponible"
+
 #~ msgid "Autojoin"
 #~ msgstr "Auto conectar"
 
@@ -6642,6 +6684,12 @@ msgstr "…o soltarla aqui"
 
 #~ msgid "Ch_ange Subject"
 #~ msgstr "C_ambiar asunto"
+
+#~ msgid ""
+#~ "Change your status to \"Not Available\" after a certain amount of time"
+#~ msgstr ""
+#~ "Cambiar tu estado a 'No disponible' después de una cierta cantidad de "
+#~ "tiempo"
 
 #~ msgid "Chat List"
 #~ msgstr "Lista de Chats"
@@ -6782,6 +6830,9 @@ msgstr "…o soltarla aqui"
 
 #~ msgid "Copy info to clipboard"
 #~ msgstr "Copiar información al portapapeles"
+
+#~ msgid "Correct Message"
+#~ msgstr "Corregir mensaje"
 
 #~ msgid "Correct the last message"
 #~ msgstr "Corregir el último mensaje"
@@ -7308,9 +7359,6 @@ msgstr "…o soltarla aqui"
 #~ msgid "Online Status"
 #~ msgstr "Estado"
 
-#~ msgid "Open Link in Browser"
-#~ msgstr "Abrir enlace en navegador"
-
 #~ msgid "Open Path"
 #~ msgstr "Abrir ruta"
 
@@ -7502,6 +7550,9 @@ msgstr "…o soltarla aqui"
 
 #~ msgid "Save as…"
 #~ msgstr "Guardar Como…"
+
+#~ msgid "Search all Chats"
+#~ msgstr "Buscar en todos los chats"
 
 #~ msgid "Search your conversation"
 #~ msgstr "Busca tu conversación"
@@ -7746,6 +7797,9 @@ msgstr "…o soltarla aqui"
 #~ msgstr ""
 #~ "Este mensaje fue cifrado con OpenPGP para XMPP y no se pudo descifrar. "
 #~ "Puedes instalar el complemento OpenPGP para gestionar esos mensajes."
+
+#~ msgid "Time Until Not Available"
+#~ msgstr "Tiempo hasta no disponible"
 
 #~ msgid "Toggle Menu Bar"
 #~ msgstr "Alternar barra de menú"

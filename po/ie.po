@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:49+0000\n"
+"POT-Creation-Date: 2026-12-31 14:12+0000\n"
 "PO-Revision-Date: 2024-08-20 16:17+0000\n"
 "Last-Translator: OIS <mistresssilvara@hotmail.com>\n"
 "Language-Team: Occidental <https://translate.gajim.org/projects/gajim/master/"
@@ -654,6 +654,10 @@ msgid "All Chats"
 msgstr "Conversationes"
 
 #, fuzzy
+msgid "All Contacts"
+msgstr "Contactes"
+
+#, fuzzy
 msgid "All Messages"
 msgstr "Exportar"
 
@@ -837,7 +841,7 @@ msgstr "Autores"
 msgid "Auto Away"
 msgstr ""
 
-msgid "Auto Not Available"
+msgid "Auto DND"
 msgstr ""
 
 msgid "Autodetect"
@@ -878,6 +882,9 @@ msgstr ""
 
 msgid "Back"
 msgstr "Retro"
+
+msgid "Back to Main Window"
+msgstr ""
 
 msgid "Backup Error"
 msgstr ""
@@ -1084,9 +1091,6 @@ msgstr ""
 msgid "Change your status to \"Away\" after a certain amount of time"
 msgstr ""
 
-msgid "Change your status to \"Not Available\" after a certain amount of time"
-msgstr ""
-
 #, python-format
 msgid "Changed by %s"
 msgstr ""
@@ -1200,6 +1204,9 @@ msgid "Click Gajim’s icon in the Dock to restore the window."
 msgstr ""
 
 msgid "Click on contacts you would like to invite to this group chat."
+msgstr ""
+
+msgid "Click to enlarge"
 msgstr ""
 
 msgid "Click to view location"
@@ -1403,6 +1410,9 @@ msgstr ""
 msgid "Conversations are stored on the server"
 msgstr ""
 
+msgid "Copied to clipboard"
+msgstr ""
+
 msgid "Copy"
 msgstr "Copiar"
 
@@ -1442,10 +1452,6 @@ msgstr ""
 
 msgid "Copy to clipboard"
 msgstr ""
-
-#, fuzzy
-msgid "Correct Message"
-msgstr "Exportar"
 
 msgid "Could Not Save File"
 msgstr ""
@@ -1638,6 +1644,10 @@ msgid "Device \"%s\""
 msgstr ""
 
 #, fuzzy
+msgid "Device Name"
+msgstr "Aparates"
+
+#, fuzzy
 msgid "Devices"
 msgstr "Aparates"
 
@@ -1771,6 +1781,9 @@ msgid "Drop files here"
 msgstr ""
 
 msgid "Edit"
+msgstr ""
+
+msgid "Edit Last Message"
 msgstr ""
 
 msgid "Edit Shortcut"
@@ -2133,6 +2146,9 @@ msgstr ""
 
 #, python-format
 msgid "Folder: %s"
+msgstr ""
+
+msgid "Follow the \"Do Not Disturb\" mode of the system"
 msgstr ""
 
 msgid "For example: \"Julia is now online\""
@@ -2803,6 +2819,11 @@ msgstr ""
 msgid "Maximum file size for preview downloads"
 msgstr ""
 
+msgid ""
+"Maximum width of chats and search results in pixels. Set to 0 to disable the "
+"width limit."
+msgstr ""
+
 msgid "Me"
 msgstr ""
 
@@ -3253,6 +3274,10 @@ msgstr ""
 
 msgid "Open folder"
 msgstr ""
+
+#, fuzzy
+msgid "Open in Window"
+msgstr "File"
 
 msgid "OpenGL accelerated"
 msgstr ""
@@ -3950,6 +3975,7 @@ msgid ""
 "Requires:\n"
 "org.freedesktop.ScreenSaver or\n"
 "org.gnome.Mutter.IdleMonitor or\n"
+"pywayland (Wayland) or\n"
 "libxss"
 msgstr ""
 
@@ -3975,6 +4001,14 @@ msgstr "Filtre"
 
 #, fuzzy
 msgid "Reset Hints"
+msgstr "Filtre"
+
+#, fuzzy
+msgid "Reset Search"
+msgstr "Filtre"
+
+#, fuzzy
+msgid "Reset Search?"
 msgstr "Filtre"
 
 msgid "Reset all chats to the current default value"
@@ -4127,10 +4161,6 @@ msgstr ""
 
 msgid "Search Result"
 msgstr ""
-
-#, fuzzy
-msgid "Search all Chats"
-msgstr "Conversationes"
 
 #, fuzzy
 msgid "Search all messages"
@@ -4963,6 +4993,9 @@ msgid ""
 "use {encryption} in this chat, it should be non-anonymous and members-only."
 msgstr ""
 
+msgid "This clears the search query, filters, and results."
+msgstr ""
+
 msgid "This contact does not share their status with you"
 msgstr ""
 
@@ -5043,6 +5076,11 @@ msgid ""
 msgstr ""
 
 msgid ""
+"This name is sent to the server as human readable name for this device. It "
+"may be utilized as part of device administration procedures."
+msgstr ""
+
+msgid ""
 "This participant will be removed and will be prevented from joining the chat "
 "again. You can specify a reason (optional)."
 msgstr ""
@@ -5099,9 +5137,6 @@ msgid "Three Months"
 msgstr ""
 
 msgid "Time Until Away"
-msgstr ""
-
-msgid "Time Until Not Available"
 msgstr ""
 
 msgid "Time Zone"
@@ -5931,6 +5966,10 @@ msgid "_Request"
 msgstr ""
 
 #, fuzzy
+msgid "_Reset"
+msgstr "Filtre"
+
+#, fuzzy
 msgid "_Reset Value"
 msgstr "Filtre"
 
@@ -6138,6 +6177,10 @@ msgstr ""
 #~ msgstr "Aparates"
 
 #, fuzzy
+#~ msgid "Correct Message"
+#~ msgstr "Exportar"
+
+#, fuzzy
 #~ msgid "Fingerprints"
 #~ msgstr "Fingre-printes"
 
@@ -6152,3 +6195,7 @@ msgstr ""
 #, fuzzy
 #~ msgid "Public Key Information"
 #~ msgstr "Information"
+
+#, fuzzy
+#~ msgid "Search all Chats"
+#~ msgstr "Conversationes"

@@ -15,8 +15,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:49+0000\n"
-"PO-Revision-Date: 2026-12-03 07:20+0000\n"
+"POT-Creation-Date: 2026-12-31 14:12+0000\n"
+"PO-Revision-Date: 2026-12-31 19:20+0000\n"
 "Last-Translator: Alexander Smirnov <skymaverickas@gmail.com>\n"
 "Language-Team: Russian <https://translate.gajim.org/projects/gajim/master/ru/"
 ">\n"
@@ -663,6 +663,9 @@ msgstr "Все состояния чата"
 msgid "All Chats"
 msgstr "Все чаты"
 
+msgid "All Contacts"
+msgstr "Все контакты"
+
 msgid "All Messages"
 msgstr "Все сообщения"
 
@@ -853,8 +856,8 @@ msgstr "Авторы"
 msgid "Auto Away"
 msgstr "Автоматически устанавливать статус «Отошёл»"
 
-msgid "Auto Not Available"
-msgstr "Автоматически устанавливать статус «Недоступен»"
+msgid "Auto DND"
+msgstr "Автоматический режим \"Не беспокоить\""
 
 msgid "Autodetect"
 msgstr "Автоопределение"
@@ -893,6 +896,9 @@ msgstr "Отошёл"
 
 msgid "Back"
 msgstr "Назад"
+
+msgid "Back to Main Window"
+msgstr "Вернуться в главное окно"
 
 msgid "Backup Error"
 msgstr "Ошибка резервного копирования"
@@ -1095,9 +1101,6 @@ msgstr "Изменить аватар"
 msgid "Change your status to \"Away\" after a certain amount of time"
 msgstr "Изменять статус на «Отошёл» через определенное время"
 
-msgid "Change your status to \"Not Available\" after a certain amount of time"
-msgstr "Изменять статус на «Недоступен» через определенное время"
-
 #, python-format
 msgid "Changed by %s"
 msgstr "Изменено %s"
@@ -1213,6 +1216,9 @@ msgstr "Нажмите на иконку Gajim в Dock, чтобы восста�
 msgid "Click on contacts you would like to invite to this group chat."
 msgstr ""
 "Щёлкните по контактам, которых Вы хотите пригласить в этот групповой чат."
+
+msgid "Click to enlarge"
+msgstr "Щёлкните для увеличения"
 
 msgid "Click to view location"
 msgstr "Щёлкните для просмотра местоположения"
@@ -1417,6 +1423,9 @@ msgstr "История сообщений не сохраняется на се�
 msgid "Conversations are stored on the server"
 msgstr "История сообщений сохраняется на сервере"
 
+msgid "Copied to clipboard"
+msgstr "Скопировано в буфер обмена"
+
 msgid "Copy"
 msgstr "Копировать"
 
@@ -1453,9 +1462,6 @@ msgstr "Копировать в буфер обмена"
 
 msgid "Copy to clipboard"
 msgstr "Копировать в буфер обмена"
-
-msgid "Correct Message"
-msgstr "Исправить сообщение"
 
 msgid "Could Not Save File"
 msgstr "Не удалось сохранить файл"
@@ -1645,6 +1651,9 @@ msgstr "Подробности о сертификате, используемо
 msgid "Device \"%s\""
 msgstr "Устройство «%s»"
 
+msgid "Device Name"
+msgstr "Имя устройства"
+
 msgid "Devices"
 msgstr "Устройства"
 
@@ -1787,6 +1796,9 @@ msgstr "Перетащите файлы сюда"
 
 msgid "Edit"
 msgstr "Правка"
+
+msgid "Edit Last Message"
+msgstr "Изменить последнее сообщение"
 
 msgid "Edit Shortcut"
 msgstr "Настроить сочетание клавиш"
@@ -2153,6 +2165,9 @@ msgstr "Сфокусироваться на поиске"
 #, python-format
 msgid "Folder: %s"
 msgstr "Папка: %s"
+
+msgid "Follow the \"Do Not Disturb\" mode of the system"
+msgstr "Отслеживать переключение системы в режим \"Не беспокоить\""
 
 msgid "For example: \"Julia is now online\""
 msgstr "Например: «Юлия сейчас в сети»"
@@ -2849,6 +2864,13 @@ msgstr "Пометить, как прочитанное"
 msgid "Maximum file size for preview downloads"
 msgstr "Максимальный размер файла для предпросмотра"
 
+msgid ""
+"Maximum width of chats and search results in pixels. Set to 0 to disable the "
+"width limit."
+msgstr ""
+"Максимальная ширина чатов и результатов поиска в пикселях. Установите "
+"значение 0, чтобы отключить ограничение по ширине."
+
 msgid "Me"
 msgstr "Я"
 
@@ -3297,6 +3319,9 @@ msgstr "Открыть как _ссылку"
 
 msgid "Open folder"
 msgstr "Открыть папку"
+
+msgid "Open in Window"
+msgstr "Открыть в Окне"
 
 msgid "OpenGL accelerated"
 msgstr "Ускорение OpenGL"
@@ -3996,11 +4021,13 @@ msgid ""
 "Requires:\n"
 "org.freedesktop.ScreenSaver or\n"
 "org.gnome.Mutter.IdleMonitor or\n"
+"pywayland (Wayland) or\n"
 "libxss"
 msgstr ""
 "Требуется:\n"
 "org.freedesktop.ScreenSaver или\n"
 "org.gnome.Mutter.IdleMonitor или\n"
+"pywayland (Wayland) или\n"
 "libxss"
 
 msgid "Requires: gnome-keyring or kwallet"
@@ -4023,6 +4050,12 @@ msgstr "Сбросить размер шрифта"
 
 msgid "Reset Hints"
 msgstr "Сбросить подсказки"
+
+msgid "Reset Search"
+msgstr "Сбросить поиск"
+
+msgid "Reset Search?"
+msgstr "Сбросить поиск?"
 
 msgid "Reset all chats to the current default value"
 msgstr "Сбросить все чаты до текущего значения по умолчанию"
@@ -4170,9 +4203,6 @@ msgstr "Поиск участников…"
 
 msgid "Search Result"
 msgstr "Результаты поиска"
-
-msgid "Search all Chats"
-msgstr "Поиск во всех чатах"
 
 msgid "Search all messages"
 msgstr "Найти все сообщения"
@@ -5019,6 +5049,9 @@ msgstr ""
 "Чтобы использовать {encryption} в этом чате, он должен быть неанонимным и "
 "доступным только для пользователей."
 
+msgid "This clears the search query, filters, and results."
+msgstr "Это очищает поисковый запрос, фильтры и результаты."
+
 msgid "This contact does not share their status with you"
 msgstr "Этот контакт не сообщает вам о своем статусе"
 
@@ -5110,6 +5143,14 @@ msgstr ""
 "расшифровано."
 
 msgid ""
+"This name is sent to the server as human readable name for this device. It "
+"may be utilized as part of device administration procedures."
+msgstr ""
+"Это имя отправляется на сервер в качестве удобочитаемого названия "
+"устройства. Оно может использоваться в рамках процедур администрирования "
+"устройства."
+
+msgid ""
 "This participant will be removed and will be prevented from joining the chat "
 "again. You can specify a reason (optional)."
 msgstr ""
@@ -5177,9 +5218,6 @@ msgstr "Три месяца"
 
 msgid "Time Until Away"
 msgstr "Время до установки статуса «Отошёл»"
-
-msgid "Time Until Not Available"
-msgstr "Время до установки статуса «Недоступен»"
 
 msgid "Time Zone"
 msgstr "Часовой пояс"
@@ -6019,6 +6057,9 @@ msgstr "_Сообщить о спаме"
 msgid "_Request"
 msgstr "_Запрос"
 
+msgid "_Reset"
+msgstr "_Сброс"
+
 msgid "_Reset Value"
 msgstr "_Сбросить значение"
 
@@ -6605,6 +6646,9 @@ msgstr "…или перетащите его сюда"
 #~ msgid "Auto Extended Away Settings"
 #~ msgstr "«Отошёл» (расширенные параметры)"
 
+#~ msgid "Auto Not Available"
+#~ msgstr "Автоматически устанавливать статус «Недоступен»"
+
 #~ msgid "Autojoin"
 #~ msgstr "Автоприсоединение"
 
@@ -6640,6 +6684,10 @@ msgstr "…или перетащите его сюда"
 
 #~ msgid "Ch_ange Subject"
 #~ msgstr "И_зменить тему"
+
+#~ msgid ""
+#~ "Change your status to \"Not Available\" after a certain amount of time"
+#~ msgstr "Изменять статус на «Недоступен» через определенное время"
 
 #~ msgid "Chat List"
 #~ msgstr "Список контактов"
@@ -6779,6 +6827,9 @@ msgstr "…или перетащите его сюда"
 
 #~ msgid "Copy info to clipboard"
 #~ msgstr "Копировать информацию в буфер обмена"
+
+#~ msgid "Correct Message"
+#~ msgstr "Исправить сообщение"
 
 #~ msgid "Correct the last message"
 #~ msgstr "Изменить последнее сообщение"
@@ -7301,9 +7352,6 @@ msgstr "…или перетащите его сюда"
 #~ msgid "Online Status"
 #~ msgstr "Сетевой статус"
 
-#~ msgid "Open Link in Browser"
-#~ msgstr "Открыть ссылку в браузере"
-
 #~ msgid "Open Path"
 #~ msgstr "Открыть путь"
 
@@ -7494,6 +7542,9 @@ msgstr "…или перетащите его сюда"
 
 #~ msgid "Save as…"
 #~ msgstr "Сохранить как…"
+
+#~ msgid "Search all Chats"
+#~ msgstr "Поиск во всех чатах"
 
 #~ msgid "Search your conversation"
 #~ msgstr "Искать в чате"
@@ -7742,6 +7793,9 @@ msgstr "…или перетащите его сюда"
 #~ "Это сообщение было зашифровано с помощью OpenPGP для XMPP и не может быть "
 #~ "расшифровано. Можно установить модуль OpenPGP для обработки этих "
 #~ "сообщений."
+
+#~ msgid "Time Until Not Available"
+#~ msgstr "Время до установки статуса «Недоступен»"
 
 #~ msgid "Toggle Menu Bar"
 #~ msgstr "Показать панель меню"

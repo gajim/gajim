@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:49+0000\n"
+"POT-Creation-Date: 2026-12-31 14:12+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -627,6 +627,9 @@ msgstr ""
 msgid "All Chats"
 msgstr ""
 
+msgid "All Contacts"
+msgstr ""
+
 msgid "All Messages"
 msgstr ""
 
@@ -810,7 +813,7 @@ msgstr ""
 msgid "Auto Away"
 msgstr ""
 
-msgid "Auto Not Available"
+msgid "Auto DND"
 msgstr ""
 
 msgid "Autodetect"
@@ -849,6 +852,9 @@ msgid "Away"
 msgstr ""
 
 msgid "Back"
+msgstr ""
+
+msgid "Back to Main Window"
 msgstr ""
 
 msgid "Backup Error"
@@ -1052,9 +1058,6 @@ msgstr ""
 msgid "Change your status to \"Away\" after a certain amount of time"
 msgstr ""
 
-msgid "Change your status to \"Not Available\" after a certain amount of time"
-msgstr ""
-
 #, python-format
 msgid "Changed by %s"
 msgstr ""
@@ -1161,6 +1164,9 @@ msgid "Click Gajim’s icon in the Dock to restore the window."
 msgstr ""
 
 msgid "Click on contacts you would like to invite to this group chat."
+msgstr ""
+
+msgid "Click to enlarge"
 msgstr ""
 
 msgid "Click to view location"
@@ -1356,6 +1362,9 @@ msgstr ""
 msgid "Conversations are stored on the server"
 msgstr ""
 
+msgid "Copied to clipboard"
+msgstr ""
+
 msgid "Copy"
 msgstr ""
 
@@ -1391,9 +1400,6 @@ msgid "Copy to Clipboard"
 msgstr ""
 
 msgid "Copy to clipboard"
-msgstr ""
-
-msgid "Correct Message"
 msgstr ""
 
 msgid "Could Not Save File"
@@ -1581,6 +1587,9 @@ msgstr ""
 msgid "Device \"%s\""
 msgstr ""
 
+msgid "Device Name"
+msgstr ""
+
 msgid "Devices"
 msgstr ""
 
@@ -1711,6 +1720,9 @@ msgid "Drop files here"
 msgstr ""
 
 msgid "Edit"
+msgstr ""
+
+msgid "Edit Last Message"
 msgstr ""
 
 msgid "Edit Shortcut"
@@ -2064,6 +2076,9 @@ msgstr ""
 
 #, python-format
 msgid "Folder: %s"
+msgstr ""
+
+msgid "Follow the \"Do Not Disturb\" mode of the system"
 msgstr ""
 
 msgid "For example: \"Julia is now online\""
@@ -2724,6 +2739,11 @@ msgstr ""
 msgid "Maximum file size for preview downloads"
 msgstr ""
 
+msgid ""
+"Maximum width of chats and search results in pixels. Set to 0 to disable the "
+"width limit."
+msgstr ""
+
 msgid "Me"
 msgstr ""
 
@@ -3162,6 +3182,9 @@ msgid "Open as _Link"
 msgstr ""
 
 msgid "Open folder"
+msgstr ""
+
+msgid "Open in Window"
 msgstr ""
 
 msgid "OpenGL accelerated"
@@ -3838,6 +3861,7 @@ msgid ""
 "Requires:\n"
 "org.freedesktop.ScreenSaver or\n"
 "org.gnome.Mutter.IdleMonitor or\n"
+"pywayland (Wayland) or\n"
 "libxss"
 msgstr ""
 
@@ -3860,6 +3884,12 @@ msgid "Reset Font Size"
 msgstr ""
 
 msgid "Reset Hints"
+msgstr ""
+
+msgid "Reset Search"
+msgstr ""
+
+msgid "Reset Search?"
 msgstr ""
 
 msgid "Reset all chats to the current default value"
@@ -4007,9 +4037,6 @@ msgid "Search Participants…"
 msgstr ""
 
 msgid "Search Result"
-msgstr ""
-
-msgid "Search all Chats"
 msgstr ""
 
 msgid "Search all messages"
@@ -4810,6 +4837,9 @@ msgid ""
 "use {encryption} in this chat, it should be non-anonymous and members-only."
 msgstr ""
 
+msgid "This clears the search query, filters, and results."
+msgstr ""
+
 msgid "This contact does not share their status with you"
 msgstr ""
 
@@ -4890,6 +4920,11 @@ msgid ""
 msgstr ""
 
 msgid ""
+"This name is sent to the server as human readable name for this device. It "
+"may be utilized as part of device administration procedures."
+msgstr ""
+
+msgid ""
 "This participant will be removed and will be prevented from joining the chat "
 "again. You can specify a reason (optional)."
 msgstr ""
@@ -4946,9 +4981,6 @@ msgid "Three Months"
 msgstr ""
 
 msgid "Time Until Away"
-msgstr ""
-
-msgid "Time Until Not Available"
 msgstr ""
 
 msgid "Time Zone"
@@ -5764,6 +5796,9 @@ msgid "_Report Spam"
 msgstr ""
 
 msgid "_Request"
+msgstr ""
+
+msgid "_Reset"
 msgstr ""
 
 msgid "_Reset Value"

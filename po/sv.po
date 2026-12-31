@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:49+0000\n"
+"POT-Creation-Date: 2026-12-31 14:12+0000\n"
 "PO-Revision-Date: 2024-09-22 06:13+0000\n"
 "Last-Translator: John Doe <imsv@linuxkompis.se>\n"
 "Language-Team: Swedish <https://translate.gajim.org/projects/gajim/master/sv/"
@@ -659,6 +659,10 @@ msgid "All Chats"
 msgstr "Alla chattillstånd"
 
 #, fuzzy
+msgid "All Contacts"
+msgstr "Kontakter"
+
+#, fuzzy
 msgid "All Messages"
 msgstr "Meddelande"
 
@@ -868,9 +872,8 @@ msgstr "Au_ktorisera"
 msgid "Auto Away"
 msgstr "Frånvarande"
 
-#, fuzzy
-msgid "Auto Not Available"
-msgstr "Inte tillgänglig"
+msgid "Auto DND"
+msgstr ""
 
 msgid "Autodetect"
 msgstr ""
@@ -915,6 +918,10 @@ msgstr "Borta"
 
 msgid "Back"
 msgstr "Tillbaka"
+
+#, fuzzy
+msgid "Back to Main Window"
+msgstr "Applikationsfönstrets beteende"
 
 msgid "Backup Error"
 msgstr ""
@@ -1130,9 +1137,6 @@ msgstr "Ändra din profilbild"
 msgid "Change your status to \"Away\" after a certain amount of time"
 msgstr "Ändra din status till \"Borta\" efter en viss tid"
 
-msgid "Change your status to \"Not Available\" after a certain amount of time"
-msgstr "Ändra din status till \"Inte tillgänglig\" efter en viss tid"
-
 #, python-format
 msgid "Changed by %s"
 msgstr "Ändrad av %s"
@@ -1255,6 +1259,10 @@ msgstr ""
 #, fuzzy
 msgid "Click on contacts you would like to invite to this group chat."
 msgstr "%(nick)s har tagits bort från rummet (%(reason)s)"
+
+#, fuzzy
+msgid "Click to enlarge"
+msgstr "Klicka för att ange din avatar"
 
 #, fuzzy
 msgid "Click to view location"
@@ -1483,6 +1491,10 @@ msgid "Conversations are stored on the server"
 msgstr "Sessionen KOMMER INTE att loggas"
 
 #, fuzzy
+msgid "Copied to clipboard"
+msgstr "Kopiera till urklipp"
+
+#, fuzzy
 msgid "Copy"
 msgstr "Rummets JID"
 
@@ -1525,10 +1537,6 @@ msgstr "Kopiera till urklipp"
 
 msgid "Copy to clipboard"
 msgstr "Kopiera till urklipp"
-
-#, fuzzy
-msgid "Correct Message"
-msgstr "Standardmeddelande"
 
 #, fuzzy
 msgid "Could Not Save File"
@@ -1738,6 +1746,10 @@ msgid "Device \"%s\""
 msgstr ""
 
 #, fuzzy
+msgid "Device Name"
+msgstr "Server"
+
+#, fuzzy
 msgid "Devices"
 msgstr "Server"
 
@@ -1892,6 +1904,10 @@ msgstr "Släpp filer här"
 #, fuzzy
 msgid "Edit"
 msgstr "R_edigera"
+
+#, fuzzy
+msgid "Edit Last Message"
+msgstr "Statusmeddelande"
 
 #, fuzzy
 msgid "Edit Shortcut"
@@ -2280,6 +2296,9 @@ msgstr "Sök"
 #, fuzzy, python-format
 msgid "Folder: %s"
 msgstr "Fil: %s"
+
+msgid "Follow the \"Do Not Disturb\" mode of the system"
+msgstr ""
 
 msgid "For example: \"Julia is now online\""
 msgstr "Till exempel: \"Julia är nu online\""
@@ -3016,6 +3035,11 @@ msgstr "Markera som läst"
 msgid "Maximum file size for preview downloads"
 msgstr "Maximal filstorlek för förhandsgranskning av nedladdningsbara filer"
 
+msgid ""
+"Maximum width of chats and search results in pixels. Set to 0 to disable the "
+"width limit."
+msgstr ""
+
 msgid "Me"
 msgstr "Mig"
 
@@ -3514,6 +3538,10 @@ msgstr "Öppna som _länk"
 
 msgid "Open folder"
 msgstr "Öppna mapp"
+
+#, fuzzy
+msgid "Open in Window"
+msgstr "Öppna länk i webbläsaren"
 
 msgid "OpenGL accelerated"
 msgstr "OpenGL accelererade"
@@ -4282,6 +4310,7 @@ msgid ""
 "Requires:\n"
 "org.freedesktop.ScreenSaver or\n"
 "org.gnome.Mutter.IdleMonitor or\n"
+"pywayland (Wayland) or\n"
 "libxss"
 msgstr ""
 
@@ -4309,6 +4338,14 @@ msgstr "Återställ teckensnittsstorlek för användargränssnitt"
 #, fuzzy
 msgid "Reset Hints"
 msgstr "Återställ ledtråd"
+
+#, fuzzy
+msgid "Reset Search"
+msgstr "Sök"
+
+#, fuzzy
+msgid "Reset Search?"
+msgstr "Sök"
 
 msgid "Reset all chats to the current default value"
 msgstr "Återställ alla chattar till det aktuella standardvärdet"
@@ -4484,10 +4521,6 @@ msgstr "Deltagare"
 #, fuzzy
 msgid "Search Result"
 msgstr "Sök"
-
-#, fuzzy
-msgid "Search all Chats"
-msgstr "_Sök i databasen"
 
 #, fuzzy
 msgid "Search all messages"
@@ -5456,6 +5489,9 @@ msgid ""
 "use {encryption} in this chat, it should be non-anonymous and members-only."
 msgstr ""
 
+msgid "This clears the search query, filters, and results."
+msgstr ""
+
 msgid "This contact does not share their status with you"
 msgstr ""
 
@@ -5543,6 +5579,11 @@ msgid ""
 msgstr ""
 
 msgid ""
+"This name is sent to the server as human readable name for this device. It "
+"may be utilized as part of device administration procedures."
+msgstr ""
+
+msgid ""
 "This participant will be removed and will be prevented from joining the chat "
 "again. You can specify a reason (optional)."
 msgstr ""
@@ -5608,10 +5649,6 @@ msgstr ""
 
 msgid "Time Until Away"
 msgstr ""
-
-#, fuzzy
-msgid "Time Until Not Available"
-msgstr "Inte tillgänglig"
 
 #, fuzzy
 msgid "Time Zone"
@@ -6560,6 +6597,10 @@ msgid "_Request"
 msgstr "_Röst"
 
 #, fuzzy
+msgid "_Reset"
+msgstr "Återställ"
+
+#, fuzzy
 msgid "_Reset Value"
 msgstr "_Återställ till standardfärger"
 
@@ -7155,6 +7196,10 @@ msgstr ""
 #~ msgstr "Utökad frånvaro"
 
 #, fuzzy
+#~ msgid "Auto Not Available"
+#~ msgstr "Inte tillgänglig"
+
+#, fuzzy
 #~ msgid "Autojoin"
 #~ msgstr "Anslut automatiskt"
 
@@ -7191,6 +7236,10 @@ msgstr ""
 
 #~ msgid "Ch_ange Subject"
 #~ msgstr "By_t ämne"
+
+#~ msgid ""
+#~ "Change your status to \"Not Available\" after a certain amount of time"
+#~ msgstr "Ändra din status till \"Inte tillgänglig\" efter en viss tid"
 
 #~ msgid "Chat List"
 #~ msgstr "Chattlista"
@@ -7310,6 +7359,10 @@ msgstr ""
 
 #~ msgid "Copy info to clipboard"
 #~ msgstr "Kopiera information till urklipp"
+
+#, fuzzy
+#~ msgid "Correct Message"
+#~ msgstr "Standardmeddelande"
 
 #~ msgid "Correct the last message"
 #~ msgstr "Korrigera det sista meddelandet"
@@ -7737,9 +7790,6 @@ msgstr ""
 #~ msgid "Online Status"
 #~ msgstr "Onlinestatus"
 
-#~ msgid "Open Link in Browser"
-#~ msgstr "Öppna länk i webbläsaren"
-
 #~ msgid "Open Path"
 #~ msgstr "Öppna sökvägen"
 
@@ -7906,6 +7956,10 @@ msgstr ""
 #, fuzzy
 #~ msgid "Save as…"
 #~ msgstr "Har "
+
+#, fuzzy
+#~ msgid "Search all Chats"
+#~ msgstr "_Sök i databasen"
 
 #, fuzzy
 #~ msgid "Select File…"
@@ -8094,6 +8148,10 @@ msgstr ""
 #, fuzzy
 #~ msgid "This is your XMPP address"
 #~ msgstr "_Kopiera JID/e-postadress"
+
+#, fuzzy
+#~ msgid "Time Until Not Available"
+#~ msgstr "Inte tillgänglig"
 
 #, fuzzy
 #~ msgid "Toggle Menu Bar"

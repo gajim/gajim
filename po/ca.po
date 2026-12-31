@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:49+0000\n"
+"POT-Creation-Date: 2026-12-31 14:12+0000\n"
 "PO-Revision-Date: 2024-11-19 21:11+0000\n"
 "Last-Translator: Daniel Brötzmann <mailtrash@posteo.de>\n"
 "Language-Team: Catalan <https://translate.gajim.org/projects/gajim/master/ca/"
@@ -684,6 +684,10 @@ msgid "All Chats"
 msgstr "Tots els estats del xat"
 
 #, fuzzy
+msgid "All Contacts"
+msgstr "_Afegeix Contacte..."
+
+#, fuzzy
 msgid "All Messages"
 msgstr "Envia missatge"
 
@@ -884,9 +888,8 @@ msgstr "Autors:"
 msgid "Auto Away"
 msgstr "Absent"
 
-#, fuzzy
-msgid "Auto Not Available"
-msgstr "_No Disponible"
+msgid "Auto DND"
+msgstr ""
 
 msgid "Autodetect"
 msgstr ""
@@ -929,6 +932,9 @@ msgid "Away"
 msgstr "Absent"
 
 msgid "Back"
+msgstr ""
+
+msgid "Back to Main Window"
 msgstr ""
 
 msgid "Backup Error"
@@ -1154,9 +1160,6 @@ msgstr "Canvia el teu nick (Ctrl+N)"
 msgid "Change your status to \"Away\" after a certain amount of time"
 msgstr ""
 
-msgid "Change your status to \"Not Available\" after a certain amount of time"
-msgstr ""
-
 #, fuzzy, python-format
 msgid "Changed by %s"
 msgstr "Canvia _Nick..."
@@ -1280,6 +1283,10 @@ msgstr ""
 #, fuzzy
 msgid "Click on contacts you would like to invite to this group chat."
 msgstr "Sobrenom:"
+
+#, fuzzy
+msgid "Click to enlarge"
+msgstr "_Copia la ubicació de l'enllaç"
 
 #, fuzzy
 msgid "Click to view location"
@@ -1502,6 +1509,10 @@ msgstr "Informació sobre tu, tal i com està guardada al servidor"
 msgid "Conversations are stored on the server"
 msgstr "Informació sobre tu, tal i com està guardada al servidor"
 
+#, fuzzy
+msgid "Copied to clipboard"
+msgstr "_Copia la ubicació de l'enllaç"
+
 msgid "Copy"
 msgstr ""
 
@@ -1546,10 +1557,6 @@ msgstr "_Copia la ubicació de l'enllaç"
 #, fuzzy
 msgid "Copy to clipboard"
 msgstr "_Copia la ubicació de l'enllaç"
-
-#, fuzzy
-msgid "Correct Message"
-msgstr "Missatges preconfigurats:"
 
 msgid "Could Not Save File"
 msgstr ""
@@ -1767,6 +1774,10 @@ msgid "Device \"%s\""
 msgstr ""
 
 #, fuzzy
+msgid "Device Name"
+msgstr "_Servidor:"
+
+#, fuzzy
 msgid "Devices"
 msgstr "_Servidor:"
 
@@ -1910,6 +1921,10 @@ msgstr "Mostra els contactes desconnectats"
 #, fuzzy
 msgid "Edit"
 msgstr "_Edita"
+
+#, fuzzy
+msgid "Edit Last Message"
+msgstr "_Canvia Missatge d'Estat"
 
 #, fuzzy
 msgid "Edit Shortcut"
@@ -2308,6 +2323,9 @@ msgstr "Cerca:"
 
 #, python-format
 msgid "Folder: %s"
+msgstr ""
+
+msgid "Follow the \"Do Not Disturb\" mode of the system"
 msgstr ""
 
 msgid "For example: \"Julia is now online\""
@@ -3062,6 +3080,11 @@ msgstr ""
 msgid "Maximum file size for preview downloads"
 msgstr ""
 
+msgid ""
+"Maximum width of chats and search results in pixels. Set to 0 to disable the "
+"width limit."
+msgstr ""
+
 msgid "Me"
 msgstr ""
 
@@ -3566,6 +3589,10 @@ msgstr ""
 #, fuzzy
 msgid "Open folder"
 msgstr "_Obre Carpeta Contenidora"
+
+#, fuzzy
+msgid "Open in Window"
+msgstr "_Obri l'enllaç al navegador"
 
 msgid "OpenGL accelerated"
 msgstr ""
@@ -4339,6 +4366,7 @@ msgid ""
 "Requires:\n"
 "org.freedesktop.ScreenSaver or\n"
 "org.gnome.Mutter.IdleMonitor or\n"
+"pywayland (Wayland) or\n"
 "libxss"
 msgstr ""
 
@@ -4368,6 +4396,14 @@ msgstr "_Nom d'usuari:"
 #, fuzzy
 msgid "Reset Hints"
 msgstr "Envia Missatge Privat"
+
+#, fuzzy
+msgid "Reset Search"
+msgstr "Cerca:"
+
+#, fuzzy
+msgid "Reset Search?"
+msgstr "Cerca:"
 
 msgid "Reset all chats to the current default value"
 msgstr ""
@@ -4540,10 +4576,6 @@ msgstr "Accions Ocupant"
 #, fuzzy
 msgid "Search Result"
 msgstr "Cerca:"
-
-#, fuzzy
-msgid "Search all Chats"
-msgstr "Cerca Base de Dades"
 
 #, fuzzy
 msgid "Search all messages"
@@ -5467,6 +5499,9 @@ msgid ""
 "use {encryption} in this chat, it should be non-anonymous and members-only."
 msgstr ""
 
+msgid "This clears the search query, filters, and results."
+msgstr ""
+
 msgid "This contact does not share their status with you"
 msgstr ""
 
@@ -5549,6 +5584,11 @@ msgid ""
 msgstr ""
 
 msgid ""
+"This name is sent to the server as human readable name for this device. It "
+"may be utilized as part of device administration procedures."
+msgstr ""
+
+msgid ""
 "This participant will be removed and will be prevented from joining the chat "
 "again. You can specify a reason (optional)."
 msgstr ""
@@ -5607,10 +5647,6 @@ msgstr ""
 
 msgid "Time Until Away"
 msgstr ""
-
-#, fuzzy
-msgid "Time Until Not Available"
-msgstr "_No Disponible"
 
 msgid "Time Zone"
 msgstr ""
@@ -6520,6 +6556,10 @@ msgid "_Request"
 msgstr "Sol.licita Veu"
 
 #, fuzzy
+msgid "_Reset"
+msgstr "Missatges preconfigurats:"
+
+#, fuzzy
 msgid "_Reset Value"
 msgstr "_Reinicia a configuració per defecte"
 
@@ -6962,6 +7002,10 @@ msgstr ""
 #~ msgstr "Connectors"
 
 #, fuzzy
+#~ msgid "Auto Not Available"
+#~ msgstr "_No Disponible"
+
+#, fuzzy
 #~ msgid "Autojoin"
 #~ msgstr "Entra automàticament"
 
@@ -7056,6 +7100,10 @@ msgstr ""
 #, fuzzy
 #~ msgid "Copy info to clipboard"
 #~ msgstr "_Copia la ubicació de l'enllaç"
+
+#, fuzzy
+#~ msgid "Correct Message"
+#~ msgstr "Missatges preconfigurats:"
 
 #, fuzzy
 #~ msgid "Correct the last message"
@@ -7258,10 +7306,6 @@ msgstr ""
 #~ msgstr "Estat"
 
 #, fuzzy
-#~ msgid "Open Link in Browser"
-#~ msgstr "_Obri l'enllaç al navegador"
-
-#, fuzzy
 #~ msgid "Open _Folder"
 #~ msgstr "_Obre Carpeta Contenidora"
 
@@ -7365,6 +7409,10 @@ msgstr ""
 #, fuzzy
 #~ msgid "Save as…"
 #~ msgstr "Desa la contrasenya"
+
+#, fuzzy
+#~ msgid "Search all Chats"
+#~ msgstr "Cerca Base de Dades"
 
 #, fuzzy
 #~ msgid "Select File…"
@@ -7484,6 +7532,10 @@ msgstr ""
 #, fuzzy
 #~ msgid "This is your XMPP address"
 #~ msgstr "_Copia adreça JID/Email"
+
+#, fuzzy
+#~ msgid "Time Until Not Available"
+#~ msgstr "_No Disponible"
 
 #, fuzzy
 #~ msgid "Toggle Menu Bar"

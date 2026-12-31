@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:49+0000\n"
+"POT-Creation-Date: 2026-12-31 14:12+0000\n"
 "PO-Revision-Date: 2025-12-23 17:19+0000\n"
 "Last-Translator: Nomadic Entity <noiteluna@noleron.com>\n"
 "Language-Team: Ukrainian <https://translate.gajim.org/projects/gajim/master/"
@@ -653,6 +653,10 @@ msgid "All Chats"
 msgstr "Всі чати"
 
 #, fuzzy
+msgid "All Contacts"
+msgstr "Контакти"
+
+#, fuzzy
 msgid "All Messages"
 msgstr "Повідомлення"
 
@@ -844,8 +848,8 @@ msgstr "Автори"
 msgid "Auto Away"
 msgstr "Auto Away"
 
-msgid "Auto Not Available"
-msgstr "Автоматично недоступно"
+msgid "Auto DND"
+msgstr ""
 
 msgid "Autodetect"
 msgstr "Автовизначення"
@@ -885,6 +889,10 @@ msgstr "На дорозі по чай"
 
 msgid "Back"
 msgstr "Назад"
+
+#, fuzzy
+msgid "Back to Main Window"
+msgstr "Поведінка вікна програми"
 
 msgid "Backup Error"
 msgstr ""
@@ -1093,9 +1101,6 @@ msgstr "Змінити картинку вашого профілю"
 msgid "Change your status to \"Away\" after a certain amount of time"
 msgstr "Змініть свій статус на \"Відсутній\" через певний проміжок часу"
 
-msgid "Change your status to \"Not Available\" after a certain amount of time"
-msgstr "Змініть свій статус на \"Не доступний\" через певний проміжок часу"
-
 #, python-format
 msgid "Changed by %s"
 msgstr "Змінено %s"
@@ -1211,6 +1216,10 @@ msgstr ""
 
 msgid "Click on contacts you would like to invite to this group chat."
 msgstr "Оберіть контакти для запрошення до цієї кімнати."
+
+#, fuzzy
+msgid "Click to enlarge"
+msgstr "Натисніть для перегляду місцезнаходження"
 
 msgid "Click to view location"
 msgstr "Натисніть для перегляду місцезнаходження"
@@ -1414,6 +1423,10 @@ msgstr "Розмови не зберігаються на сервері"
 msgid "Conversations are stored on the server"
 msgstr "Розмови зберігатимуться на сервері"
 
+#, fuzzy
+msgid "Copied to clipboard"
+msgstr "Скопіювати в буфер обміну"
+
 msgid "Copy"
 msgstr "Копіювати"
 
@@ -1451,10 +1464,6 @@ msgstr "Скопіювати в буфер обміну"
 
 msgid "Copy to clipboard"
 msgstr "Скопіювати в буфер обміну"
-
-#, fuzzy
-msgid "Correct Message"
-msgstr "Прямі повідомлення"
 
 msgid "Could Not Save File"
 msgstr "Не вдалося зберегти файл"
@@ -1649,6 +1658,10 @@ msgstr "Інформація про сертифікат, який викори�
 msgid "Device \"%s\""
 msgstr "Пристрій «%s»"
 
+#, fuzzy
+msgid "Device Name"
+msgstr "Пристрої"
+
 msgid "Devices"
 msgstr "Пристрої"
 
@@ -1792,6 +1805,10 @@ msgstr "Скидайте файли сюди"
 
 msgid "Edit"
 msgstr "Правка"
+
+#, fuzzy
+msgid "Edit Last Message"
+msgstr "Повідомлення про стан"
 
 msgid "Edit Shortcut"
 msgstr "Ярлик редагування"
@@ -2162,6 +2179,9 @@ msgstr "Фокусний пошук"
 #, python-format
 msgid "Folder: %s"
 msgstr "Папка: %s"
+
+msgid "Follow the \"Do Not Disturb\" mode of the system"
+msgstr ""
 
 msgid "For example: \"Julia is now online\""
 msgstr "Наприклад: \"Юлія зараз онлайн\""
@@ -2850,6 +2870,11 @@ msgstr "Позначити як прочитане"
 msgid "Maximum file size for preview downloads"
 msgstr "Максимальний розмір файлу для попереднього завантаження"
 
+msgid ""
+"Maximum width of chats and search results in pixels. Set to 0 to disable the "
+"width limit."
+msgstr ""
+
 msgid "Me"
 msgstr "Я"
 
@@ -3311,6 +3336,10 @@ msgstr "Відкрити як _посилання"
 
 msgid "Open folder"
 msgstr "Відкрийте папку"
+
+#, fuzzy
+msgid "Open in Window"
+msgstr "_Відкрити посилання у веб-переглядачі"
 
 msgid "OpenGL accelerated"
 msgstr "Прискорення OpenGL"
@@ -4017,10 +4046,12 @@ msgstr "Запит форми пошуку на сервері"
 msgid "Required"
 msgstr "Потрібно"
 
+#, fuzzy
 msgid ""
 "Requires:\n"
 "org.freedesktop.ScreenSaver or\n"
 "org.gnome.Mutter.IdleMonitor or\n"
+"pywayland (Wayland) or\n"
 "libxss"
 msgstr ""
 "Потребує:\n"
@@ -4048,6 +4079,14 @@ msgstr "Скинути розмір шрифту"
 
 msgid "Reset Hints"
 msgstr "Скинути підказки"
+
+#, fuzzy
+msgid "Reset Search"
+msgstr "Новий пошук"
+
+#, fuzzy
+msgid "Reset Search?"
+msgstr "Новий пошук"
 
 msgid "Reset all chats to the current default value"
 msgstr "Скинути всі чати до поточного значення за замовчуванням"
@@ -4197,9 +4236,6 @@ msgstr "Учасники пошуку…"
 
 msgid "Search Result"
 msgstr "Результат пошуку"
-
-msgid "Search all Chats"
-msgstr "Шукати в усіх чатах"
 
 #, fuzzy
 msgid "Search all messages"
@@ -5062,6 +5098,9 @@ msgstr ""
 "використовувати OMEMO в цьому чаті, він має бути неанонімним і призначеним "
 "лише для учасників."
 
+msgid "This clears the search query, filters, and results."
+msgstr ""
+
 msgid "This contact does not share their status with you"
 msgstr "Цей контакт не ділиться з вами своїм статусом"
 
@@ -5157,6 +5196,11 @@ msgstr ""
 "розшифроване."
 
 msgid ""
+"This name is sent to the server as human readable name for this device. It "
+"may be utilized as part of device administration procedures."
+msgstr ""
+
+msgid ""
 "This participant will be removed and will be prevented from joining the chat "
 "again. You can specify a reason (optional)."
 msgstr ""
@@ -5219,9 +5263,6 @@ msgstr "Три місяці"
 
 msgid "Time Until Away"
 msgstr "Час до від'їзду"
-
-msgid "Time Until Not Available"
-msgstr "Час до недоступності"
 
 msgid "Time Zone"
 msgstr "Часовий пояс"
@@ -6070,6 +6111,10 @@ msgstr "Повідомити про спам"
 msgid "_Request"
 msgstr "Запит"
 
+#, fuzzy
+msgid "_Reset"
+msgstr "Перезавантаження"
+
 msgid "_Reset Value"
 msgstr "_Скинути значення"
 
@@ -6660,6 +6705,9 @@ msgstr "...або киньте сюди."
 #~ msgid "Auto Extended Away Settings"
 #~ msgstr "Не буде довго"
 
+#~ msgid "Auto Not Available"
+#~ msgstr "Автоматично недоступно"
+
 #~ msgid "Autojoin"
 #~ msgstr "Автоматичне приєднання"
 
@@ -6696,6 +6744,10 @@ msgstr "...або киньте сюди."
 
 #~ msgid "Ch_ange Subject"
 #~ msgstr "З_мінити тему"
+
+#~ msgid ""
+#~ "Change your status to \"Not Available\" after a certain amount of time"
+#~ msgstr "Змініть свій статус на \"Не доступний\" через певний проміжок часу"
 
 #, fuzzy
 #~ msgid "Chat List"
@@ -6833,6 +6885,10 @@ msgstr "...або киньте сюди."
 
 #~ msgid "Copy info to clipboard"
 #~ msgstr "Копіювати інформацію до буфера обміну"
+
+#, fuzzy
+#~ msgid "Correct Message"
+#~ msgstr "Прямі повідомлення"
 
 #, fuzzy
 #~ msgid "Correct the last message"
@@ -7291,10 +7347,6 @@ msgstr "...або киньте сюди."
 #~ msgstr "Стан"
 
 #, fuzzy
-#~ msgid "Open Link in Browser"
-#~ msgstr "_Відкрити посилання у веб-переглядачі"
-
-#, fuzzy
 #~ msgid "Open Path"
 #~ msgstr "OpenPGP: "
 
@@ -7477,6 +7529,9 @@ msgstr "...або киньте сюди."
 #, fuzzy
 #~ msgid "Save as…"
 #~ msgstr "Зберегти _як"
+
+#~ msgid "Search all Chats"
+#~ msgstr "Шукати в усіх чатах"
 
 #, fuzzy
 #~ msgid "Select File…"
@@ -7697,6 +7752,9 @@ msgstr "...або киньте сюди."
 #~ "Це повідомлення було зашифровано за допомогою OpenPGP для XMPP і не може "
 #~ "бути розшифроване. Ви можете встановити плагін OpenPGP для обробки таких "
 #~ "повідомлень."
+
+#~ msgid "Time Until Not Available"
+#~ msgstr "Час до недоступності"
 
 #, fuzzy
 #~ msgid "Toggle Menu Bar"

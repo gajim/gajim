@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:49+0000\n"
+"POT-Creation-Date: 2026-12-31 14:12+0000\n"
 "PO-Revision-Date: 2009-10-31 20:49+0100\n"
 "Last-Translator: Adrian C. <anrxc@sysphere.org>\n"
 "Language-Team: Croatian\n"
@@ -728,6 +728,10 @@ msgid "All Chats"
 msgstr "Svi statusi"
 
 #, fuzzy
+msgid "All Contacts"
+msgstr "Kontakti"
+
+#, fuzzy
 msgid "All Messages"
 msgstr "Poruka"
 
@@ -942,9 +946,8 @@ msgstr "_Odobri"
 msgid "Auto Away"
 msgstr "Odsutan"
 
-#, fuzzy
-msgid "Auto Not Available"
-msgstr "Nedostupan"
+msgid "Auto DND"
+msgstr ""
 
 msgid "Autodetect"
 msgstr ""
@@ -991,6 +994,9 @@ msgstr "Odsutan"
 #, fuzzy
 msgid "Back"
 msgstr "Vraćam se ubrzo"
+
+msgid "Back to Main Window"
+msgstr ""
 
 msgid "Backup Error"
 msgstr ""
@@ -1221,9 +1227,6 @@ msgstr "Promijeni nadimak (Ctrl+N)"
 msgid "Change your status to \"Away\" after a certain amount of time"
 msgstr ""
 
-msgid "Change your status to \"Not Available\" after a certain amount of time"
-msgstr ""
-
 #, fuzzy, python-format
 msgid "Changed by %s"
 msgstr "Promijeni _Nadimak..."
@@ -1352,6 +1355,10 @@ msgstr ""
 #, fuzzy
 msgid "Click on contacts you would like to invite to this group chat."
 msgstr "%(nick)s je izbačen iz sobe (%(reason)s)"
+
+#, fuzzy
+msgid "Click to enlarge"
+msgstr "Kliknite za postavljanje avatara"
 
 #, fuzzy
 msgid "Click to view location"
@@ -1579,6 +1586,10 @@ msgid "Conversations are stored on the server"
 msgstr "Sesija NEĆE biti sačuvana"
 
 #, fuzzy
+msgid "Copied to clipboard"
+msgstr "_Kopiraj Lokaciju Linka"
+
+#, fuzzy
 msgid "Copy"
 msgstr "JID Sobe"
 
@@ -1624,10 +1635,6 @@ msgstr "_Kopiraj Lokaciju Linka"
 #, fuzzy
 msgid "Copy to clipboard"
 msgstr "_Kopiraj Lokaciju Linka"
-
-#, fuzzy
-msgid "Correct Message"
-msgstr "Predefinirana Poruka"
 
 #, fuzzy
 msgid "Could Not Save File"
@@ -1856,6 +1863,10 @@ msgid "Device \"%s\""
 msgstr ""
 
 #, fuzzy
+msgid "Device Name"
+msgstr "Poslužitelj"
+
+#, fuzzy
 msgid "Devices"
 msgstr "Poslužitelj"
 
@@ -2012,6 +2023,10 @@ msgstr "Å alje datoteku kontaktu"
 #, fuzzy
 msgid "Edit"
 msgstr "_Uredi"
+
+#, fuzzy
+msgid "Edit Last Message"
+msgstr "Statusna Poruka"
 
 msgid "Edit Shortcut"
 msgstr ""
@@ -2429,6 +2444,9 @@ msgstr "Pretraga"
 #, fuzzy, python-format
 msgid "Folder: %s"
 msgstr "Datoteka: %s"
+
+msgid "Follow the \"Do Not Disturb\" mode of the system"
+msgstr ""
 
 msgid "For example: \"Julia is now online\""
 msgstr ""
@@ -3204,6 +3222,11 @@ msgstr ""
 msgid "Maximum file size for preview downloads"
 msgstr ""
 
+msgid ""
+"Maximum width of chats and search results in pixels. Set to 0 to disable the "
+"width limit."
+msgstr ""
+
 #, fuzzy
 msgid "Me"
 msgstr "Podmukao"
@@ -3718,6 +3741,10 @@ msgstr "Otvori kao _Poveznicu"
 #, fuzzy
 msgid "Open folder"
 msgstr "_Otvaranje Mape Sadržaja"
+
+#, fuzzy
+msgid "Open in Window"
+msgstr "_Otvori Link u Pregledniku"
 
 msgid "OpenGL accelerated"
 msgstr ""
@@ -4518,6 +4545,7 @@ msgid ""
 "Requires:\n"
 "org.freedesktop.ScreenSaver or\n"
 "org.gnome.Mutter.IdleMonitor or\n"
+"pywayland (Wayland) or\n"
 "libxss"
 msgstr ""
 
@@ -4548,6 +4576,14 @@ msgstr "_Korisničko ime:"
 #, fuzzy
 msgid "Reset Hints"
 msgstr "Poruka Poslana"
+
+#, fuzzy
+msgid "Reset Search"
+msgstr "Pretraga"
+
+#, fuzzy
+msgid "Reset Search?"
+msgstr "Pretraga"
 
 msgid "Reset all chats to the current default value"
 msgstr ""
@@ -4725,10 +4761,6 @@ msgstr "Sudionici"
 #, fuzzy
 msgid "Search Result"
 msgstr "Pretraga"
-
-#, fuzzy
-msgid "Search all Chats"
-msgstr "_Pretraži Bazu Podataka"
 
 #, fuzzy
 msgid "Search all messages"
@@ -5699,6 +5731,9 @@ msgid ""
 "use {encryption} in this chat, it should be non-anonymous and members-only."
 msgstr ""
 
+msgid "This clears the search query, filters, and results."
+msgstr ""
+
 msgid "This contact does not share their status with you"
 msgstr ""
 
@@ -5786,6 +5821,11 @@ msgid ""
 msgstr ""
 
 msgid ""
+"This name is sent to the server as human readable name for this device. It "
+"may be utilized as part of device administration procedures."
+msgstr ""
+
+msgid ""
 "This participant will be removed and will be prevented from joining the chat "
 "again. You can specify a reason (optional)."
 msgstr ""
@@ -5851,10 +5891,6 @@ msgstr ""
 
 msgid "Time Until Away"
 msgstr ""
-
-#, fuzzy
-msgid "Time Until Not Available"
-msgstr "Nedostupan"
 
 #, fuzzy
 msgid "Time Zone"
@@ -6801,6 +6837,10 @@ msgid "_Request"
 msgstr "_Glas"
 
 #, fuzzy
+msgid "_Reset"
+msgstr "_Prisutnost"
+
+#, fuzzy
 msgid "_Reset Value"
 msgstr "_Vrati predefinirane boje"
 
@@ -7373,6 +7413,10 @@ msgstr ""
 #~ msgstr "Produženo odsustvo"
 
 #, fuzzy
+#~ msgid "Auto Not Available"
+#~ msgstr "Nedostupan"
+
+#, fuzzy
 #~ msgid "Autojoin"
 #~ msgstr "Automatsko spajanje"
 
@@ -7534,6 +7578,10 @@ msgstr ""
 #, fuzzy
 #~ msgid "Copy info to clipboard"
 #~ msgstr "_Kopiraj Lokaciju Linka"
+
+#, fuzzy
+#~ msgid "Correct Message"
+#~ msgstr "Predefinirana Poruka"
 
 #, fuzzy
 #~ msgid "Correct the last message"
@@ -7906,10 +7954,6 @@ msgstr ""
 #~ msgstr "Status"
 
 #, fuzzy
-#~ msgid "Open Link in Browser"
-#~ msgstr "_Otvori Link u Pregledniku"
-
-#, fuzzy
 #~ msgid "Open Path"
 #~ msgstr "OpenGPG"
 
@@ -8060,6 +8104,10 @@ msgstr ""
 #, fuzzy
 #~ msgid "Save as…"
 #~ msgstr "Imam "
+
+#, fuzzy
+#~ msgid "Search all Chats"
+#~ msgstr "_Pretraži Bazu Podataka"
 
 #, fuzzy
 #~ msgid "Select File…"
@@ -8240,6 +8288,10 @@ msgstr ""
 #, fuzzy
 #~ msgid "This is your XMPP address"
 #~ msgstr "_Kopiraj JID/Email Adresu"
+
+#, fuzzy
+#~ msgid "Time Until Not Available"
+#~ msgstr "Nedostupan"
 
 #, fuzzy
 #~ msgid "Toggle Menu Bar"

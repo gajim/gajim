@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:49+0000\n"
+"POT-Creation-Date: 2026-12-31 14:12+0000\n"
 "PO-Revision-Date: 2026-05-07 15:20+0000\n"
 "Last-Translator: Aozora Mei <ineudorfl@gmail.com>\n"
 "Language-Team: Czech <https://translate.gajim.org/projects/gajim/master/cs/"
@@ -658,6 +658,10 @@ msgstr "Všechny stavy konverzace"
 msgid "All Chats"
 msgstr "Všechny konverzace"
 
+#, fuzzy
+msgid "All Contacts"
+msgstr "Kontakty"
+
 msgid "All Messages"
 msgstr "Všechny zprávy"
 
@@ -849,8 +853,8 @@ msgstr "Autoři"
 msgid "Auto Away"
 msgstr "Automaticky pryč"
 
-msgid "Auto Not Available"
-msgstr "Automaticky nedostupný"
+msgid "Auto DND"
+msgstr ""
 
 msgid "Autodetect"
 msgstr "Auto detekce"
@@ -889,6 +893,10 @@ msgstr "Pryč"
 
 msgid "Back"
 msgstr "Zpět"
+
+#, fuzzy
+msgid "Back to Main Window"
+msgstr "Chování okna aplikace"
 
 msgid "Backup Error"
 msgstr ""
@@ -1096,9 +1104,6 @@ msgstr "Změnit profilový obrázek"
 msgid "Change your status to \"Away\" after a certain amount of time"
 msgstr "Po určité době změnit status na \"Pryč\""
 
-msgid "Change your status to \"Not Available\" after a certain amount of time"
-msgstr "Po určité době změnit status na \"Není k dispozici\""
-
 #, python-format
 msgid "Changed by %s"
 msgstr "Změněno %s"
@@ -1215,6 +1220,10 @@ msgstr ""
 msgid "Click on contacts you would like to invite to this group chat."
 msgstr ""
 "Klikněte na kontakty, které byste chtěli pozvat do této skupinové konverzace."
+
+#, fuzzy
+msgid "Click to enlarge"
+msgstr "Kliknutím zobrazte lokaci"
 
 msgid "Click to view location"
 msgstr "Kliknutím zobrazte lokaci"
@@ -1418,6 +1427,10 @@ msgstr "Konverzace nejsou uloženy na serveru"
 msgid "Conversations are stored on the server"
 msgstr "Konverzace jsou uloženy na serveru"
 
+#, fuzzy
+msgid "Copied to clipboard"
+msgstr "Kopírovat do schránky"
+
 msgid "Copy"
 msgstr "Kopírovat"
 
@@ -1455,9 +1468,6 @@ msgstr "Kopírovat do schránky"
 
 msgid "Copy to clipboard"
 msgstr "Kopírovat do schránky"
-
-msgid "Correct Message"
-msgstr "Opravit zprávu"
 
 msgid "Could Not Save File"
 msgstr "Soubor nemohl být uložen"
@@ -1650,6 +1660,10 @@ msgstr "Detaily o certifikátu použitého pro toto spojení"
 msgid "Device \"%s\""
 msgstr "Zařízení \"%s\""
 
+#, fuzzy
+msgid "Device Name"
+msgstr "Zařízení"
+
 msgid "Devices"
 msgstr "Zařízení"
 
@@ -1794,6 +1808,10 @@ msgstr "Sem přetáhněte soubory"
 
 msgid "Edit"
 msgstr "Upravit"
+
+#, fuzzy
+msgid "Edit Last Message"
+msgstr "Text stavu"
 
 msgid "Edit Shortcut"
 msgstr "Upravit zkratky"
@@ -2162,6 +2180,9 @@ msgstr "Aktivovat hledání"
 #, python-format
 msgid "Folder: %s"
 msgstr "Adresář: %s"
+
+msgid "Follow the \"Do Not Disturb\" mode of the system"
+msgstr ""
 
 msgid "For example: \"Julia is now online\""
 msgstr "Například: \"Julie je nyní online\""
@@ -2851,6 +2872,11 @@ msgstr "Označit jako přečtené"
 msgid "Maximum file size for preview downloads"
 msgstr "Maximální velikost souboru pro stažení náhledu"
 
+msgid ""
+"Maximum width of chats and search results in pixels. Set to 0 to disable the "
+"width limit."
+msgstr ""
+
 msgid "Me"
 msgstr "Já"
 
@@ -3305,6 +3331,10 @@ msgstr "Otevřít jako _Odkaz"
 
 msgid "Open folder"
 msgstr "Otevřít složku"
+
+#, fuzzy
+msgid "Open in Window"
+msgstr "Otevřít odkaz v prohlížeči"
 
 msgid "OpenGL accelerated"
 msgstr "Akcelerováno pomocí OpenGL"
@@ -4003,10 +4033,12 @@ msgstr "Žádám o registrační formulář ze serveru"
 msgid "Required"
 msgstr "Vyžadováno"
 
+#, fuzzy
 msgid ""
 "Requires:\n"
 "org.freedesktop.ScreenSaver or\n"
 "org.gnome.Mutter.IdleMonitor or\n"
+"pywayland (Wayland) or\n"
 "libxss"
 msgstr ""
 "Vyžaduje:\n"
@@ -4034,6 +4066,14 @@ msgstr "Resetovat velikost fontu"
 
 msgid "Reset Hints"
 msgstr "Resetovat rady"
+
+#, fuzzy
+msgid "Reset Search"
+msgstr "Hledat"
+
+#, fuzzy
+msgid "Reset Search?"
+msgstr "Hledat"
 
 msgid "Reset all chats to the current default value"
 msgstr "Resetovat všechny konverzace na aktuální výchozí hodnoty"
@@ -4183,9 +4223,6 @@ msgstr "Hledat v účastnících…"
 
 msgid "Search Result"
 msgstr "Výsledky hledání"
-
-msgid "Search all Chats"
-msgstr "Hledat ve všech konverzacích"
 
 #, fuzzy
 msgid "Search all messages"
@@ -5035,6 +5072,9 @@ msgstr ""
 "Konfigurace této konverzace není vhodná pro šifrování OMEMO. Pro použití "
 "OMEMO v této konverzaci by neměla být anonymní a pouze pro členy."
 
+msgid "This clears the search query, filters, and results."
+msgstr ""
+
 msgid "This contact does not share their status with you"
 msgstr "Tento kontakt s vámi nesdílí jeho status"
 
@@ -5123,6 +5163,11 @@ msgid ""
 msgstr "Tato zpráva byla zašifrována pomocí OTR a nebylo možné ji dešifrovat."
 
 msgid ""
+"This name is sent to the server as human readable name for this device. It "
+"may be utilized as part of device administration procedures."
+msgstr ""
+
+msgid ""
 "This participant will be removed and will be prevented from joining the chat "
 "again. You can specify a reason (optional)."
 msgstr ""
@@ -5185,9 +5230,6 @@ msgstr "Tři měsíce"
 
 msgid "Time Until Away"
 msgstr "Čas do odchodu"
-
-msgid "Time Until Not Available"
-msgstr "Doba do nedostupnosti"
 
 msgid "Time Zone"
 msgstr "Časové pásmo"
@@ -6024,6 +6066,10 @@ msgstr "Nahlásit spam"
 msgid "_Request"
 msgstr "Zažádat (_R)"
 
+#, fuzzy
+msgid "_Reset"
+msgstr "Resetovat"
+
 msgid "_Reset Value"
 msgstr "Obnovit výchozí hodnotu"
 
@@ -6636,6 +6682,9 @@ msgstr "...nebo přetáhněte sem"
 #~ msgid "Auto Extended Away Settings"
 #~ msgstr "Nastavení pro stav dlouhodobě pryč"
 
+#~ msgid "Auto Not Available"
+#~ msgstr "Automaticky nedostupný"
+
 #~ msgid "Autojoin"
 #~ msgstr "Automaticky vstoupit"
 
@@ -6671,6 +6720,10 @@ msgstr "...nebo přetáhněte sem"
 
 #~ msgid "Ch_ange Subject"
 #~ msgstr "Změnit"
+
+#~ msgid ""
+#~ "Change your status to \"Not Available\" after a certain amount of time"
+#~ msgstr "Po určité době změnit status na \"Není k dispozici\""
 
 #~ msgid "Chat List"
 #~ msgstr "Seznam konverzací"
@@ -6807,6 +6860,9 @@ msgstr "...nebo přetáhněte sem"
 
 #~ msgid "Copy info to clipboard"
 #~ msgstr "Kopírovat informace do schránky"
+
+#~ msgid "Correct Message"
+#~ msgstr "Opravit zprávu"
 
 #~ msgid "Correct the last message"
 #~ msgstr "Opravit poslední zprávu"
@@ -7306,9 +7362,6 @@ msgstr "...nebo přetáhněte sem"
 #~ msgid "Online Status"
 #~ msgstr "Stav"
 
-#~ msgid "Open Link in Browser"
-#~ msgstr "Otevřít odkaz v prohlížeči"
-
 #~ msgid "Open Path"
 #~ msgstr "Otevřít cestu k souboru"
 
@@ -7501,6 +7554,9 @@ msgstr "...nebo přetáhněte sem"
 
 #~ msgid "Save as…"
 #~ msgstr "Uložit jako…"
+
+#~ msgid "Search all Chats"
+#~ msgstr "Hledat ve všech konverzacích"
 
 #~ msgid "Select File…"
 #~ msgstr "Vybrat soubor…"
@@ -7741,6 +7797,9 @@ msgstr "...nebo přetáhněte sem"
 #~ "Tato zpráva byla zašifrována pomocí OpenPGP pro XMPP a nelze ji "
 #~ "dešifrovat. Pro zpracování těchto zpráv můžete nainstalovat zásuvný modul "
 #~ "OpenPGP."
+
+#~ msgid "Time Until Not Available"
+#~ msgstr "Doba do nedostupnosti"
 
 #, fuzzy
 #~ msgid "Toggle Menu Bar"

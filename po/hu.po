@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:49+0000\n"
-"PO-Revision-Date: 2026-12-03 05:20+0000\n"
+"POT-Creation-Date: 2026-12-31 14:12+0000\n"
+"PO-Revision-Date: 2026-12-31 19:20+0000\n"
 "Last-Translator: cr04ch <cr04ch@disroot.org>\n"
 "Language-Team: Hungarian <https://translate.gajim.org/projects/gajim/master/"
 "hu/>\n"
@@ -643,6 +643,9 @@ msgstr "Minden értesítés"
 msgid "All Chats"
 msgstr "Minden beszélgetés"
 
+msgid "All Contacts"
+msgstr "Minden ismerős"
+
 msgid "All Messages"
 msgstr "Minden üzenet"
 
@@ -832,8 +835,8 @@ msgstr "Készítők"
 msgid "Auto Away"
 msgstr "Automatikus távollét"
 
-msgid "Auto Not Available"
-msgstr "Automatikus tartós távollét"
+msgid "Auto DND"
+msgstr "Automatikus „Ne zavarjanak”"
 
 msgid "Autodetect"
 msgstr "Automatikus érzékelés"
@@ -872,6 +875,9 @@ msgstr "Távol"
 
 msgid "Back"
 msgstr "Vissza"
+
+msgid "Back to Main Window"
+msgstr "Vissza a főablakba"
 
 msgid "Backup Error"
 msgstr "Mentési hiba"
@@ -1074,11 +1080,6 @@ msgstr "Profilkép cseréje"
 msgid "Change your status to \"Away\" after a certain amount of time"
 msgstr "Bizonyos idejű tétlenség után a jelenléti állapot „távol”-ra állítása"
 
-msgid "Change your status to \"Not Available\" after a certain amount of time"
-msgstr ""
-"Bizonyos idejű tétlenség után a jelenléti állapot „tartósan távol”-ra "
-"állítása"
-
 #, python-format
 msgid "Changed by %s"
 msgstr "%s által módosítva"
@@ -1194,6 +1195,9 @@ msgid "Click on contacts you would like to invite to this group chat."
 msgstr ""
 "Névjegyeik kiválasztásával egy ebbe a társalgóba szóló meghívó küldhető az "
 "érintetteknek."
+
+msgid "Click to enlarge"
+msgstr "Nagyítás kattintással"
 
 msgid "Click to view location"
 msgstr "Kattintás a hely megtekintéséhez"
@@ -1396,6 +1400,9 @@ msgstr "A beszélgetéseket a kiszolgáló nem tárolja"
 msgid "Conversations are stored on the server"
 msgstr "A beszélgetéseket a kiszolgáló tárolja"
 
+msgid "Copied to clipboard"
+msgstr "Vágólapra másolva"
+
 msgid "Copy"
 msgstr "Másolás"
 
@@ -1432,9 +1439,6 @@ msgstr "Másolás a vágólapra"
 
 msgid "Copy to clipboard"
 msgstr "Másolás a vágólapra"
-
-msgid "Correct Message"
-msgstr "Üzenet helyesbítése"
 
 msgid "Could Not Save File"
 msgstr "Sikertelen mentés"
@@ -1623,6 +1627,9 @@ msgstr "A kapcsolat tanúsítványának tulajdonságai"
 msgid "Device \"%s\""
 msgstr "Eszköz: „%s”"
 
+msgid "Device Name"
+msgstr "Eszköznév"
+
 msgid "Devices"
 msgstr "Eszközök"
 
@@ -1765,6 +1772,9 @@ msgstr "Ide ejthetők a fájlok"
 
 msgid "Edit"
 msgstr "Szerkesztés"
+
+msgid "Edit Last Message"
+msgstr "Az utolsó üzenet helyesbítése"
 
 msgid "Edit Shortcut"
 msgstr "Billentyűparancsok szerkesztése"
@@ -2128,6 +2138,9 @@ msgstr "A keresőmező fókuszba helyezése"
 #, python-format
 msgid "Folder: %s"
 msgstr "Mappa: %s"
+
+msgid "Follow the \"Do Not Disturb\" mode of the system"
+msgstr "„Ne zavarjanak”-állapot a rendszer beállításai alapján"
 
 msgid "For example: \"Julia is now online\""
 msgstr "Pédául: „Júlia mostantól elérhető”"
@@ -2812,6 +2825,13 @@ msgstr "Megjelölés olvasottként"
 msgid "Maximum file size for preview downloads"
 msgstr "Letöltési méretkorlát az előnézet létrehozásakor"
 
+msgid ""
+"Maximum width of chats and search results in pixels. Set to 0 to disable the "
+"width limit."
+msgstr ""
+"A beszélgetések és keresési találatok maximális szélessége pixelben. 0 "
+"esetén nincs limit."
+
 msgid "Me"
 msgstr "Én"
 
@@ -3259,6 +3279,9 @@ msgstr "Megnyitás _hivatkozásként"
 
 msgid "Open folder"
 msgstr "Mappa megnyitása"
+
+msgid "Open in Window"
+msgstr "Megnyitás ablakban"
 
 msgid "OpenGL accelerated"
 msgstr "OpenGL gyorsítással"
@@ -3952,11 +3975,13 @@ msgid ""
 "Requires:\n"
 "org.freedesktop.ScreenSaver or\n"
 "org.gnome.Mutter.IdleMonitor or\n"
+"pywayland (Wayland) or\n"
 "libxss"
 msgstr ""
 "Követelmény:\n"
 "org.freedesktop.ScreenSaver vagy\n"
 "org.gnome.Mutter.IdleMonitor vagy\n"
+"pywayland (Wayland) vagy\n"
 "libxss"
 
 msgid "Requires: gnome-keyring or kwallet"
@@ -3979,6 +4004,12 @@ msgstr "A betűméret visszaállítása"
 
 msgid "Reset Hints"
 msgstr "Javaslatok alaphelyzetbe"
+
+msgid "Reset Search"
+msgstr "Alaphelyzet"
+
+msgid "Reset Search?"
+msgstr "A keresés alaphelyzetbe állítása"
 
 msgid "Reset all chats to the current default value"
 msgstr "A jelenlegi alapértelmezések beállítása minden beszélgetésre"
@@ -4128,9 +4159,6 @@ msgstr "Résztvevők keresése…"
 
 msgid "Search Result"
 msgstr "Találatok"
-
-msgid "Search all Chats"
-msgstr "Keresés az összes beszélgetésben"
 
 msgid "Search all messages"
 msgstr "Minden üzenet keresése"
@@ -4973,6 +5001,9 @@ msgstr ""
 "használatát. {encryption} titkosításra a nem névtelen és csak tagok által "
 "látogatható társalgókban van mód."
 
+msgid "This clears the search query, filters, and results."
+msgstr "A keresőkifejezés, a szűrők és a találatok törölve lesznek."
+
 msgid "This contact does not share their status with you"
 msgstr "Az ismerős nem osztja meg a jelenléti állapotát"
 
@@ -5059,6 +5090,13 @@ msgid ""
 msgstr "Az üzenet OpenPGP-vel van titkosítva, és nem lehet visszafejteni."
 
 msgid ""
+"This name is sent to the server as human readable name for this device. It "
+"may be utilized as part of device administration procedures."
+msgstr ""
+"Ennek az eszköznek a kiszolgálóra továbbított szöveges neve. Ez a név "
+"segítheti az egyes eszközök kezelését."
+
+msgid ""
 "This participant will be removed and will be prevented from joining the chat "
 "again. You can specify a reason (optional)."
 msgstr ""
@@ -5124,9 +5162,6 @@ msgstr "Három hónap"
 
 msgid "Time Until Away"
 msgstr "Távollét időküszöbe"
-
-msgid "Time Until Not Available"
-msgstr "Tartós távollét időküszöbe"
 
 msgid "Time Zone"
 msgstr "Időzóna"
@@ -5968,6 +6003,9 @@ msgstr "_Spam jelentése"
 msgid "_Request"
 msgstr "_Kérelem"
 
+msgid "_Reset"
+msgstr "_Alaphelyzet"
+
 msgid "_Reset Value"
 msgstr "_Alaphelyzetbe"
 
@@ -6569,6 +6607,9 @@ msgstr "…vagy ide is ejthető egy kép"
 #~ msgid "Auto Extended Away Settings"
 #~ msgstr "Automatikus tartós távollét beállításai"
 
+#~ msgid "Auto Not Available"
+#~ msgstr "Automatikus tartós távollét"
+
 #~ msgid "Autojoin"
 #~ msgstr "Automatikus csatlakozás"
 
@@ -6605,6 +6646,12 @@ msgstr "…vagy ide is ejthető egy kép"
 
 #~ msgid "Ch_ange Subject"
 #~ msgstr "Tém_aváltás"
+
+#~ msgid ""
+#~ "Change your status to \"Not Available\" after a certain amount of time"
+#~ msgstr ""
+#~ "Bizonyos idejű tétlenség után a jelenléti állapot „tartósan távol”-ra "
+#~ "állítása"
 
 #~ msgid "Chat List"
 #~ msgstr "Beszélgetések"
@@ -6746,6 +6793,9 @@ msgstr "…vagy ide is ejthető egy kép"
 
 #~ msgid "Copy info to clipboard"
 #~ msgstr "Másolás a vágólapra"
+
+#~ msgid "Correct Message"
+#~ msgstr "Üzenet helyesbítése"
 
 #~ msgid "Correct the last message"
 #~ msgstr "A legutóbbi üzenet helyesbítése"
@@ -7266,9 +7316,6 @@ msgstr "…vagy ide is ejthető egy kép"
 #~ msgid "Online Status"
 #~ msgstr "Jelenléti állapot"
 
-#~ msgid "Open Link in Browser"
-#~ msgstr "Hivatkozás megnyitása böngészőben"
-
 #~ msgid "Open Path"
 #~ msgstr "Elérési út megnyitása"
 
@@ -7457,6 +7504,9 @@ msgstr "…vagy ide is ejthető egy kép"
 
 #~ msgid "Save as…"
 #~ msgstr "Mentés másként…"
+
+#~ msgid "Search all Chats"
+#~ msgstr "Keresés az összes beszélgetésben"
 
 #~ msgid "Search your conversation"
 #~ msgstr "Beszélgetés keresése"
@@ -7698,6 +7748,9 @@ msgstr "…vagy ide is ejthető egy kép"
 #~ msgstr ""
 #~ "Az üzenet az XMPP OpenPGP titkosításával van kódolva, és nem lehet "
 #~ "visszafejteni. Az ilyen üzenetekhez telepíteni kell a PGP bővítményt."
+
+#~ msgid "Time Until Not Available"
+#~ msgstr "Tartós távollét időküszöbe"
 
 #~ msgid "Toggle Menu Bar"
 #~ msgstr "A menüsáv mutatása/elrejtése"

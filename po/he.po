@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:49+0000\n"
+"POT-Creation-Date: 2026-12-31 14:12+0000\n"
 "PO-Revision-Date: 2026-11-19 18:20+0000\n"
 "Last-Translator: Shnur <sh@shnur.co.il>\n"
 "Language-Team: Hebrew <https://translate.gajim.org/projects/gajim/master/he/"
@@ -667,6 +667,10 @@ msgstr "כל מצבי השיחה"
 msgid "All Chats"
 msgstr "כל השיחות"
 
+#, fuzzy
+msgid "All Contacts"
+msgstr "אנשי קשר"
+
 msgid "All Messages"
 msgstr "כל ההודעות"
 
@@ -862,8 +866,8 @@ msgstr "יוצרים"
 msgid "Auto Away"
 msgstr "מעבר אוטומטי למצב נעדר"
 
-msgid "Auto Not Available"
-msgstr "מעבר אוטומטי למצב לא זמין"
+msgid "Auto DND"
+msgstr ""
 
 msgid "Autodetect"
 msgstr "איתור אוטומטי"
@@ -903,6 +907,10 @@ msgstr "נעדר"
 
 msgid "Back"
 msgstr "חזרה"
+
+#, fuzzy
+msgid "Back to Main Window"
+msgstr "התנהגות חלון היישום"
 
 msgid "Backup Error"
 msgstr "שגיאת גיבוי"
@@ -1107,9 +1115,6 @@ msgstr "שנה את תמונת הפרופיל שלך"
 msgid "Change your status to \"Away\" after a certain amount of time"
 msgstr "שנה את מצבך ל\"נעדר\" לאחר פרק זמן מסוים"
 
-msgid "Change your status to \"Not Available\" after a certain amount of time"
-msgstr "שנה את מצבך ל\"לא זמין\" לאחר פרק זמן מסוים"
-
 #, python-format
 msgid "Changed by %s"
 msgstr "שונה בידי %s"
@@ -1223,6 +1228,10 @@ msgstr "לחץ על סמל Gajim ב־Dock כדי להחזיר את החלון."
 # in or to?
 msgid "Click on contacts you would like to invite to this group chat."
 msgstr "לחץ על אנשי הקשר שברצונך להזמין לשיחה הקבוצתית הזו."
+
+#, fuzzy
+msgid "Click to enlarge"
+msgstr "לחץ להצגת המיקום"
 
 msgid "Click to view location"
 msgstr "לחץ להצגת המיקום"
@@ -1427,6 +1436,10 @@ msgstr "השיחות אינן נשמרות בשרת"
 msgid "Conversations are stored on the server"
 msgstr "השיחות נשמרות בשרת"
 
+#, fuzzy
+msgid "Copied to clipboard"
+msgstr "העתק ללוח"
+
 msgid "Copy"
 msgstr "העתק"
 
@@ -1465,9 +1478,6 @@ msgstr "העתק ללוח"
 
 msgid "Copy to clipboard"
 msgstr "העתק ללוח"
-
-msgid "Correct Message"
-msgstr "תקן הודעה"
 
 msgid "Could Not Save File"
 msgstr "לא ניתן לשמור את הקובץ"
@@ -1658,6 +1668,10 @@ msgstr "פרטי התעודה המשמשת חיבור זה"
 msgid "Device \"%s\""
 msgstr "מכשיר \"%s\""
 
+#, fuzzy
+msgid "Device Name"
+msgstr "מכשירים"
+
 msgid "Devices"
 msgstr "מכשירים"
 
@@ -1800,6 +1814,10 @@ msgstr "גרור קבצים לכאן"
 
 msgid "Edit"
 msgstr "ערוך"
+
+#, fuzzy
+msgid "Edit Last Message"
+msgstr "הודעת מצב"
 
 msgid "Edit Shortcut"
 msgstr "ערוך קיצור דרך"
@@ -2172,6 +2190,9 @@ msgstr "העבר מיקוד לחיפוש"
 #, python-format
 msgid "Folder: %s"
 msgstr "תיקייה: %s"
+
+msgid "Follow the \"Do Not Disturb\" mode of the system"
+msgstr ""
 
 msgid "For example: \"Julia is now online\""
 msgstr "לדוגמה: \"יוליה מחוברת כעת\""
@@ -2861,6 +2882,11 @@ msgstr "סמן כנקרא"
 msgid "Maximum file size for preview downloads"
 msgstr "גודל קובץ מרבי להורדת תצוגות מקדימות"
 
+msgid ""
+"Maximum width of chats and search results in pixels. Set to 0 to disable the "
+"width limit."
+msgstr ""
+
 msgid "Me"
 msgstr "אני"
 
@@ -3309,6 +3335,10 @@ msgstr "פתח בתור _קישור"
 
 msgid "Open folder"
 msgstr "פתח תיקייה"
+
+#, fuzzy
+msgid "Open in Window"
+msgstr "_פתח קישור בתוך דפדפן"
 
 msgid "OpenGL accelerated"
 msgstr "מואץ באמצעות OpenGL"
@@ -4005,10 +4035,12 @@ msgstr "מבקש טופס חיפוש מהשרת"
 msgid "Required"
 msgstr "נדרש"
 
+#, fuzzy
 msgid ""
 "Requires:\n"
 "org.freedesktop.ScreenSaver or\n"
 "org.gnome.Mutter.IdleMonitor or\n"
+"pywayland (Wayland) or\n"
 "libxss"
 msgstr ""
 "נדרש:\n"
@@ -4036,6 +4068,14 @@ msgstr "אפס גודל גופן"
 
 msgid "Reset Hints"
 msgstr "אפס רמזים"
+
+#, fuzzy
+msgid "Reset Search"
+msgstr "חיפוש חדש"
+
+#, fuzzy
+msgid "Reset Search?"
+msgstr "חיפוש חדש"
 
 msgid "Reset all chats to the current default value"
 msgstr "אפס את כל השיחות לערך ברירת המחדל הנוכחי"
@@ -4192,9 +4232,6 @@ msgstr "חפש משתתפים…"
 
 msgid "Search Result"
 msgstr "תוצאת חיפוש"
-
-msgid "Search all Chats"
-msgstr "חפש בכל השיחות"
 
 msgid "Search all messages"
 msgstr "חפש בכל ההודעות"
@@ -5035,6 +5072,9 @@ msgstr ""
 "הגדרות השיחה אינן מתאימות להצפנת {encryption}. כדי להשתמש ב־{encryption} "
 "בשיחה זו, עליה להיות לא אנונימית ומוגבלת לחברים בלבד."
 
+msgid "This clears the search query, filters, and results."
+msgstr ""
+
 msgid "This contact does not share their status with you"
 msgstr "איש קשר זה אינו משתף איתך את מצבו"
 
@@ -5122,6 +5162,11 @@ msgid ""
 msgstr "הודעה זו הוצפנה באמצעות OpenPGP עבור XMPP ולא ניתן היה לפענח אותה."
 
 msgid ""
+"This name is sent to the server as human readable name for this device. It "
+"may be utilized as part of device administration procedures."
+msgstr ""
+
+msgid ""
 "This participant will be removed and will be prevented from joining the chat "
 "again. You can specify a reason (optional)."
 msgstr "משתתף זה יורחק ולא יוכל להצטרף שוב לשיחה. אפשר לציין סיבה (לא חובה)."
@@ -5187,9 +5232,6 @@ msgstr "שלושה חודשים"
 
 msgid "Time Until Away"
 msgstr "זמן עד מעבר למצב נעדר"
-
-msgid "Time Until Not Available"
-msgstr "זמן עד מעבר למצב לא זמין"
 
 msgid "Time Zone"
 msgstr "אזור זמן"
@@ -6042,6 +6084,10 @@ msgstr "_דווח על ספאם"
 msgid "_Request"
 msgstr "_בקש"
 
+#, fuzzy
+msgid "_Reset"
+msgstr "אפס"
+
 msgid "_Reset Value"
 msgstr "_אפס ערך"
 
@@ -6612,6 +6658,9 @@ msgstr "…או גרור לכאן"
 #~ msgid "Auto Extended Away Settings"
 #~ msgstr "נעדר לזמן ארוך"
 
+#~ msgid "Auto Not Available"
+#~ msgstr "מעבר אוטומטי למצב לא זמין"
+
 #, fuzzy
 #~ msgid "Autojoin"
 #~ msgstr "ה_צטרף אוטומטית"
@@ -6656,6 +6705,10 @@ msgstr "…או גרור לכאן"
 #, fuzzy
 #~ msgid "Ch_ange Subject"
 #~ msgstr "שנה _נושא..."
+
+#~ msgid ""
+#~ "Change your status to \"Not Available\" after a certain amount of time"
+#~ msgstr "שנה את מצבך ל\"לא זמין\" לאחר פרק זמן מסוים"
 
 #, fuzzy
 #~ msgid "Chat List"
@@ -6778,6 +6831,9 @@ msgstr "…או גרור לכאן"
 #, fuzzy
 #~ msgid "Copy info to clipboard"
 #~ msgstr "ה_עתק מיקום קישור"
+
+#~ msgid "Correct Message"
+#~ msgstr "תקן הודעה"
 
 #, fuzzy
 #~ msgid "Correct the last message"
@@ -7201,10 +7257,6 @@ msgstr "…או גרור לכאן"
 #~ msgstr "מצב"
 
 #, fuzzy
-#~ msgid "Open Link in Browser"
-#~ msgstr "_פתח קישור בתוך דפדפן"
-
-#, fuzzy
 #~ msgid "Open Path"
 #~ msgstr "‏OpenPGP: "
 
@@ -7366,6 +7418,9 @@ msgstr "…או גרור לכאן"
 #, fuzzy
 #~ msgid "Save as…"
 #~ msgstr "נשמר בתוך: ‎%s"
+
+#~ msgid "Search all Chats"
+#~ msgstr "חפש בכל השיחות"
 
 #, fuzzy
 #~ msgid "Select File…"
@@ -7569,6 +7624,9 @@ msgstr "…או גרור לכאן"
 #, fuzzy
 #~ msgid "This is your XMPP address"
 #~ msgstr "ה_עתק כתובת JID/דוא״ל"
+
+#~ msgid "Time Until Not Available"
+#~ msgstr "זמן עד מעבר למצב לא זמין"
 
 #, fuzzy
 #~ msgid "Toggle Menu Bar"

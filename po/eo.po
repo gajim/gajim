@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:49+0000\n"
+"POT-Creation-Date: 2026-12-31 14:12+0000\n"
 "PO-Revision-Date: 2026-03-02 21:19+0000\n"
 "Last-Translator: Turingon <kopse@e.email>\n"
 "Language-Team: Esperanto <https://translate.gajim.org/projects/gajim/master/"
@@ -646,6 +646,10 @@ msgstr "Ĉiu babilejostato"
 msgid "All Chats"
 msgstr "Ĉiuj babilejoj"
 
+#, fuzzy
+msgid "All Contacts"
+msgstr "Kontaktoj"
+
 msgid "All Messages"
 msgstr "Ĉiuj mesaĝoj"
 
@@ -835,8 +839,8 @@ msgstr "Aŭtoroj"
 msgid "Auto Away"
 msgstr "Aŭtomate fora"
 
-msgid "Auto Not Available"
-msgstr "Aŭtomate neĉeesta"
+msgid "Auto DND"
+msgstr ""
 
 msgid "Autodetect"
 msgstr "Aŭtomata detektado"
@@ -875,6 +879,10 @@ msgstr "Fora_"
 
 msgid "Back"
 msgstr "Reen"
+
+#, fuzzy
+msgid "Back to Main Window"
+msgstr "Fenestrokonduto"
 
 msgid "Backup Error"
 msgstr ""
@@ -1083,9 +1091,6 @@ msgstr "Ŝanĝu profilbildon"
 msgid "Change your status to \"Away\" after a certain amount of time"
 msgstr "Ŝanĝi vian staton al \"fora\" post iom da tempo"
 
-msgid "Change your status to \"Not Available\" after a certain amount of time"
-msgstr "Ŝanĝi vian staton al \"neatingebla\" post iom da tempo"
-
 #, python-format
 msgid "Changed by %s"
 msgstr "Ŝanĝita de %s"
@@ -1200,6 +1205,10 @@ msgstr ""
 
 msgid "Click on contacts you would like to invite to this group chat."
 msgstr "Alklaku kontaktojn, kiujn vi volas inviti en ĉi tiu babilejo."
+
+#, fuzzy
+msgid "Click to enlarge"
+msgstr "Alklaku por vidi la lokon"
 
 msgid "Click to view location"
 msgstr "Alklaku por vidi la lokon"
@@ -1404,6 +1413,10 @@ msgstr "Konversacioj ne estas konservitaj en la servilo"
 msgid "Conversations are stored on the server"
 msgstr "Konversacioj estas konservitaj en la servilo"
 
+#, fuzzy
+msgid "Copied to clipboard"
+msgstr "Kopii al tondujo"
+
 msgid "Copy"
 msgstr "Kopii"
 
@@ -1442,9 +1455,6 @@ msgstr "Kopii al tondujo"
 
 msgid "Copy to clipboard"
 msgstr "Kopii al tondujo"
-
-msgid "Correct Message"
-msgstr "Ĝustigi mesaĝon"
 
 msgid "Could Not Save File"
 msgstr "Ne povis konservi dosieron"
@@ -1638,6 +1648,10 @@ msgstr "Detaloj pri la atestilo de ĉi tiu konekto"
 msgid "Device \"%s\""
 msgstr "Aparato \"%s\""
 
+#, fuzzy
+msgid "Device Name"
+msgstr "Aparatoj"
+
 msgid "Devices"
 msgstr "Aparatoj"
 
@@ -1781,6 +1795,10 @@ msgstr "Klakdisligi dosierojn tien ĉi"
 
 msgid "Edit"
 msgstr "Redakti"
+
+#, fuzzy
+msgid "Edit Last Message"
+msgstr "Statmesaĝo"
 
 msgid "Edit Shortcut"
 msgstr "Redakti ligilon"
@@ -2150,6 +2168,9 @@ msgstr "Fokusiĝi serĉon"
 #, python-format
 msgid "Folder: %s"
 msgstr "Dosierujo: %s"
+
+msgid "Follow the \"Do Not Disturb\" mode of the system"
+msgstr ""
 
 msgid "For example: \"Julia is now online\""
 msgstr "Ekzemple: \"Julia estas nun enrete\""
@@ -2839,6 +2860,11 @@ msgstr ""
 msgid "Maximum file size for preview downloads"
 msgstr ""
 
+msgid ""
+"Maximum width of chats and search results in pixels. Set to 0 to disable the "
+"width limit."
+msgstr ""
+
 #, fuzzy
 msgid "Me"
 msgstr "Germana"
@@ -3350,6 +3376,10 @@ msgstr "Malfermi kiel _ligilon"
 #, fuzzy
 msgid "Open folder"
 msgstr "_Malfermi enhavantan dosierujon"
+
+#, fuzzy
+msgid "Open in Window"
+msgstr "_Malfermi ligilon per retrigardilo"
 
 msgid "OpenGL accelerated"
 msgstr ""
@@ -4144,6 +4174,7 @@ msgid ""
 "Requires:\n"
 "org.freedesktop.ScreenSaver or\n"
 "org.gnome.Mutter.IdleMonitor or\n"
+"pywayland (Wayland) or\n"
 "libxss"
 msgstr ""
 
@@ -4173,6 +4204,14 @@ msgstr "_Salutnomo:"
 #, fuzzy
 msgid "Reset Hints"
 msgstr "Mesaĝo sendita"
+
+#, fuzzy
+msgid "Reset Search"
+msgstr "Serĉi"
+
+#, fuzzy
+msgid "Reset Search?"
+msgstr "Serĉi"
 
 msgid "Reset all chats to the current default value"
 msgstr ""
@@ -4349,10 +4388,6 @@ msgstr "Partoprenantoj"
 #, fuzzy
 msgid "Search Result"
 msgstr "Serĉi"
-
-#, fuzzy
-msgid "Search all Chats"
-msgstr "_Serĉi datumbaze"
 
 #, fuzzy
 msgid "Search all messages"
@@ -5311,6 +5346,9 @@ msgid ""
 "use {encryption} in this chat, it should be non-anonymous and members-only."
 msgstr ""
 
+msgid "This clears the search query, filters, and results."
+msgstr ""
+
 msgid "This contact does not share their status with you"
 msgstr ""
 
@@ -5399,6 +5437,11 @@ msgid ""
 msgstr ""
 
 msgid ""
+"This name is sent to the server as human readable name for this device. It "
+"may be utilized as part of device administration procedures."
+msgstr ""
+
+msgid ""
 "This participant will be removed and will be prevented from joining the chat "
 "again. You can specify a reason (optional)."
 msgstr ""
@@ -5464,10 +5507,6 @@ msgstr ""
 
 msgid "Time Until Away"
 msgstr ""
-
-#, fuzzy
-msgid "Time Until Not Available"
-msgstr "Nedisponebla"
 
 #, fuzzy
 msgid "Time Zone"
@@ -6408,6 +6447,10 @@ msgid "_Request"
 msgstr "_Voĉo"
 
 #, fuzzy
+msgid "_Reset"
+msgstr "_Ĉeesto"
+
+#, fuzzy
 msgid "_Reset Value"
 msgstr "_Reŝargi kolorojn per defaŭlto"
 
@@ -6973,6 +7016,9 @@ msgstr ""
 #~ msgid "Auto Away Settings"
 #~ msgstr "Konektado malsukcesis"
 
+#~ msgid "Auto Not Available"
+#~ msgstr "Aŭtomate neĉeesta"
+
 #, fuzzy
 #~ msgid "Autojoin"
 #~ msgstr "Aŭtomate aliĝi"
@@ -7011,6 +7057,10 @@ msgstr ""
 #, fuzzy
 #~ msgid "Ch_ange Subject"
 #~ msgstr "Ŝanĝi _temon"
+
+#~ msgid ""
+#~ "Change your status to \"Not Available\" after a certain amount of time"
+#~ msgstr "Ŝanĝi vian staton al \"neatingebla\" post iom da tempo"
 
 #, fuzzy
 #~ msgid "Chat List"
@@ -7142,6 +7192,9 @@ msgstr ""
 #, fuzzy
 #~ msgid "Copy info to clipboard"
 #~ msgstr "_Kopii ligilan lokon"
+
+#~ msgid "Correct Message"
+#~ msgstr "Ĝustigi mesaĝon"
 
 #, fuzzy
 #~ msgid "Correct the last message"
@@ -7559,10 +7612,6 @@ msgstr ""
 #~ msgstr "Stato"
 
 #, fuzzy
-#~ msgid "Open Link in Browser"
-#~ msgstr "_Malfermi ligilon per retrigardilo"
-
-#, fuzzy
 #~ msgid "Open Path"
 #~ msgstr "OpenPGP: "
 
@@ -7717,6 +7766,10 @@ msgstr ""
 #, fuzzy
 #~ msgid "Save as…"
 #~ msgstr "Havas "
+
+#, fuzzy
+#~ msgid "Search all Chats"
+#~ msgstr "_Serĉi datumbaze"
 
 #, fuzzy
 #~ msgid "Select File…"
@@ -7902,6 +7955,10 @@ msgstr ""
 #, fuzzy
 #~ msgid "This is your XMPP address"
 #~ msgstr "_Kopii JID/retpoŝtan adreson"
+
+#, fuzzy
+#~ msgid "Time Until Not Available"
+#~ msgstr "Nedisponebla"
 
 #, fuzzy
 #~ msgid "Toggle Menu Bar"

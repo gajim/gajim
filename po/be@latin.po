@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:49+0000\n"
+"POT-Creation-Date: 2026-12-31 14:12+0000\n"
 "PO-Revision-Date: 2009-08-19 23:41+0200\n"
 "Last-Translator: Ihar Hrachyshka <ihar.hrachyshka@gmail.com>\n"
 "Language-Team: Belarusian Latin <i18n@mova.org>\n"
@@ -712,6 +712,10 @@ msgid "All Chats"
 msgstr "Usie statusy"
 
 #, fuzzy
+msgid "All Contacts"
+msgstr "Kantakty"
+
+#, fuzzy
 msgid "All Messages"
 msgstr "Paviedamleńnie"
 
@@ -924,9 +928,8 @@ msgstr "_Aŭtaryzuj"
 msgid "Auto Away"
 msgstr "Adyjšoŭ"
 
-#, fuzzy
-msgid "Auto Not Available"
-msgstr "Niedastupny"
+msgid "Auto DND"
+msgstr ""
 
 msgid "Autodetect"
 msgstr ""
@@ -972,6 +975,9 @@ msgstr "Adyjšoŭ"
 #, fuzzy
 msgid "Back"
 msgstr "Chutka viarnusia"
+
+msgid "Back to Main Window"
+msgstr ""
 
 msgid "Backup Error"
 msgstr ""
@@ -1200,9 +1206,6 @@ msgstr "Źmiani _mianušku"
 msgid "Change your status to \"Away\" after a certain amount of time"
 msgstr ""
 
-msgid "Change your status to \"Not Available\" after a certain amount of time"
-msgstr ""
-
 #, fuzzy, python-format
 msgid "Changed by %s"
 msgstr "Źmiani _mianušku"
@@ -1330,6 +1333,10 @@ msgstr ""
 #, fuzzy
 msgid "Click on contacts you would like to invite to this group chat."
 msgstr "%(who)s vypchnuŭ %(nick)s: %(reason)s"
+
+#, fuzzy
+msgid "Click to enlarge"
+msgstr "Klikni, kab vystavić svoj avatar"
 
 #, fuzzy
 msgid "Click to view location"
@@ -1557,6 +1564,10 @@ msgid "Conversations are stored on the server"
 msgstr "Niama złučeńnia z serveram"
 
 #, fuzzy
+msgid "Copied to clipboard"
+msgstr "S_kapijuj adras spasyłki"
+
+#, fuzzy
 msgid "Copy"
 msgstr "Pakoj:"
 
@@ -1602,10 +1613,6 @@ msgstr "S_kapijuj adras spasyłki"
 #, fuzzy
 msgid "Copy to clipboard"
 msgstr "S_kapijuj adras spasyłki"
-
-#, fuzzy
-msgid "Correct Message"
-msgstr "Standartnyja šablony paviedamleńniaŭ statusu"
 
 #, fuzzy
 msgid "Could Not Save File"
@@ -1834,6 +1841,10 @@ msgid "Device \"%s\""
 msgstr ""
 
 #, fuzzy
+msgid "Device Name"
+msgstr "Server"
+
+#, fuzzy
 msgid "Devices"
 msgstr "Server"
 
@@ -1990,6 +2001,10 @@ msgstr "Dasyłaje kantaktu fajł"
 #, fuzzy
 msgid "Edit"
 msgstr "_Źmianić"
+
+#, fuzzy
+msgid "Edit Last Message"
+msgstr "Paviedamleńnie statusu"
 
 msgid "Edit Shortcut"
 msgstr ""
@@ -2408,6 +2423,9 @@ msgstr "Šukaj"
 #, fuzzy, python-format
 msgid "Folder: %s"
 msgstr "Fajł: %s"
+
+msgid "Follow the \"Do Not Disturb\" mode of the system"
+msgstr ""
 
 msgid "For example: \"Julia is now online\""
 msgstr ""
@@ -3185,6 +3203,11 @@ msgstr ""
 msgid "Maximum file size for preview downloads"
 msgstr ""
 
+msgid ""
+"Maximum width of chats and search results in pixels. Set to 0 to disable the "
+"width limit."
+msgstr ""
+
 #, fuzzy
 msgid "Me"
 msgstr "Niamieckaja"
@@ -3702,6 +3725,10 @@ msgstr "Adčyni jak _spasyłku"
 #, fuzzy
 msgid "Open folder"
 msgstr "_Adčyni kataloh z fajłam"
+
+#, fuzzy
+msgid "Open in Window"
+msgstr "_Adčyni spasyłku ŭ hartačy"
 
 msgid "OpenGL accelerated"
 msgstr ""
@@ -4500,6 +4527,7 @@ msgid ""
 "Requires:\n"
 "org.freedesktop.ScreenSaver or\n"
 "org.gnome.Mutter.IdleMonitor or\n"
+"pywayland (Wayland) or\n"
 "libxss"
 msgstr ""
 
@@ -4530,6 +4558,14 @@ msgstr "_Imia karystalnika:"
 #, fuzzy
 msgid "Reset Hints"
 msgstr "Paviedamleńnie dasłanaje"
+
+#, fuzzy
+msgid "Reset Search"
+msgstr "Šukaj"
+
+#, fuzzy
+msgid "Reset Search?"
+msgstr "Šukaj"
 
 msgid "Reset all chats to the current default value"
 msgstr ""
@@ -4705,10 +4741,6 @@ msgstr "Udzielniki"
 #, fuzzy
 msgid "Search Result"
 msgstr "Šukaj"
-
-#, fuzzy
-msgid "Search all Chats"
-msgstr "_Šukaj u bazie žurnałaŭ"
 
 #, fuzzy
 msgid "Search all messages"
@@ -5668,6 +5700,9 @@ msgid ""
 "use {encryption} in this chat, it should be non-anonymous and members-only."
 msgstr ""
 
+msgid "This clears the search query, filters, and results."
+msgstr ""
+
 msgid "This contact does not share their status with you"
 msgstr ""
 
@@ -5755,6 +5790,11 @@ msgid ""
 msgstr ""
 
 msgid ""
+"This name is sent to the server as human readable name for this device. It "
+"may be utilized as part of device administration procedures."
+msgstr ""
+
+msgid ""
 "This participant will be removed and will be prevented from joining the chat "
 "again. You can specify a reason (optional)."
 msgstr ""
@@ -5820,10 +5860,6 @@ msgstr ""
 
 msgid "Time Until Away"
 msgstr ""
-
-#, fuzzy
-msgid "Time Until Not Available"
-msgstr "Niedastupny"
 
 #, fuzzy
 msgid "Time Zone"
@@ -6765,6 +6801,10 @@ msgid "_Request"
 msgstr "_Daj hołas"
 
 #, fuzzy
+msgid "_Reset"
+msgstr "P_rysutnaść"
+
+#, fuzzy
 msgid "_Reset Value"
 msgstr "_Viarni zvyčajnyja kolery"
 
@@ -7326,6 +7366,10 @@ msgstr ""
 #~ msgstr "Adyjšoŭ"
 
 #, fuzzy
+#~ msgid "Auto Not Available"
+#~ msgstr "Niedastupny"
+
+#, fuzzy
 #~ msgid "Autojoin"
 #~ msgstr "Aŭtamatyčna dałučajsia"
 
@@ -7483,6 +7527,10 @@ msgstr ""
 #, fuzzy
 #~ msgid "Copy info to clipboard"
 #~ msgstr "S_kapijuj adras spasyłki"
+
+#, fuzzy
+#~ msgid "Correct Message"
+#~ msgstr "Standartnyja šablony paviedamleńniaŭ statusu"
 
 #, fuzzy
 #~ msgid "Correct the last message"
@@ -7856,10 +7904,6 @@ msgstr ""
 #~ msgstr "Status"
 
 #, fuzzy
-#~ msgid "Open Link in Browser"
-#~ msgstr "_Adčyni spasyłku ŭ hartačy"
-
-#, fuzzy
 #~ msgid "Open Path"
 #~ msgstr "OpenPGP: "
 
@@ -7995,6 +8039,10 @@ msgstr ""
 #, fuzzy
 #~ msgid "Save as…"
 #~ msgstr "Nie razmaŭlaju "
+
+#, fuzzy
+#~ msgid "Search all Chats"
+#~ msgstr "_Šukaj u bazie žurnałaŭ"
 
 #, fuzzy
 #~ msgid "Select File…"
@@ -8173,6 +8221,10 @@ msgstr ""
 #, fuzzy
 #~ msgid "This is your XMPP address"
 #~ msgstr "S_kapijuj JID/Email"
+
+#, fuzzy
+#~ msgid "Time Until Not Available"
+#~ msgstr "Niedastupny"
 
 #, fuzzy
 #~ msgid "Toggle Menu Bar"

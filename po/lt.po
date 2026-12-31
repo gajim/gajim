@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:49+0000\n"
+"POT-Creation-Date: 2026-12-31 14:12+0000\n"
 "PO-Revision-Date: 2009-08-19 23:55+0200\n"
 "Last-Translator: Mantas Zimnickas <sirexas@yahoo.com>\n"
 "Language-Team: Lithuanian <>\n"
@@ -700,6 +700,10 @@ msgid "All Chats"
 msgstr "Visos būklės"
 
 #, fuzzy
+msgid "All Contacts"
+msgstr "Asmuo"
+
+#, fuzzy
 msgid "All Messages"
 msgstr "Message Sent"
 
@@ -910,9 +914,8 @@ msgstr "Au_torizuoti"
 msgid "Auto Away"
 msgstr "Manęs nėra"
 
-#, fuzzy
-msgid "Auto Not Available"
-msgstr "Esu išėjęs"
+msgid "Auto DND"
+msgstr ""
 
 msgid "Autodetect"
 msgstr ""
@@ -958,6 +961,9 @@ msgstr "Manęs nėra"
 #, fuzzy
 msgid "Back"
 msgstr "Back soon"
+
+msgid "Back to Main Window"
+msgstr ""
 
 msgid "Backup Error"
 msgstr ""
@@ -1185,9 +1191,6 @@ msgstr ""
 msgid "Change your status to \"Away\" after a certain amount of time"
 msgstr ""
 
-msgid "Change your status to \"Not Available\" after a certain amount of time"
-msgstr ""
-
 #, fuzzy, python-format
 msgid "Changed by %s"
 msgstr "Keisti _Slapyvardį..."
@@ -1315,6 +1318,10 @@ msgstr ""
 #, fuzzy
 msgid "Click on contacts you would like to invite to this group chat."
 msgstr "Įveskite naują prieigos %s pavadinimą"
+
+#, fuzzy
+msgid "Click to enlarge"
+msgstr "Spauskia čia, kad įkeltum savo atvaizdą"
 
 #, fuzzy
 msgid "Click to view location"
@@ -1541,6 +1548,10 @@ msgid "Conversations are stored on the server"
 msgstr "You are not connected to the server"
 
 #, fuzzy
+msgid "Copied to clipboard"
+msgstr "_Kopijuoti nuorodos adresą"
+
+#, fuzzy
 msgid "Copy"
 msgstr "Kambario JID"
 
@@ -1586,10 +1597,6 @@ msgstr "_Kopijuoti nuorodos adresą"
 #, fuzzy
 msgid "Copy to clipboard"
 msgstr "_Kopijuoti nuorodos adresą"
-
-#, fuzzy
-msgid "Correct Message"
-msgstr "Žinutė pagal nutylėjimą"
 
 #, fuzzy
 msgid "Could Not Save File"
@@ -1816,6 +1823,10 @@ msgid "Device \"%s\""
 msgstr ""
 
 #, fuzzy
+msgid "Device Name"
+msgstr "Server"
+
+#, fuzzy
 msgid "Devices"
 msgstr "Server"
 
@@ -1969,6 +1980,10 @@ msgstr "Sends file to a contact"
 #, fuzzy
 msgid "Edit"
 msgstr "_Redaguoti"
+
+#, fuzzy
+msgid "Edit Last Message"
+msgstr "Status Message"
 
 msgid "Edit Shortcut"
 msgstr ""
@@ -2383,6 +2398,9 @@ msgstr "Ieškoti"
 #, fuzzy, python-format
 msgid "Folder: %s"
 msgstr "File: %s"
+
+msgid "Follow the \"Do Not Disturb\" mode of the system"
+msgstr ""
 
 msgid "For example: \"Julia is now online\""
 msgstr ""
@@ -3153,6 +3171,11 @@ msgstr ""
 msgid "Maximum file size for preview downloads"
 msgstr ""
 
+msgid ""
+"Maximum width of chats and search results in pixels. Set to 0 to disable the "
+"width limit."
+msgstr ""
+
 #, fuzzy
 msgid "Me"
 msgstr "Moderator"
@@ -3669,6 +3692,10 @@ msgstr "Open as _Link"
 #, fuzzy
 msgid "Open folder"
 msgstr "_Atidaryti katalogą, kuriame yra failas"
+
+#, fuzzy
+msgid "Open in Window"
+msgstr "_Atverti nuorodą naršyklėje"
 
 msgid "OpenGL accelerated"
 msgstr ""
@@ -4460,6 +4487,7 @@ msgid ""
 "Requires:\n"
 "org.freedesktop.ScreenSaver or\n"
 "org.gnome.Mutter.IdleMonitor or\n"
+"pywayland (Wayland) or\n"
 "libxss"
 msgstr ""
 
@@ -4489,6 +4517,14 @@ msgstr "_Naudotojo vardas:"
 #, fuzzy
 msgid "Reset Hints"
 msgstr "Message Sent"
+
+#, fuzzy
+msgid "Reset Search"
+msgstr "Ieškoti"
+
+#, fuzzy
+msgid "Reset Search?"
+msgstr "Ieškoti"
 
 msgid "Reset all chats to the current default value"
 msgstr ""
@@ -4665,10 +4701,6 @@ msgstr "Participants"
 #, fuzzy
 msgid "Search Result"
 msgstr "Ieškoti"
-
-#, fuzzy
-msgid "Search all Chats"
-msgstr "_Paieška duomenų bazėje"
 
 #, fuzzy
 msgid "Search all messages"
@@ -5626,6 +5658,9 @@ msgid ""
 "use {encryption} in this chat, it should be non-anonymous and members-only."
 msgstr ""
 
+msgid "This clears the search query, filters, and results."
+msgstr ""
+
 msgid "This contact does not share their status with you"
 msgstr ""
 
@@ -5712,6 +5747,11 @@ msgid ""
 msgstr ""
 
 msgid ""
+"This name is sent to the server as human readable name for this device. It "
+"may be utilized as part of device administration procedures."
+msgstr ""
+
+msgid ""
 "This participant will be removed and will be prevented from joining the chat "
 "again. You can specify a reason (optional)."
 msgstr ""
@@ -5774,10 +5814,6 @@ msgstr ""
 
 msgid "Time Until Away"
 msgstr ""
-
-#, fuzzy
-msgid "Time Until Not Available"
-msgstr "Esu išėjęs"
 
 #, fuzzy
 msgid "Time Zone"
@@ -6715,6 +6751,10 @@ msgid "_Request"
 msgstr "_Balsas"
 
 #, fuzzy
+msgid "_Reset"
+msgstr "_Buvimas"
+
+#, fuzzy
 msgid "_Reset Value"
 msgstr "_Grąžinti buvusias spalvas pagal nutylėjimą"
 
@@ -7254,6 +7294,10 @@ msgstr ""
 #~ msgstr "Extended away"
 
 #, fuzzy
+#~ msgid "Auto Not Available"
+#~ msgstr "Esu išėjęs"
+
+#, fuzzy
 #~ msgid "Autojoin"
 #~ msgstr "Automatinis prsijungimas"
 
@@ -7406,6 +7450,10 @@ msgstr ""
 #, fuzzy
 #~ msgid "Copy info to clipboard"
 #~ msgstr "_Kopijuoti nuorodos adresą"
+
+#, fuzzy
+#~ msgid "Correct Message"
+#~ msgstr "Žinutė pagal nutylėjimą"
 
 #, fuzzy
 #~ msgid "Correct the last message"
@@ -7761,10 +7809,6 @@ msgstr ""
 #~ msgstr "Būklė"
 
 #, fuzzy
-#~ msgid "Open Link in Browser"
-#~ msgstr "_Atverti nuorodą naršyklėje"
-
-#, fuzzy
 #~ msgid "Open Path"
 #~ msgstr "OpenPGP: "
 
@@ -7898,6 +7942,10 @@ msgstr ""
 #, fuzzy
 #~ msgid "Save as…"
 #~ msgstr "Turiu "
+
+#, fuzzy
+#~ msgid "Search all Chats"
+#~ msgstr "_Paieška duomenų bazėje"
 
 #, fuzzy
 #~ msgid "Select File…"
@@ -8063,6 +8111,10 @@ msgstr ""
 #, fuzzy
 #~ msgid "This is your XMPP address"
 #~ msgstr "_Kopijuoti JID/El. pašto adresą"
+
+#, fuzzy
+#~ msgid "Time Until Not Available"
+#~ msgstr "Esu išėjęs"
 
 #, fuzzy
 #~ msgid "Toggle Menu Bar"

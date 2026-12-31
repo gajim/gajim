@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:49+0000\n"
+"POT-Creation-Date: 2026-12-31 14:12+0000\n"
 "PO-Revision-Date: 2009-08-19 23:43+0200\n"
 "Last-Translator: Yavor Doganov <yavor@gnu.org>\n"
 "Language-Team: Bulgarian <dict@fsa-bg.org>\n"
@@ -720,6 +720,10 @@ msgid "All Chats"
 msgstr "Всички състояния"
 
 #, fuzzy
+msgid "All Contacts"
+msgstr "Контакти"
+
+#, fuzzy
 msgid "All Messages"
 msgstr "Съобщение"
 
@@ -934,9 +938,8 @@ msgstr "_Упълномощаване"
 msgid "Auto Away"
 msgstr "Отсъствам"
 
-#, fuzzy
-msgid "Auto Not Available"
-msgstr "Не съм на разположение"
+msgid "Auto DND"
+msgstr ""
 
 msgid "Autodetect"
 msgstr ""
@@ -983,6 +986,9 @@ msgstr "Отсъствам"
 #, fuzzy
 msgid "Back"
 msgstr "Връщам се скоро"
+
+msgid "Back to Main Window"
+msgstr ""
 
 msgid "Backup Error"
 msgstr ""
@@ -1212,9 +1218,6 @@ msgstr "Смяна на псевдоним (Ctrl+N)"
 msgid "Change your status to \"Away\" after a certain amount of time"
 msgstr ""
 
-msgid "Change your status to \"Not Available\" after a certain amount of time"
-msgstr ""
-
 #, fuzzy, python-format
 msgid "Changed by %s"
 msgstr "Смяна на псе_вдоним…"
@@ -1343,6 +1346,10 @@ msgstr ""
 #, fuzzy
 msgid "Click on contacts you would like to invite to this group chat."
 msgstr "%(nick)s беше изритан от стаята (%(reason)s)"
+
+#, fuzzy
+msgid "Click to enlarge"
+msgstr "Натиснете, за да настроите аватара си"
 
 #, fuzzy
 msgid "Click to view location"
@@ -1570,6 +1577,10 @@ msgid "Conversations are stored on the server"
 msgstr "НЯМА да се запазва дневник за сесията"
 
 #, fuzzy
+msgid "Copied to clipboard"
+msgstr "_Копиране на адреса на връзката"
+
+#, fuzzy
 msgid "Copy"
 msgstr "JID на стая"
 
@@ -1615,10 +1626,6 @@ msgstr "_Копиране на адреса на връзката"
 #, fuzzy
 msgid "Copy to clipboard"
 msgstr "_Копиране на адреса на връзката"
-
-#, fuzzy
-msgid "Correct Message"
-msgstr "Стандартно съобщение"
 
 #, fuzzy
 msgid "Could Not Save File"
@@ -1847,6 +1854,10 @@ msgid "Device \"%s\""
 msgstr ""
 
 #, fuzzy
+msgid "Device Name"
+msgstr "Сървър"
+
+#, fuzzy
 msgid "Devices"
 msgstr "Сървър"
 
@@ -2003,6 +2014,10 @@ msgstr "Изпращане на файл до контакт"
 #, fuzzy
 msgid "Edit"
 msgstr "_Редактиране"
+
+#, fuzzy
+msgid "Edit Last Message"
+msgstr "Съобщение за състояние"
 
 msgid "Edit Shortcut"
 msgstr ""
@@ -2424,6 +2439,9 @@ msgstr "Търсене"
 #, fuzzy, python-format
 msgid "Folder: %s"
 msgstr "Файл: %s"
+
+msgid "Follow the \"Do Not Disturb\" mode of the system"
+msgstr ""
 
 msgid "For example: \"Julia is now online\""
 msgstr ""
@@ -3206,6 +3224,11 @@ msgstr ""
 msgid "Maximum file size for preview downloads"
 msgstr ""
 
+msgid ""
+"Maximum width of chats and search results in pixels. Set to 0 to disable the "
+"width limit."
+msgstr ""
+
 #, fuzzy
 msgid "Me"
 msgstr "Подъл"
@@ -3721,6 +3744,10 @@ msgstr "Отваряне като _връзка"
 #, fuzzy
 msgid "Open folder"
 msgstr "_Отваряне на папката"
+
+#, fuzzy
+msgid "Open in Window"
+msgstr "_Отваряне на връзката в браузър"
 
 msgid "OpenGL accelerated"
 msgstr ""
@@ -4520,6 +4547,7 @@ msgid ""
 "Requires:\n"
 "org.freedesktop.ScreenSaver or\n"
 "org.gnome.Mutter.IdleMonitor or\n"
+"pywayland (Wayland) or\n"
 "libxss"
 msgstr ""
 
@@ -4550,6 +4578,14 @@ msgstr "И_ме на потребител:"
 #, fuzzy
 msgid "Reset Hints"
 msgstr "Изпратено съобщение"
+
+#, fuzzy
+msgid "Reset Search"
+msgstr "Търсене"
+
+#, fuzzy
+msgid "Reset Search?"
+msgstr "Търсене"
 
 msgid "Reset all chats to the current default value"
 msgstr ""
@@ -4727,10 +4763,6 @@ msgstr "Участници"
 #, fuzzy
 msgid "Search Result"
 msgstr "Търсене"
-
-#, fuzzy
-msgid "Search all Chats"
-msgstr "_Търсене в базата от данни"
 
 #, fuzzy
 msgid "Search all messages"
@@ -5701,6 +5733,9 @@ msgid ""
 "use {encryption} in this chat, it should be non-anonymous and members-only."
 msgstr ""
 
+msgid "This clears the search query, filters, and results."
+msgstr ""
+
 msgid "This contact does not share their status with you"
 msgstr ""
 
@@ -5790,6 +5825,11 @@ msgid ""
 msgstr ""
 
 msgid ""
+"This name is sent to the server as human readable name for this device. It "
+"may be utilized as part of device administration procedures."
+msgstr ""
+
+msgid ""
 "This participant will be removed and will be prevented from joining the chat "
 "again. You can specify a reason (optional)."
 msgstr ""
@@ -5855,10 +5895,6 @@ msgstr ""
 
 msgid "Time Until Away"
 msgstr ""
-
-#, fuzzy
-msgid "Time Until Not Available"
-msgstr "Не съм на разположение"
 
 #, fuzzy
 msgid "Time Zone"
@@ -6808,6 +6844,10 @@ msgid "_Request"
 msgstr "_Глас"
 
 #, fuzzy
+msgid "_Reset"
+msgstr "С_ъстояние"
+
+#, fuzzy
 msgid "_Reset Value"
 msgstr "Възстановяване на стандартните _цветове"
 
@@ -7380,6 +7420,10 @@ msgstr ""
 #~ msgstr "Не съм на разположение"
 
 #, fuzzy
+#~ msgid "Auto Not Available"
+#~ msgstr "Не съм на разположение"
+
+#, fuzzy
 #~ msgid "Autojoin"
 #~ msgstr "Автоматично влизане"
 
@@ -7541,6 +7585,10 @@ msgstr ""
 #, fuzzy
 #~ msgid "Copy info to clipboard"
 #~ msgstr "_Копиране на адреса на връзката"
+
+#, fuzzy
+#~ msgid "Correct Message"
+#~ msgstr "Стандартно съобщение"
 
 #, fuzzy
 #~ msgid "Correct the last message"
@@ -7913,10 +7961,6 @@ msgstr ""
 #~ msgstr "Състояние"
 
 #, fuzzy
-#~ msgid "Open Link in Browser"
-#~ msgstr "_Отваряне на връзката в браузър"
-
-#, fuzzy
 #~ msgid "Open Path"
 #~ msgstr "OpenGPG"
 
@@ -8068,6 +8112,10 @@ msgstr ""
 #, fuzzy
 #~ msgid "Save as…"
 #~ msgstr "имам "
+
+#, fuzzy
+#~ msgid "Search all Chats"
+#~ msgstr "_Търсене в базата от данни"
 
 #, fuzzy
 #~ msgid "Select File…"
@@ -8246,6 +8294,10 @@ msgstr ""
 #, fuzzy
 #~ msgid "This is your XMPP address"
 #~ msgstr "Копиране на _JID/Е-поща"
+
+#, fuzzy
+#~ msgid "Time Until Not Available"
+#~ msgstr "Не съм на разположение"
 
 #, fuzzy
 #~ msgid "Toggle Menu Bar"

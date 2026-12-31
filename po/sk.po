@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:49+0000\n"
+"POT-Creation-Date: 2026-12-31 14:12+0000\n"
 "PO-Revision-Date: 2010-02-28 20:43+0100\n"
 "Last-Translator: Pavol Klačanský <pavol@klacansky.com>\n"
 "Language-Team: Slovak <sk-i18n@lists.linux.sk>\n"
@@ -719,6 +719,10 @@ msgid "All Chats"
 msgstr "Všetky stavy"
 
 #, fuzzy
+msgid "All Contacts"
+msgstr "Kontakty"
+
+#, fuzzy
 msgid "All Messages"
 msgstr "Správa"
 
@@ -931,9 +935,8 @@ msgstr "Au_torizovať"
 msgid "Auto Away"
 msgstr "Preč"
 
-#, fuzzy
-msgid "Auto Not Available"
-msgstr "Neprítomný"
+msgid "Auto DND"
+msgstr ""
 
 msgid "Autodetect"
 msgstr "Automatická detekcia"
@@ -980,6 +983,9 @@ msgstr "Preč"
 #, fuzzy
 msgid "Back"
 msgstr "Hneď som späť"
+
+msgid "Back to Main Window"
+msgstr ""
 
 msgid "Backup Error"
 msgstr ""
@@ -1209,9 +1215,6 @@ msgstr "Zmeniť vašu prezývku (Ctrl+N)"
 msgid "Change your status to \"Away\" after a certain amount of time"
 msgstr ""
 
-msgid "Change your status to \"Not Available\" after a certain amount of time"
-msgstr ""
-
 #, fuzzy, python-format
 msgid "Changed by %s"
 msgstr "Zmeniť p_rezývku..."
@@ -1340,6 +1343,10 @@ msgstr ""
 #, fuzzy
 msgid "Click on contacts you would like to invite to this group chat."
 msgstr "%(nick)s bol odstránený z miestnosti (%(reason)s)"
+
+#, fuzzy
+msgid "Click to enlarge"
+msgstr "Kliknite pre výber avataru"
 
 #, fuzzy
 msgid "Click to view location"
@@ -1567,6 +1574,10 @@ msgid "Conversations are stored on the server"
 msgstr "Relácia NEBUDE zaznamenaná"
 
 #, fuzzy
+msgid "Copied to clipboard"
+msgstr "_Kopírovať umiestnenie odkazu"
+
+#, fuzzy
 msgid "Copy"
 msgstr "JID miestnosti"
 
@@ -1612,10 +1623,6 @@ msgstr "_Kopírovať umiestnenie odkazu"
 #, fuzzy
 msgid "Copy to clipboard"
 msgstr "_Kopírovať umiestnenie odkazu"
-
-#, fuzzy
-msgid "Correct Message"
-msgstr "Predvolená správa"
 
 #, fuzzy
 msgid "Could Not Save File"
@@ -1844,6 +1851,10 @@ msgid "Device \"%s\""
 msgstr ""
 
 #, fuzzy
+msgid "Device Name"
+msgstr "Server"
+
+#, fuzzy
 msgid "Devices"
 msgstr "Server"
 
@@ -2000,6 +2011,10 @@ msgstr "Poslať súbor kontaktu"
 #, fuzzy
 msgid "Edit"
 msgstr "_Upraviť"
+
+#, fuzzy
+msgid "Edit Last Message"
+msgstr "Správa o stave"
 
 msgid "Edit Shortcut"
 msgstr ""
@@ -2417,6 +2432,9 @@ msgstr "Hľadať"
 #, fuzzy, python-format
 msgid "Folder: %s"
 msgstr "Súbor: %s"
+
+msgid "Follow the \"Do Not Disturb\" mode of the system"
+msgstr ""
 
 msgid "For example: \"Julia is now online\""
 msgstr ""
@@ -3188,6 +3206,11 @@ msgstr ""
 msgid "Maximum file size for preview downloads"
 msgstr ""
 
+msgid ""
+"Maximum width of chats and search results in pixels. Set to 0 to disable the "
+"width limit."
+msgstr ""
+
 #, fuzzy
 msgid "Me"
 msgstr "Protivný"
@@ -3702,6 +3725,10 @@ msgstr "Otvoriť ako _odkaz"
 #, fuzzy
 msgid "Open folder"
 msgstr "_Otvoriť priečinok s obsahom"
+
+#, fuzzy
+msgid "Open in Window"
+msgstr "_Otvoriť odkaz v prehliadači"
 
 msgid "OpenGL accelerated"
 msgstr ""
@@ -4500,6 +4527,7 @@ msgid ""
 "Requires:\n"
 "org.freedesktop.ScreenSaver or\n"
 "org.gnome.Mutter.IdleMonitor or\n"
+"pywayland (Wayland) or\n"
 "libxss"
 msgstr ""
 
@@ -4530,6 +4558,14 @@ msgstr "_Používateľské meno:"
 #, fuzzy
 msgid "Reset Hints"
 msgstr "Správa odoslaná"
+
+#, fuzzy
+msgid "Reset Search"
+msgstr "Hľadať"
+
+#, fuzzy
+msgid "Reset Search?"
+msgstr "Hľadať"
 
 msgid "Reset all chats to the current default value"
 msgstr ""
@@ -4705,10 +4741,6 @@ msgstr "Účastníci"
 #, fuzzy
 msgid "Search Result"
 msgstr "Hľadať"
-
-#, fuzzy
-msgid "Search all Chats"
-msgstr "_Hľadať v databáze"
 
 #, fuzzy
 msgid "Search all messages"
@@ -5681,6 +5713,9 @@ msgid ""
 "use {encryption} in this chat, it should be non-anonymous and members-only."
 msgstr ""
 
+msgid "This clears the search query, filters, and results."
+msgstr ""
+
 msgid "This contact does not share their status with you"
 msgstr ""
 
@@ -5768,6 +5803,11 @@ msgid ""
 msgstr ""
 
 msgid ""
+"This name is sent to the server as human readable name for this device. It "
+"may be utilized as part of device administration procedures."
+msgstr ""
+
+msgid ""
 "This participant will be removed and will be prevented from joining the chat "
 "again. You can specify a reason (optional)."
 msgstr ""
@@ -5833,10 +5873,6 @@ msgstr ""
 
 msgid "Time Until Away"
 msgstr ""
-
-#, fuzzy
-msgid "Time Until Not Available"
-msgstr "Neprítomný"
 
 #, fuzzy
 msgid "Time Zone"
@@ -6784,6 +6820,10 @@ msgid "_Request"
 msgstr "_Hlas"
 
 #, fuzzy
+msgid "_Reset"
+msgstr "_Prítomnosť"
+
+#, fuzzy
 msgid "_Reset Value"
 msgstr "Náv_rat k pôvodnému nastaveniu farieb"
 
@@ -7345,6 +7385,10 @@ msgstr ""
 #~ msgstr "Registrácia zlyhala"
 
 #, fuzzy
+#~ msgid "Auto Not Available"
+#~ msgstr "Neprítomný"
+
+#, fuzzy
 #~ msgid "Autojoin"
 #~ msgstr "Automaticky pripojiť"
 
@@ -7506,6 +7550,10 @@ msgstr ""
 #, fuzzy
 #~ msgid "Copy info to clipboard"
 #~ msgstr "_Kopírovať umiestnenie odkazu"
+
+#, fuzzy
+#~ msgid "Correct Message"
+#~ msgstr "Predvolená správa"
 
 #, fuzzy
 #~ msgid "Correct the last message"
@@ -7877,10 +7925,6 @@ msgstr ""
 #~ msgstr "Stav"
 
 #, fuzzy
-#~ msgid "Open Link in Browser"
-#~ msgstr "_Otvoriť odkaz v prehliadači"
-
-#, fuzzy
 #~ msgid "Open Path"
 #~ msgstr "OpenGPG"
 
@@ -8024,6 +8068,10 @@ msgstr ""
 #, fuzzy
 #~ msgid "Save as…"
 #~ msgstr "Má"
+
+#, fuzzy
+#~ msgid "Search all Chats"
+#~ msgstr "_Hľadať v databáze"
 
 #, fuzzy
 #~ msgid "Select File…"
@@ -8203,6 +8251,10 @@ msgstr ""
 #, fuzzy
 #~ msgid "This is your XMPP address"
 #~ msgstr "_Kopírovať JID/e-mailovú adresu"
+
+#, fuzzy
+#~ msgid "Time Until Not Available"
+#~ msgstr "Neprítomný"
 
 #, fuzzy
 #~ msgid "Toggle Menu Bar"

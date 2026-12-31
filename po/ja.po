@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:49+0000\n"
-"PO-Revision-Date: 2026-09-11 10:20+0000\n"
+"POT-Creation-Date: 2026-12-31 14:12+0000\n"
+"PO-Revision-Date: 2026-12-08 02:20+0000\n"
 "Last-Translator: Mako N <mako@pasero.net>\n"
 "Language-Team: Japanese <https://translate.gajim.org/projects/gajim/master/"
 "ja/>\n"
@@ -287,10 +287,10 @@ msgstr "1年"
 msgid "1 hour"
 msgstr "1時間"
 
-#, fuzzy, python-format
+#, python-format
 msgid "1 message will be deleted from you local chat history"
 msgid_plural "%(count)d messages will be deleted from your local chat history"
-msgstr[0] "このメッセージはローカルの会話履歴から削除されます"
+msgstr[0] "%(count)d 件のメッセージがローカルの会話履歴から削除されます"
 
 msgid "2 Days"
 msgstr "2日"
@@ -512,9 +512,8 @@ msgstr "アカウントを追加"
 msgid "Add Account…"
 msgstr "アカウントを追加…"
 
-#, fuzzy
 msgid "Add Address"
-msgstr "アドレス"
+msgstr "アドレスを追加"
 
 msgid "Add Contact"
 msgstr "相手先を追加"
@@ -558,9 +557,8 @@ msgstr "アカウントの名前と色を追加"
 msgid "Add a setting you would like to change"
 msgstr "変更したい設定を追加してください"
 
-#, fuzzy
 msgid "Add affiliation"
-msgstr "分掌"
+msgstr "分掌を追加"
 
 msgid "Add new Theme"
 msgstr "新しいテーマを追加"
@@ -649,6 +647,10 @@ msgstr "すべてのチャット状態"
 
 msgid "All Chats"
 msgstr "すべてのチャット"
+
+#, fuzzy
+msgid "All Contacts"
+msgstr "連絡先"
 
 msgid "All Messages"
 msgstr "すべてのメッセージ"
@@ -842,8 +844,8 @@ msgstr "作者"
 msgid "Auto Away"
 msgstr "自動で離席中"
 
-msgid "Auto Not Available"
-msgstr "自動で不在"
+msgid "Auto DND"
+msgstr ""
 
 msgid "Autodetect"
 msgstr "自動検出"
@@ -883,13 +885,16 @@ msgstr "離席中"
 msgid "Back"
 msgstr "戻る"
 
+#, fuzzy
+msgid "Back to Main Window"
+msgstr "アプリケーションウィンドウの挙動"
+
 msgid "Backup Error"
 msgstr "バックアップエラー"
 
 msgid "Backup Now"
 msgstr "今すぐバックアップ"
 
-#, fuzzy
 msgid "Backup Password"
 msgstr "バックアップ用のパスワード"
 
@@ -899,9 +904,8 @@ msgstr "秘密鍵のバックアップ"
 msgid "Backup Successful"
 msgstr "バックアップ成功"
 
-#, fuzzy
 msgid "Backup password copied"
-msgstr "バックアップ用のパスワード"
+msgstr "バックアップ用のパスワードをコピーしました"
 
 msgid "Ban"
 msgstr "締め出し"
@@ -1087,9 +1091,6 @@ msgstr "プロフィールの画像を変更"
 msgid "Change your status to \"Away\" after a certain amount of time"
 msgstr "一定時間後、在席状況を\"離席中\"に変えます"
 
-msgid "Change your status to \"Not Available\" after a certain amount of time"
-msgstr "一定時間後、在席状況を\"不在\"に変えます"
-
 #, python-format
 msgid "Changed by %s"
 msgstr "%s が変更"
@@ -1198,10 +1199,14 @@ msgid "Clear Sound"
 msgstr "サウンドを消去"
 
 msgid "Click Gajim’s icon in the Dock to restore the window."
-msgstr ""
+msgstr "Dock で Gajim のアイコンをクリックして、ウィンドウを復元します。"
 
 msgid "Click on contacts you would like to invite to this group chat."
 msgstr "この談話室に招待したい相手先をクリックしてください。"
+
+#, fuzzy
+msgid "Click to enlarge"
+msgstr "クリックして位置情報を見る"
 
 msgid "Click to view location"
 msgstr "クリックして位置情報を見る"
@@ -1407,6 +1412,10 @@ msgstr "会話はサーバーに保管されません"
 msgid "Conversations are stored on the server"
 msgstr "会話はサーバーに保管されます"
 
+#, fuzzy
+msgid "Copied to clipboard"
+msgstr "クリップボードにコピー"
+
 msgid "Copy"
 msgstr "コピー"
 
@@ -1420,12 +1429,11 @@ msgstr "アドレスをコピー"
 msgid "Copy Email Address"
 msgstr "Eメールアドレスをコピー"
 
-#, fuzzy
 msgid "Copy Link Address"
-msgstr "アドレスをコピー"
+msgstr "リンクのアドレスをコピー"
 
 msgid "Copy Phone Number"
-msgstr ""
+msgstr "電話番号をコピー"
 
 msgid "Copy Text"
 msgstr "テキストをコピー"
@@ -1444,9 +1452,6 @@ msgstr "クリップボードにコピー"
 
 msgid "Copy to clipboard"
 msgstr "クリップボードにコピー"
-
-msgid "Correct Message"
-msgstr "メッセージを訂正"
 
 msgid "Could Not Save File"
 msgstr "ファイルを保存できませんでした"
@@ -1588,7 +1593,6 @@ msgstr "指紋を削除しますか ?"
 msgid "Delete Message Locally?"
 msgstr "メッセージをローカルで削除しますか ?"
 
-#, fuzzy
 msgctxt "Message row action"
 msgid "Delete Messages Locally…"
 msgstr "メッセージをローカルで削除…"
@@ -1599,9 +1603,8 @@ msgstr "ノードを削除しますか ?"
 msgid "Delete Theme?"
 msgstr "テーマを削除しますか ?"
 
-#, fuzzy
 msgid "Delete messages…"
-msgstr "メッセージを選択…"
+msgstr "メッセージを削除…"
 
 msgid "Deny"
 msgstr "否認"
@@ -1634,6 +1637,10 @@ msgstr "この接続で使用される証明書の詳細"
 #, python-format
 msgid "Device \"%s\""
 msgstr "デバイス \"%s\""
+
+#, fuzzy
+msgid "Device Name"
+msgstr "デバイス"
 
 msgid "Devices"
 msgstr "デバイス"
@@ -1778,6 +1785,10 @@ msgstr "ここにファイルをドロップ"
 
 msgid "Edit"
 msgstr "編集"
+
+#, fuzzy
+msgid "Edit Last Message"
+msgstr "状況メッセージ"
 
 msgid "Edit Shortcut"
 msgstr "ショートカットを編集"
@@ -2012,10 +2023,10 @@ msgstr ""
 "セージを使用し、在籍状況の更新を送信して、存分に自分自身を表現します。"
 
 msgid "Extend selection one word left"
-msgstr ""
+msgstr "1単語だけ選択を左に広げる"
 
 msgid "Extend selection one word right"
-msgstr ""
+msgstr "1単語だけ選択を右に広げる"
 
 msgid "Extended Address"
 msgstr "建物名など"
@@ -2139,6 +2150,9 @@ msgstr "検索欄へ"
 #, python-format
 msgid "Folder: %s"
 msgstr "フォルダー: %s"
+
+msgid "Follow the \"Do Not Disturb\" mode of the system"
+msgstr ""
 
 msgid "For example: \"Julia is now online\""
 msgstr "たとえば、\"ジュリアは現在オンラインです\""
@@ -2381,9 +2395,8 @@ msgstr "HTTPS の検証"
 msgid "Hello, I am $name. %s"
 msgstr "こんにちは。私は $name. %s です"
 
-#, fuzzy
 msgid "Help"
-msgstr "ヘルプ (_H)"
+msgstr "ヘルプ"
 
 msgid "Here you can add some feedback which helps reproducing this problem."
 msgstr "ここで、この問題の再現に役立つフィードバックを追加できます。"
@@ -2399,7 +2412,7 @@ msgid "Hide Chat List"
 msgstr "チャット一覧を隠す"
 
 msgid "Hide Sidebar"
-msgstr ""
+msgstr "サイドバーを隠す"
 
 msgid "Home"
 msgstr "自宅"
@@ -2691,9 +2704,8 @@ msgstr "バックアップを保持"
 msgid "Keep Chat History"
 msgstr "会話の履歴を保存"
 
-#, fuzzy
 msgid "Key has been saved"
-msgstr "%s さんは締め出されました"
+msgstr "鍵は保存されました"
 
 msgid "Key usage does not include certificate signing"
 msgstr "証明書署名に鍵の使い方が含まれていません"
@@ -2838,6 +2850,11 @@ msgstr "既読としてマーク"
 msgid "Maximum file size for preview downloads"
 msgstr "プレビューをダウンロードする最大ファイルサイズ"
 
+msgid ""
+"Maximum width of chats and search results in pixels. Set to 0 to disable the "
+"width limit."
+msgstr ""
+
 msgid "Me"
 msgstr "自分"
 
@@ -2974,10 +2991,10 @@ msgid "Move Contact to New Group?"
 msgstr "相手先を新しいグループに移動しますか ?"
 
 msgid "Move cursor one word left"
-msgstr ""
+msgstr "1単語だけカーソルを左へ移動"
 
 msgid "Move cursor one word right"
-msgstr ""
+msgstr "1単語だけカーソルを右へ移動"
 
 msgid "Move to Group"
 msgstr "グループに移動"
@@ -3277,9 +3294,8 @@ msgid "Open Emoji Chooser"
 msgstr "絵文字選択画面を開く"
 
 # #(Mako)Containing をどうする
-#, fuzzy
 msgid "Open File"
-msgstr "ファイルを開きますか ?"
+msgstr "ファイルを開く"
 
 # #(Mako)Containing をどうする
 msgid "Open File?"
@@ -3301,6 +3317,10 @@ msgstr "リンクとして開く (_L)"
 # #(Mako)Containing をどうする
 msgid "Open folder"
 msgstr "フォルダを開く"
+
+#, fuzzy
+msgid "Open in Window"
+msgstr "リンク先をブラウザで開く"
 
 msgid "OpenGL accelerated"
 msgstr "OpenGL 加速化されています"
@@ -3903,9 +3923,8 @@ msgstr "テーマを除去"
 msgid "Remove Workspace?"
 msgstr "作業空間を除去しますか ?"
 
-#, fuzzy
 msgid "Remove affiliation"
-msgstr "通知を除去"
+msgstr "分掌を除去"
 
 msgid "Remove from Contact List…"
 msgstr "相手先一覧から除去…"
@@ -3991,10 +4010,12 @@ msgstr "検索欄をサーバーに要求しています"
 msgid "Required"
 msgstr "必須"
 
+#, fuzzy
 msgid ""
 "Requires:\n"
 "org.freedesktop.ScreenSaver or\n"
 "org.gnome.Mutter.IdleMonitor or\n"
+"pywayland (Wayland) or\n"
 "libxss"
 msgstr ""
 "org.freedesktop.ScreenSaver または\n"
@@ -4023,6 +4044,14 @@ msgstr "フォントサイズをリセット"
 
 msgid "Reset Hints"
 msgstr "ヒントをリセット"
+
+#, fuzzy
+msgid "Reset Search"
+msgstr "新しい検索"
+
+#, fuzzy
+msgid "Reset Search?"
+msgstr "新しい検索"
 
 msgid "Reset all chats to the current default value"
 msgstr "すべての会話を現在のデフォルト値にリセットします"
@@ -4139,9 +4168,8 @@ msgstr "%s に参加するにはこの QR コードをスキャンします。"
 msgid "Scan this QR code to start a chat with %s."
 msgstr "%s との会話を始めるにはこの QR コードをスキャンします。"
 
-#, fuzzy
 msgid "Scan this QR code to transfer the key to another device."
-msgstr "%s との会話を始めるにはこの QR コードをスキャンします。"
+msgstr "この鍵を別のデバイスに転送するにはこの QR コードをスキャンします。"
 
 #, python-format
 msgid "Scanning %(current)d / %(total)d ..."
@@ -4177,9 +4205,6 @@ msgstr "参加者を検索…"
 msgid "Search Result"
 msgstr "検索結果"
 
-msgid "Search all Chats"
-msgstr "すべてのチャットを検索"
-
 msgid "Search all messages"
 msgstr "すべてのメッセージを検索"
 
@@ -4202,9 +4227,8 @@ msgstr "チャットを検索…"
 msgid "Searching"
 msgstr "検索"
 
-#, fuzzy
 msgid "Searching all…"
-msgstr "検索中…"
+msgstr "すべてを検索中…"
 
 msgid "Searching…"
 msgstr "検索中…"
@@ -4220,9 +4244,8 @@ msgstr ""
 msgid "Search…"
 msgstr "検索…"
 
-#, fuzzy
 msgid "Secret Key Management"
-msgstr "信頼の管理"
+msgstr "秘密鍵の管理"
 
 msgid "Secure Password Storage"
 msgstr "安全なパスワード保存"
@@ -4395,9 +4418,8 @@ msgstr "相手先を共有…"
 msgid "Share Group Chat…"
 msgstr "談話室を共有…"
 
-#, fuzzy
 msgid "Share Secret Key"
-msgstr "秘密鍵を選択"
+msgstr "秘密鍵を共有"
 
 msgid "Share Status"
 msgstr "在席状況を通知"
@@ -4408,9 +4430,8 @@ msgstr "動画を共有"
 msgid "Share my online status"
 msgstr "在席状況を知らせる"
 
-#, fuzzy
 msgid "Share…"
-msgstr "相手先を共有…"
+msgstr "共有…"
 
 msgid "Shortcuts"
 msgstr "ショートカット"
@@ -4455,9 +4476,8 @@ msgstr "プラグインを表示"
 msgid "Show Send Message Button"
 msgstr "メッセージ送信ボタンを表示する"
 
-#, fuzzy
 msgid "Show Sidebar"
-msgstr "タイトルバーを表示"
+msgstr "サイドバーを表示"
 
 msgid "Show Status Changes"
 msgstr "状況変更を表示する"
@@ -4734,14 +4754,13 @@ msgstr "{device_id} での新しいセッションを確立しました。"
 msgid "Successfully imported key from server."
 msgstr "サーバーから鍵を取り込みました。"
 
-#, fuzzy
 msgid "Successfully imported key."
-msgstr "サーバーから鍵を取り込みました。"
+msgstr "鍵を取り込みました。"
 
 msgid "Support"
 msgstr "サポート"
 
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid ""
 "Sure you want to quit Gajim?\n"
 "You won’t be able to send and receive messages if you do.\n"
@@ -4753,8 +4772,7 @@ msgstr ""
 "そうするとメッセージの送受信ができなくなります。\n"
 "\n"
 "その代わりに、Gajim のウィンドウを最小化するか完全に非表示にすることもできま"
-"す。 ウィンドウを元に戻すには、システムトレイの Gajim のアイコンを使用してく"
-"ださい。"
+"す。 {restore_hint}"
 
 msgid "Switch to Chat 1"
 msgstr "チャット1へ切替"
@@ -4923,9 +4941,8 @@ msgid ""
 "certificate"
 msgstr "プロバイダーの証明書の検証中に次の警告が発生しました"
 
-#, fuzzy
 msgid "The image could not be read from the clipboard."
-msgstr "選択された画像を読み込めませんでした。"
+msgstr "クリップボードから画像を読み込めませんでした。"
 
 msgid "The last message was written on a mobile client"
 msgstr "最新のメッセージはモバイルクライアントで書かれました"
@@ -5027,6 +5044,9 @@ msgstr ""
 "この談話室の調整は {encryption} での暗号化に適していません。この談話室で "
 "{encryption} を使用するには、非匿名かつメンバー限定である必要があります。"
 
+msgid "This clears the search query, filters, and results."
+msgstr ""
+
 msgid "This contact does not share their status with you"
 msgstr "この相手先はあなたと状況を共有しません"
 
@@ -5116,6 +5136,11 @@ msgstr ""
 "このメッセージは OpenPGP で暗号化されており、復号することができません。"
 
 msgid ""
+"This name is sent to the server as human readable name for this device. It "
+"may be utilized as part of device administration procedures."
+msgstr ""
+
+msgid ""
 "This participant will be removed and will be prevented from joining the chat "
 "again. You can specify a reason (optional)."
 msgstr ""
@@ -5177,9 +5202,6 @@ msgstr "3か月"
 
 msgid "Time Until Away"
 msgstr "「離席」までの時間"
-
-msgid "Time Until Not Available"
-msgstr "「不在」までの時間"
 
 msgid "Time Zone"
 msgstr "タイムゾーン"
@@ -5458,6 +5480,7 @@ msgstr "GSSAPI を使う"
 
 msgid "Use Gajim’s system tray icon to restore the window."
 msgstr ""
+"システムトレイの Gajim のアイコンをクリックして、ウィンドウを復元します。"
 
 msgid "Use HTTP2 for requests if there is server support"
 msgstr "サーバーが対応している場合はリクエストに HTTP2 を使用します"
@@ -5927,9 +5950,8 @@ msgctxt "User status"
 msgid "_Free for Chat"
 msgstr "チャット可 (_F)"
 
-#, fuzzy
 msgid "_Hide (Dock Icon)"
-msgstr "隠す (トレイアイコン) (_H)"
+msgstr "隠す (Dock アイコン) (_H)"
 
 msgid "_Hide (Tray Icon)"
 msgstr "隠す (トレイアイコン) (_H)"
@@ -6023,6 +6045,11 @@ msgstr "スパムを報告 (_R)"
 
 msgid "_Request"
 msgstr "申し込み (_R)"
+
+# (Mako)あえて訳さない
+#, fuzzy
+msgid "_Reset"
+msgstr "リセット"
 
 msgid "_Reset Value"
 msgstr "値をリセット (_R)"
@@ -6601,6 +6628,9 @@ msgstr "…またはここにドロップ"
 #~ msgid "Auto Extended Away Settings"
 #~ msgstr "自動長時間離席の設定"
 
+#~ msgid "Auto Not Available"
+#~ msgstr "自動で不在"
+
 #~ msgid "Autojoin"
 #~ msgstr "自動参加"
 
@@ -6636,6 +6666,10 @@ msgstr "…またはここにドロップ"
 
 #~ msgid "Ch_ange Subject"
 #~ msgstr "題を変更 (_A)"
+
+#~ msgid ""
+#~ "Change your status to \"Not Available\" after a certain amount of time"
+#~ msgstr "一定時間後、在席状況を\"不在\"に変えます"
 
 #~ msgid "Chat List"
 #~ msgstr "チャット一覧"
@@ -6772,6 +6806,9 @@ msgstr "…またはここにドロップ"
 
 #~ msgid "Copy info to clipboard"
 #~ msgstr "情報をクリップボードにコピー"
+
+#~ msgid "Correct Message"
+#~ msgstr "メッセージを訂正"
 
 #~ msgid "Correct the last message"
 #~ msgstr "最後のメッセージを修正"
@@ -7273,9 +7310,6 @@ msgstr "…またはここにドロップ"
 #~ msgid "Online Status"
 #~ msgstr "在席状況"
 
-#~ msgid "Open Link in Browser"
-#~ msgstr "リンク先をブラウザで開く"
-
 #~ msgid "Open Path"
 #~ msgstr "パスを開く"
 
@@ -7466,6 +7500,9 @@ msgstr "…またはここにドロップ"
 
 #~ msgid "Save as…"
 #~ msgstr "名前を付けて保存…"
+
+#~ msgid "Search all Chats"
+#~ msgstr "すべてのチャットを検索"
 
 #~ msgid "Search your conversation"
 #~ msgstr "会話を検索"
@@ -7707,6 +7744,9 @@ msgstr "…またはここにドロップ"
 #~ "このメッセージは XMPP 用の OpenPGP で暗号化されており、復号することができ"
 #~ "ません。このようなメッセージを扱うには OpenPGP プラグインをインストールし"
 #~ "てください。"
+
+#~ msgid "Time Until Not Available"
+#~ msgstr "「不在」までの時間"
 
 #~ msgid "Toggle Menu Bar"
 #~ msgstr "メニューバーを表示/非表示"

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:49+0000\n"
+"POT-Creation-Date: 2026-12-31 14:12+0000\n"
 "PO-Revision-Date: 2024-11-19 21:11+0000\n"
 "Last-Translator: Daniel Brötzmann <mailtrash@posteo.de>\n"
 "Language-Team: Dutch <https://translate.gajim.org/projects/gajim/master/nl/"
@@ -706,6 +706,10 @@ msgid "All Chats"
 msgstr "Alle gesprekstoestanden"
 
 #, fuzzy
+msgid "All Contacts"
+msgstr "Contacten"
+
+#, fuzzy
 msgid "All Messages"
 msgstr "Bericht"
 
@@ -919,9 +923,8 @@ msgstr "Auteurs"
 msgid "Auto Away"
 msgstr "Afwezig"
 
-#, fuzzy
-msgid "Auto Not Available"
-msgstr "Niet beschikbaar"
+msgid "Auto DND"
+msgstr ""
 
 msgid "Autodetect"
 msgstr "Automatisch herkennen"
@@ -967,6 +970,10 @@ msgstr "Afwezig"
 #, fuzzy
 msgid "Back"
 msgstr "Zo terug"
+
+#, fuzzy
+msgid "Back to Main Window"
+msgstr "Gedrag van vensters en tabbladen"
 
 msgid "Backup Error"
 msgstr ""
@@ -1195,9 +1202,6 @@ msgstr "Je bijnaam veranderen (Ctrl+N)"
 msgid "Change your status to \"Away\" after a certain amount of time"
 msgstr ""
 
-msgid "Change your status to \"Not Available\" after a certain amount of time"
-msgstr ""
-
 #, fuzzy, python-format
 msgid "Changed by %s"
 msgstr "Bijnaam veranderen"
@@ -1324,6 +1328,10 @@ msgstr ""
 #, fuzzy
 msgid "Click on contacts you would like to invite to this group chat."
 msgstr "%(jid)s is in dit groepsgesprek uitgenodigd"
+
+#, fuzzy
+msgid "Click to enlarge"
+msgstr "Klik om je avatar in te stellen"
 
 #, fuzzy
 msgid "Click to view location"
@@ -1544,6 +1552,10 @@ msgid "Conversations are stored on the server"
 msgstr "Deze sessie ZAL gearchiveerd worden op de server"
 
 #, fuzzy
+msgid "Copied to clipboard"
+msgstr "Info kopiëren naar klembord"
+
+#, fuzzy
 msgid "Copy"
 msgstr "JID kopiëren"
 
@@ -1588,10 +1600,6 @@ msgstr "Info kopiëren naar klembord"
 #, fuzzy
 msgid "Copy to clipboard"
 msgstr "Info kopiëren naar klembord"
-
-#, fuzzy
-msgid "Correct Message"
-msgstr "Bericht verwijderen"
 
 #, fuzzy
 msgid "Could Not Save File"
@@ -1819,6 +1827,10 @@ msgid "Device \"%s\""
 msgstr ""
 
 #, fuzzy
+msgid "Device Name"
+msgstr "Server"
+
+#, fuzzy
 msgid "Devices"
 msgstr "Server"
 
@@ -1975,6 +1987,10 @@ msgstr "Stuurt een bestand naar een contact"
 #, fuzzy
 msgid "Edit"
 msgstr "B_ewerken"
+
+#, fuzzy
+msgid "Edit Last Message"
+msgstr "Statusbericht"
 
 #, fuzzy
 msgid "Edit Shortcut"
@@ -2398,6 +2414,9 @@ msgstr "Zoeken"
 #, fuzzy, python-format
 msgid "Folder: %s"
 msgstr "Bestand: %s"
+
+msgid "Follow the \"Do Not Disturb\" mode of the system"
+msgstr ""
 
 msgid "For example: \"Julia is now online\""
 msgstr ""
@@ -3178,6 +3197,11 @@ msgstr ""
 msgid "Maximum file size for preview downloads"
 msgstr ""
 
+msgid ""
+"Maximum width of chats and search results in pixels. Set to 0 to disable the "
+"width limit."
+msgstr ""
+
 #, fuzzy
 msgid "Me"
 msgstr "Gemeen"
@@ -3691,6 +3715,10 @@ msgstr "Openen a_ls verwijzing"
 #, fuzzy
 msgid "Open folder"
 msgstr "_Bovenliggende map openen"
+
+#, fuzzy
+msgid "Open in Window"
+msgstr "Verwijzing openen in browser"
 
 msgid "OpenGL accelerated"
 msgstr ""
@@ -4473,6 +4501,7 @@ msgid ""
 "Requires:\n"
 "org.freedesktop.ScreenSaver or\n"
 "org.gnome.Mutter.IdleMonitor or\n"
+"pywayland (Wayland) or\n"
 "libxss"
 msgstr ""
 
@@ -4502,6 +4531,14 @@ msgstr "Gebr_uikersnaam"
 #, fuzzy
 msgid "Reset Hints"
 msgstr "Bericht verzonden"
+
+#, fuzzy
+msgid "Reset Search"
+msgstr "Zoeken"
+
+#, fuzzy
+msgid "Reset Search?"
+msgstr "Zoeken"
 
 msgid "Reset all chats to the current default value"
 msgstr ""
@@ -4681,10 +4718,6 @@ msgstr "Deelnemers"
 #, fuzzy
 msgid "Search Result"
 msgstr "Zoeken"
-
-#, fuzzy
-msgid "Search all Chats"
-msgstr "Zoeken in database"
 
 #, fuzzy
 msgid "Search all messages"
@@ -5643,6 +5676,9 @@ msgid ""
 "use {encryption} in this chat, it should be non-anonymous and members-only."
 msgstr ""
 
+msgid "This clears the search query, filters, and results."
+msgstr ""
+
 msgid "This contact does not share their status with you"
 msgstr ""
 
@@ -5736,6 +5772,11 @@ msgid ""
 msgstr "Dit bericht is versleuteld met OTR en kon niet ontsleuteld worden."
 
 msgid ""
+"This name is sent to the server as human readable name for this device. It "
+"may be utilized as part of device administration procedures."
+msgstr ""
+
+msgid ""
 "This participant will be removed and will be prevented from joining the chat "
 "again. You can specify a reason (optional)."
 msgstr ""
@@ -5801,10 +5842,6 @@ msgstr "Drie maanden"
 
 msgid "Time Until Away"
 msgstr ""
-
-#, fuzzy
-msgid "Time Until Not Available"
-msgstr "Niet beschikbaar"
 
 #, fuzzy
 msgid "Time Zone"
@@ -6756,6 +6793,10 @@ msgid "_Request"
 msgstr "Stem aanv_ragen"
 
 #, fuzzy
+msgid "_Reset"
+msgstr "Voorinstellingen"
+
+#, fuzzy
 msgid "_Reset Value"
 msgstr "He_rstellen naar standaardwaarden"
 
@@ -7343,6 +7384,10 @@ msgstr ""
 #~ msgid "Auto Extended Away Settings"
 #~ msgstr "Lang weg"
 
+#, fuzzy
+#~ msgid "Auto Not Available"
+#~ msgstr "Niet beschikbaar"
+
 #~ msgid "Autojoin"
 #~ msgstr "Automatisch deelnemen"
 
@@ -7525,6 +7570,10 @@ msgstr ""
 
 #~ msgid "Copy info to clipboard"
 #~ msgstr "Info kopiëren naar klembord"
+
+#, fuzzy
+#~ msgid "Correct Message"
+#~ msgstr "Bericht verwijderen"
 
 #, fuzzy
 #~ msgid "Correct the last message"
@@ -8001,9 +8050,6 @@ msgstr ""
 #~ msgid "Online Status"
 #~ msgstr "Status"
 
-#~ msgid "Open Link in Browser"
-#~ msgstr "Verwijzing openen in browser"
-
 #, fuzzy
 #~ msgid "Open Path"
 #~ msgstr "Openen"
@@ -8204,6 +8250,10 @@ msgstr ""
 #, fuzzy
 #~ msgid "Save as…"
 #~ msgstr "Opslaan _als"
+
+#, fuzzy
+#~ msgid "Search all Chats"
+#~ msgstr "Zoeken in database"
 
 #, fuzzy
 #~ msgid "Select File…"
@@ -8425,6 +8475,10 @@ msgstr ""
 #~ msgstr ""
 #~ "Dit bericht is versleuteld met Legacy OpenPGP en kon niet ontsleuteld "
 #~ "worden. Installeer de PGP-plug-in om deze berichten te verwerken."
+
+#, fuzzy
+#~ msgid "Time Until Not Available"
+#~ msgstr "Niet beschikbaar"
 
 #, fuzzy
 #~ msgid "Toggle Menu Bar"

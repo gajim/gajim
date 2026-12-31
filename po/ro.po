@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:49+0000\n"
+"POT-Creation-Date: 2026-12-31 14:12+0000\n"
 "PO-Revision-Date: 2024-06-18 14:17+0000\n"
 "Last-Translator: Simona Iacob <s@zp1.net>\n"
 "Language-Team: Romanian <https://translate.gajim.org/projects/gajim/master/"
@@ -670,6 +670,10 @@ msgid "All Chats"
 msgstr "Toate stările de chat"
 
 #, fuzzy
+msgid "All Contacts"
+msgstr "Contacte"
+
+#, fuzzy
 msgid "All Messages"
 msgstr "Mesaj"
 
@@ -867,8 +871,8 @@ msgstr "Autori"
 msgid "Auto Away"
 msgstr "Auto distanță"
 
-msgid "Auto Not Available"
-msgstr "Auto Nu este disponibil"
+msgid "Auto DND"
+msgstr ""
 
 msgid "Autodetect"
 msgstr "Autodetecție"
@@ -908,6 +912,10 @@ msgstr "Departe"
 
 msgid "Back"
 msgstr "Înapoi"
+
+#, fuzzy
+msgid "Back to Main Window"
+msgstr "Comportamentul ferestrei aplicației"
 
 msgid "Backup Error"
 msgstr ""
@@ -1122,11 +1130,6 @@ msgstr "Schimbă-ți poza de profil"
 msgid "Change your status to \"Away\" after a certain amount of time"
 msgstr "Schimbă-ți starea în \"Away\" după o anumită perioadă de timp"
 
-msgid "Change your status to \"Not Available\" after a certain amount of time"
-msgstr ""
-"Schimbați-vă statutul la \"Nu este disponibil\" după o anumită perioadă de "
-"timp"
-
 #, python-format
 msgid "Changed by %s"
 msgstr "Schimbat de %s"
@@ -1246,6 +1249,10 @@ msgid "Click on contacts you would like to invite to this group chat."
 msgstr ""
 "Faceți clic pe contactele pe care doriți să le invitați la acest chat de "
 "grup."
+
+#, fuzzy
+msgid "Click to enlarge"
+msgstr "Faceți clic pentru a vedea locația"
 
 msgid "Click to view location"
 msgstr "Faceți clic pentru a vedea locația"
@@ -1454,6 +1461,10 @@ msgstr "Conversațiile nu sunt stocate pe server"
 msgid "Conversations are stored on the server"
 msgstr "Conversațiile sunt stocate pe server"
 
+#, fuzzy
+msgid "Copied to clipboard"
+msgstr "Copiați în clipboard"
+
 msgid "Copy"
 msgstr "Copiați"
 
@@ -1492,10 +1503,6 @@ msgstr "Copiați în clipboard"
 
 msgid "Copy to clipboard"
 msgstr "Copiați în clipboard"
-
-#, fuzzy
-msgid "Correct Message"
-msgstr "Mesaje directe"
 
 #, fuzzy
 msgid "Could Not Save File"
@@ -1703,6 +1710,10 @@ msgstr ""
 msgid "Device \"%s\""
 msgstr "Dispozitiv \"%s\""
 
+#, fuzzy
+msgid "Device Name"
+msgstr "Dispozitive"
+
 msgid "Devices"
 msgstr "Dispozitive"
 
@@ -1853,6 +1864,10 @@ msgstr "Aruncați fișierele aici"
 #, fuzzy
 msgid "Edit"
 msgstr "_Editați"
+
+#, fuzzy
+msgid "Edit Last Message"
+msgstr "Mesaj de stare"
 
 #, fuzzy
 msgid "Edit Shortcut"
@@ -2242,6 +2257,9 @@ msgstr "Închideți căutarea"
 #, fuzzy, python-format
 msgid "Folder: %s"
 msgstr "Fișier: %s"
+
+msgid "Follow the \"Do Not Disturb\" mode of the system"
+msgstr ""
 
 msgid "For example: \"Julia is now online\""
 msgstr "De exemplu: \"Julia este acum online\""
@@ -2961,6 +2979,11 @@ msgstr "Marcați ca citit"
 msgid "Maximum file size for preview downloads"
 msgstr "Dimensiunea maximă a fișierului pentru descărcările de previzualizare"
 
+msgid ""
+"Maximum width of chats and search results in pixels. Set to 0 to disable the "
+"width limit."
+msgstr ""
+
 msgid "Me"
 msgstr "Eu"
 
@@ -3435,6 +3458,10 @@ msgstr "Deschideți ca _Link"
 
 msgid "Open folder"
 msgstr "Deschideți folderul"
+
+#, fuzzy
+msgid "Open in Window"
+msgstr "Deschideți link-ul în browser"
 
 msgid "OpenGL accelerated"
 msgstr "Accelerare OpenGL"
@@ -4172,6 +4199,7 @@ msgid ""
 "Requires:\n"
 "org.freedesktop.ScreenSaver or\n"
 "org.gnome.Mutter.IdleMonitor or\n"
+"pywayland (Wayland) or\n"
 "libxss"
 msgstr ""
 
@@ -4199,6 +4227,14 @@ msgstr "Resetare Dimensiune Font Interfață Utilizator"
 #, fuzzy
 msgid "Reset Hints"
 msgstr "Sfaturi de resetare"
+
+#, fuzzy
+msgid "Reset Search"
+msgstr "Căutare nouă"
+
+#, fuzzy
+msgid "Reset Search?"
+msgstr "Căutare nouă"
 
 msgid "Reset all chats to the current default value"
 msgstr "Resetați toate chat-urile la valoarea implicită curentă"
@@ -4357,9 +4393,6 @@ msgstr "Căutare Participanți…"
 
 msgid "Search Result"
 msgstr "Rezultatul căutării"
-
-msgid "Search all Chats"
-msgstr "Căutați toate chat-urile"
 
 #, fuzzy
 msgid "Search all messages"
@@ -5268,6 +5301,9 @@ msgstr ""
 "Pentru a utiliza OMEMO în acest chat, acesta trebuie să fie non-anonim și "
 "destinat exclusiv membrilor."
 
+msgid "This clears the search query, filters, and results."
+msgstr ""
+
 #, fuzzy
 msgid "This contact does not share their status with you"
 msgstr "Nu-și mai împărtășesc starea cu tine"
@@ -5357,6 +5393,11 @@ msgid ""
 msgstr "Acest mesaj a fost criptat cu OTR și nu a putut fi decriptat."
 
 msgid ""
+"This name is sent to the server as human readable name for this device. It "
+"may be utilized as part of device administration procedures."
+msgstr ""
+
+msgid ""
 "This participant will be removed and will be prevented from joining the chat "
 "again. You can specify a reason (optional)."
 msgstr ""
@@ -5422,9 +5463,6 @@ msgstr "Trei luni"
 
 msgid "Time Until Away"
 msgstr "Timp până la distanță"
-
-msgid "Time Until Not Available"
-msgstr "Timp până când nu este disponibil"
 
 #, fuzzy
 msgid "Time Zone"
@@ -6292,6 +6330,10 @@ msgstr "_Reportați spam-ul"
 msgid "_Request"
 msgstr "_Solicitare"
 
+#, fuzzy
+msgid "_Reset"
+msgstr "Resetare"
+
 msgid "_Reset Value"
 msgstr "_Resetați valoarea"
 
@@ -6876,6 +6918,9 @@ msgstr "...sau lăsați-o aici"
 #~ msgid "Auto Extended Away Settings"
 #~ msgstr "Setări de îndepărtare automată extinsă"
 
+#~ msgid "Auto Not Available"
+#~ msgstr "Auto Nu este disponibil"
+
 #~ msgid "Autojoin"
 #~ msgstr "Alăturare automată"
 
@@ -6913,6 +6958,12 @@ msgstr "...sau lăsați-o aici"
 
 #~ msgid "Ch_ange Subject"
 #~ msgstr "Sch_imbă subiectul"
+
+#~ msgid ""
+#~ "Change your status to \"Not Available\" after a certain amount of time"
+#~ msgstr ""
+#~ "Schimbați-vă statutul la \"Nu este disponibil\" după o anumită perioadă "
+#~ "de timp"
 
 #~ msgid "Chat List"
 #~ msgstr "Lista de chat"
@@ -7054,6 +7105,10 @@ msgstr "...sau lăsați-o aici"
 
 #~ msgid "Copy info to clipboard"
 #~ msgstr "Copierea informațiilor în clipboard"
+
+#, fuzzy
+#~ msgid "Correct Message"
+#~ msgstr "Mesaje directe"
 
 #~ msgid "Correct the last message"
 #~ msgstr "Corectați ultimul mesaj"
@@ -7563,9 +7618,6 @@ msgstr "...sau lăsați-o aici"
 #~ msgid "Online Status"
 #~ msgstr "Starea online"
 
-#~ msgid "Open Link in Browser"
-#~ msgstr "Deschideți link-ul în browser"
-
 #~ msgid "Open Path"
 #~ msgstr "Deschideți"
 
@@ -7758,6 +7810,9 @@ msgstr "...sau lăsați-o aici"
 
 #~ msgid "Save as…"
 #~ msgstr "Salvați ca…"
+
+#~ msgid "Search all Chats"
+#~ msgstr "Căutați toate chat-urile"
 
 #~ msgid "Select File…"
 #~ msgstr "Selectați File…"
@@ -8001,6 +8056,9 @@ msgstr "...sau lăsați-o aici"
 #~ "Acest mesaj a fost criptat cu OpenPGP pentru XMPP și nu a putut fi "
 #~ "decriptat. Puteți instala extensia OpenPGP pentru a gestiona aceste "
 #~ "mesaje."
+
+#~ msgid "Time Until Not Available"
+#~ msgstr "Timp până când nu este disponibil"
 
 #, fuzzy
 #~ msgid "Toggle Menu Bar"

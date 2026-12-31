@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:49+0000\n"
+"POT-Creation-Date: 2026-12-31 14:12+0000\n"
 "PO-Revision-Date: 2026-07-25 03:20+0000\n"
 "Last-Translator: \"Woojae, Park\" <nikescar@gmail.com>\n"
 "Language-Team: Korean <https://translate.gajim.org/projects/gajim/master/ko/"
@@ -637,6 +637,10 @@ msgstr "모든 대화 상태"
 msgid "All Chats"
 msgstr "모든 대화"
 
+#, fuzzy
+msgid "All Contacts"
+msgstr "연락처"
+
 msgid "All Messages"
 msgstr "모든 메시지"
 
@@ -826,8 +830,8 @@ msgstr "작성자"
 msgid "Auto Away"
 msgstr "자동 자리 비움"
 
-msgid "Auto Not Available"
-msgstr "자동 부재중"
+msgid "Auto DND"
+msgstr ""
 
 msgid "Autodetect"
 msgstr "자동 감지"
@@ -866,6 +870,10 @@ msgstr "자리 비움"
 
 msgid "Back"
 msgstr "뒤로"
+
+#, fuzzy
+msgid "Back to Main Window"
+msgstr "애플리케이션 창 동작"
 
 msgid "Backup Error"
 msgstr "백업 오류"
@@ -1071,9 +1079,6 @@ msgstr "프로필 사진 변경"
 msgid "Change your status to \"Away\" after a certain amount of time"
 msgstr "일정 시간 후 상태를 \"자리 비움\"으로 변경"
 
-msgid "Change your status to \"Not Available\" after a certain amount of time"
-msgstr "일정 시간 후 상태를 \"부재중\"으로 변경"
-
 #, python-format
 msgid "Changed by %s"
 msgstr "%s님이 변경함"
@@ -1185,6 +1190,10 @@ msgstr ""
 
 msgid "Click on contacts you would like to invite to this group chat."
 msgstr "이 그룹 대화에 초대하려는 연락처를 클릭하세요."
+
+#, fuzzy
+msgid "Click to enlarge"
+msgstr "클릭하여 위치 보기"
 
 msgid "Click to view location"
 msgstr "클릭하여 위치 보기"
@@ -1387,6 +1396,10 @@ msgstr "대화가 서버에 저장되지 않습니다"
 msgid "Conversations are stored on the server"
 msgstr "대화가 서버에 저장됩니다"
 
+#, fuzzy
+msgid "Copied to clipboard"
+msgstr "클립보드에 복사"
+
 msgid "Copy"
 msgstr "복사"
 
@@ -1425,9 +1438,6 @@ msgstr "클립보드에 복사"
 
 msgid "Copy to clipboard"
 msgstr "클립보드에 복사"
-
-msgid "Correct Message"
-msgstr "메시지 수정"
 
 msgid "Could Not Save File"
 msgstr "파일을 저장할 수 없습니다"
@@ -1616,6 +1626,10 @@ msgstr "이 연결에 사용된 인증서에 대한 세부정보"
 msgid "Device \"%s\""
 msgstr "장치 \"%s\""
 
+#, fuzzy
+msgid "Device Name"
+msgstr "장치"
+
 msgid "Devices"
 msgstr "장치"
 
@@ -1755,6 +1769,10 @@ msgstr "여기에 파일을 끌어다 놓으세요"
 
 msgid "Edit"
 msgstr "편집"
+
+#, fuzzy
+msgid "Edit Last Message"
+msgstr "상태 메시지"
 
 msgid "Edit Shortcut"
 msgstr "단축키 편집"
@@ -2118,6 +2136,9 @@ msgstr "검색에 포커스"
 #, python-format
 msgid "Folder: %s"
 msgstr "폴더: %s"
+
+msgid "Follow the \"Do Not Disturb\" mode of the system"
+msgstr ""
 
 msgid "For example: \"Julia is now online\""
 msgstr "예: \"Julia가 이제 온라인입니다\""
@@ -2799,6 +2820,11 @@ msgstr "읽음으로 표시"
 msgid "Maximum file size for preview downloads"
 msgstr "미리보기 다운로드의 최대 파일 크기"
 
+msgid ""
+"Maximum width of chats and search results in pixels. Set to 0 to disable the "
+"width limit."
+msgstr ""
+
 msgid "Me"
 msgstr "나"
 
@@ -3248,6 +3274,10 @@ msgstr "링크로 열기(_L)"
 
 msgid "Open folder"
 msgstr "폴더 열기"
+
+#, fuzzy
+msgid "Open in Window"
+msgstr "브라우저에서 링크 열기(_B)"
 
 msgid "OpenGL accelerated"
 msgstr "OpenGL 가속화"
@@ -3936,10 +3966,12 @@ msgstr "서버에서 검색 양식 요청 중"
 msgid "Required"
 msgstr "필수"
 
+#, fuzzy
 msgid ""
 "Requires:\n"
 "org.freedesktop.ScreenSaver or\n"
 "org.gnome.Mutter.IdleMonitor or\n"
+"pywayland (Wayland) or\n"
 "libxss"
 msgstr ""
 "필요:\n"
@@ -3967,6 +3999,14 @@ msgstr "글꼴 크기 재설정"
 
 msgid "Reset Hints"
 msgstr "힌트 재설정"
+
+#, fuzzy
+msgid "Reset Search"
+msgstr "새 검색"
+
+#, fuzzy
+msgid "Reset Search?"
+msgstr "새 검색"
 
 msgid "Reset all chats to the current default value"
 msgstr "모든 대화를 현재 기본값으로 재설정"
@@ -4115,9 +4155,6 @@ msgstr "참가자 검색…"
 
 msgid "Search Result"
 msgstr "검색 결과"
-
-msgid "Search all Chats"
-msgstr "모든 대화 검색"
 
 msgid "Search all messages"
 msgstr "모든 메시지 검색"
@@ -4954,6 +4991,9 @@ msgstr ""
 "이 대화의 구성은 {encryption} 암호화에 적합하지 않습니다. 이 대화에서 "
 "{encryption}을 사용하려면 비익명이어야 하며 회원 전용이어야 합니다."
 
+msgid "This clears the search query, filters, and results."
+msgstr ""
+
 msgid "This contact does not share their status with you"
 msgstr "이 연락처는 귀하와 상태를 공유하지 않습니다"
 
@@ -5040,6 +5080,11 @@ msgid ""
 msgstr "이 메시지는 XMPP용 OpenPGP로 암호화되었으며 복호화할 수 없습니다."
 
 msgid ""
+"This name is sent to the server as human readable name for this device. It "
+"may be utilized as part of device administration procedures."
+msgstr ""
+
+msgid ""
 "This participant will be removed and will be prevented from joining the chat "
 "again. You can specify a reason (optional)."
 msgstr ""
@@ -5100,9 +5145,6 @@ msgid "Three Months"
 msgstr "3개월"
 
 msgid "Time Until Away"
-msgstr "자리 비움까지 시간"
-
-msgid "Time Until Not Available"
 msgstr "자리 비움까지 시간"
 
 msgid "Time Zone"
@@ -5937,6 +5979,10 @@ msgstr "스팸 신고(_R)"
 msgid "_Request"
 msgstr "요청(_R)"
 
+#, fuzzy
+msgid "_Reset"
+msgstr "재설정"
+
 msgid "_Reset Value"
 msgstr "값 재설정(_R)"
 
@@ -6132,6 +6178,13 @@ msgstr "…또는 여기에 놓으세요"
 #~ msgid "Agent name"
 #~ msgstr "계정 이름: "
 
+#~ msgid "Auto Not Available"
+#~ msgstr "자동 부재중"
+
+#~ msgid ""
+#~ "Change your status to \"Not Available\" after a certain amount of time"
+#~ msgstr "일정 시간 후 상태를 \"부재중\"으로 변경"
+
 #~ msgid ""
 #~ "Click messages to select them\n"
 #~ "(Ctrl + Double Click to deselect)"
@@ -6145,6 +6198,9 @@ msgstr "…또는 여기에 놓으세요"
 
 #~ msgid "Common Name (CN): "
 #~ msgstr "일반 이름 (CN): "
+
+#~ msgid "Correct Message"
+#~ msgstr "메시지 수정"
 
 #, python-format
 #~ msgid "Do you want to block %(name)s?"
@@ -6234,6 +6290,9 @@ msgstr "…또는 여기에 놓으세요"
 #~ msgid "SHA-256:"
 #~ msgstr "SHA-256:"
 
+#~ msgid "Search all Chats"
+#~ msgstr "모든 대화 검색"
+
 #~ msgid ""
 #~ "Separate profile files completely (even history database and plugins)"
 #~ msgstr "프로필 파일 완전 분리 (기록 데이터베이스 및 플러그인 포함)"
@@ -6251,6 +6310,9 @@ msgstr "…또는 여기에 놓으세요"
 
 #~ msgid "Subject Alt Names: "
 #~ msgstr "주체 대체 이름: "
+
+#~ msgid "Time Until Not Available"
+#~ msgstr "자리 비움까지 시간"
 
 #~ msgid "Use defined profile in configuration directory"
 #~ msgstr "설정 디렉터리에 정의된 프로필 사용"

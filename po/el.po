@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:49+0000\n"
+"POT-Creation-Date: 2026-12-31 14:12+0000\n"
 "PO-Revision-Date: 2026-03-29 09:19+0000\n"
 "Last-Translator: Suiberis <suiberis@proton.me>\n"
 "Language-Team: Greek <https://translate.gajim.org/projects/gajim/master/el/"
@@ -721,6 +721,10 @@ msgid "All Chats"
 msgstr "Όλες οι καταστάσεις"
 
 #, fuzzy
+msgid "All Contacts"
+msgstr "Επαφές"
+
+#, fuzzy
 msgid "All Messages"
 msgstr "Μήνυμα"
 
@@ -931,9 +935,8 @@ msgstr "Αμερική/Πορτ-Ο-Πρενς"
 msgid "Auto Away"
 msgstr "Απομακρυσμένος"
 
-#, fuzzy
-msgid "Auto Not Available"
-msgstr "Μη διαθέσιμος"
+msgid "Auto DND"
+msgstr ""
 
 msgid "Autodetect"
 msgstr ""
@@ -981,6 +984,9 @@ msgstr "Απομακρυσμένος"
 #, fuzzy
 msgid "Back"
 msgstr "Πίσω σύντομα"
+
+msgid "Back to Main Window"
+msgstr ""
 
 msgid "Backup Error"
 msgstr ""
@@ -1209,9 +1215,6 @@ msgstr "Αλλαγή _ψευδώνυμου"
 msgid "Change your status to \"Away\" after a certain amount of time"
 msgstr ""
 
-msgid "Change your status to \"Not Available\" after a certain amount of time"
-msgstr ""
-
 #, fuzzy, python-format
 msgid "Changed by %s"
 msgstr "Αλλαγή _ψευδώνυμου"
@@ -1338,6 +1341,10 @@ msgstr ""
 #, fuzzy
 msgid "Click on contacts you would like to invite to this group chat."
 msgstr "Ο %(nick)s πετάχτηκε έξω από τον %(who)s: %(reason)s"
+
+#, fuzzy
+msgid "Click to enlarge"
+msgstr "_Αντιγραφή τοποθεσίας δεσμού"
 
 #, fuzzy
 msgid "Click to view location"
@@ -1565,6 +1572,10 @@ msgid "Conversations are stored on the server"
 msgstr "Δεν είστε συνδεδεμένος στο διακομιστή"
 
 #, fuzzy
+msgid "Copied to clipboard"
+msgstr "_Αντιγραφή τοποθεσίας δεσμού"
+
+#, fuzzy
 msgid "Copy"
 msgstr "Δωμάτιο:"
 
@@ -1610,10 +1621,6 @@ msgstr "_Αντιγραφή τοποθεσίας δεσμού"
 #, fuzzy
 msgid "Copy to clipboard"
 msgstr "_Αντιγραφή τοποθεσίας δεσμού"
-
-#, fuzzy
-msgid "Correct Message"
-msgstr "Προεπιλεγμένα μηνύματα κατάστασης"
 
 #, fuzzy
 msgid "Could Not Save File"
@@ -1842,6 +1849,10 @@ msgid "Device \"%s\""
 msgstr ""
 
 #, fuzzy
+msgid "Device Name"
+msgstr "Εξυπηρετητής"
+
+#, fuzzy
 msgid "Devices"
 msgstr "Εξυπηρετητής"
 
@@ -1998,6 +2009,10 @@ msgstr "Αποστολή αρχείου σε μία επαφή"
 #, fuzzy
 msgid "Edit"
 msgstr "Ε_πεξεργασία"
+
+#, fuzzy
+msgid "Edit Last Message"
+msgstr "Μήνυμα κατάστασης"
 
 msgid "Edit Shortcut"
 msgstr ""
@@ -2418,6 +2433,9 @@ msgstr "Αναζήτηση"
 #, fuzzy, python-format
 msgid "Folder: %s"
 msgstr "Αρχείο: %s"
+
+msgid "Follow the \"Do Not Disturb\" mode of the system"
+msgstr ""
 
 msgid "For example: \"Julia is now online\""
 msgstr ""
@@ -3194,6 +3212,11 @@ msgstr ""
 msgid "Maximum file size for preview downloads"
 msgstr ""
 
+msgid ""
+"Maximum width of chats and search results in pixels. Set to 0 to disable the "
+"width limit."
+msgstr ""
+
 #, fuzzy
 msgid "Me"
 msgstr "Γερμανικά"
@@ -3711,6 +3734,10 @@ msgstr "Το άνοιγμα του συνδέσμου απέτυχε"
 #, fuzzy
 msgid "Open folder"
 msgstr "_Άνοιγμα του περιέχοντος φακέλου"
+
+#, fuzzy
+msgid "Open in Window"
+msgstr "_Άνοιγμα δεσμού στον περιηγητή"
 
 msgid "OpenGL accelerated"
 msgstr ""
@@ -4510,6 +4537,7 @@ msgid ""
 "Requires:\n"
 "org.freedesktop.ScreenSaver or\n"
 "org.gnome.Mutter.IdleMonitor or\n"
+"pywayland (Wayland) or\n"
 "libxss"
 msgstr ""
 
@@ -4540,6 +4568,14 @@ msgstr "Όν_ομα χρήστη:"
 #, fuzzy
 msgid "Reset Hints"
 msgstr "Το μήνυμα στάλθηκε"
+
+#, fuzzy
+msgid "Reset Search"
+msgstr "Αναζήτηση"
+
+#, fuzzy
+msgid "Reset Search?"
+msgstr "Αναζήτηση"
 
 msgid "Reset all chats to the current default value"
 msgstr ""
@@ -4718,10 +4754,6 @@ msgstr "Συμμετέχοντες"
 #, fuzzy
 msgid "Search Result"
 msgstr "Αναζήτηση"
-
-#, fuzzy
-msgid "Search all Chats"
-msgstr "_Αναζήτηση στη βάση δεδομένων"
 
 #, fuzzy
 msgid "Search all messages"
@@ -5676,6 +5708,9 @@ msgid ""
 "use {encryption} in this chat, it should be non-anonymous and members-only."
 msgstr ""
 
+msgid "This clears the search query, filters, and results."
+msgstr ""
+
 msgid "This contact does not share their status with you"
 msgstr ""
 
@@ -5765,6 +5800,11 @@ msgid ""
 msgstr ""
 
 msgid ""
+"This name is sent to the server as human readable name for this device. It "
+"may be utilized as part of device administration procedures."
+msgstr ""
+
+msgid ""
 "This participant will be removed and will be prevented from joining the chat "
 "again. You can specify a reason (optional)."
 msgstr ""
@@ -5829,10 +5869,6 @@ msgstr ""
 
 msgid "Time Until Away"
 msgstr ""
-
-#, fuzzy
-msgid "Time Until Not Available"
-msgstr "Μη διαθέσιμος"
 
 #, fuzzy
 msgid "Time Zone"
@@ -6781,6 +6817,10 @@ msgid "_Request"
 msgstr "_Φωνή"
 
 #, fuzzy
+msgid "_Reset"
+msgstr "_Παρουσία"
+
+#, fuzzy
 msgid "_Reset Value"
 msgstr "Επανα_φορά προεπιλεγμένων χρωμάτων"
 
@@ -7348,6 +7388,10 @@ msgstr ""
 #~ msgstr "Η δημοσιοποίηση της vCard απέτυχε"
 
 #, fuzzy
+#~ msgid "Auto Not Available"
+#~ msgstr "Μη διαθέσιμος"
+
+#, fuzzy
 #~ msgid "Autojoin"
 #~ msgstr "Αυτόματη είσοδος"
 
@@ -7506,6 +7550,10 @@ msgstr ""
 #, fuzzy
 #~ msgid "Copy info to clipboard"
 #~ msgstr "_Αντιγραφή τοποθεσίας δεσμού"
+
+#, fuzzy
+#~ msgid "Correct Message"
+#~ msgstr "Προεπιλεγμένα μηνύματα κατάστασης"
 
 #, fuzzy
 #~ msgid "Correct the last message"
@@ -7869,10 +7917,6 @@ msgstr ""
 #~ msgstr "Κατάσταση"
 
 #, fuzzy
-#~ msgid "Open Link in Browser"
-#~ msgstr "_Άνοιγμα δεσμού στον περιηγητή"
-
-#, fuzzy
 #~ msgid "Open Path"
 #~ msgstr "OpenPGP: "
 
@@ -8012,6 +8056,10 @@ msgstr ""
 #, fuzzy
 #~ msgid "Save as…"
 #~ msgstr "Έχει"
+
+#, fuzzy
+#~ msgid "Search all Chats"
+#~ msgstr "_Αναζήτηση στη βάση δεδομένων"
 
 #, fuzzy
 #~ msgid "Select File…"
@@ -8194,6 +8242,10 @@ msgstr ""
 #, fuzzy
 #~ msgid "This is your XMPP address"
 #~ msgstr "Α_ντιγραφή JID/Email διεύθυνσης"
+
+#, fuzzy
+#~ msgid "Time Until Not Available"
+#~ msgstr "Μη διαθέσιμος"
 
 #, fuzzy
 #~ msgid "Toggle Menu Bar"

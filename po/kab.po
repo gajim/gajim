@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:49+0000\n"
+"POT-Creation-Date: 2026-12-31 14:12+0000\n"
 "PO-Revision-Date: 2026-02-22 20:19+0000\n"
 "Last-Translator: Agurzil n Ǧerǧer <massiin@proton.me>\n"
 "Language-Team: Kabyle <https://translate.gajim.org/projects/gajim/master/kab/"
@@ -641,6 +641,10 @@ msgid "All Chats"
 msgstr ""
 
 #, fuzzy
+msgid "All Contacts"
+msgstr "Inermisen"
+
+#, fuzzy
 msgid "All Messages"
 msgstr "Iznan usriden"
 
@@ -825,7 +829,7 @@ msgstr "Imeskaren"
 msgid "Auto Away"
 msgstr ""
 
-msgid "Auto Not Available"
+msgid "Auto DND"
 msgstr ""
 
 msgid "Autodetect"
@@ -865,6 +869,10 @@ msgstr ""
 
 msgid "Back"
 msgstr "Uɣal"
+
+#, fuzzy
+msgid "Back to Main Window"
+msgstr "Tiddin n usfaylu n usnas"
 
 msgid "Backup Error"
 msgstr ""
@@ -1071,9 +1079,6 @@ msgstr "Snifel tugna n umaɣnu-ik·im"
 msgid "Change your status to \"Away\" after a certain amount of time"
 msgstr "Snifel addad-ik·im ɣer \"Iɣab\" seld kra n wakud"
 
-msgid "Change your status to \"Not Available\" after a certain amount of time"
-msgstr "Snifel addad-ik·im ɣer \"Ulac-it\" seld kra n wakud"
-
 #, python-format
 msgid "Changed by %s"
 msgstr "Yettusnifel sɣur %s"
@@ -1182,6 +1187,10 @@ msgstr ""
 
 msgid "Click on contacts you would like to invite to this group chat."
 msgstr "Sit ɣef yinermisen i tebɣiḍ ad d-tɛerḍeḍ ɣer ugraw-agi n udiwenni."
+
+#, fuzzy
+msgid "Click to enlarge"
+msgstr "Sit akken ad twaliḍ ideg"
 
 msgid "Click to view location"
 msgstr "Sit akken ad twaliḍ ideg"
@@ -1378,6 +1387,10 @@ msgstr "Iselkten ur ttwaseklasen ara ɣef uqeddac"
 msgid "Conversations are stored on the server"
 msgstr "Iselkten ttwaseklasen deg uqeddac"
 
+#, fuzzy
+msgid "Copied to clipboard"
+msgstr "Nɣel ɣer tecfawit"
+
 msgid "Copy"
 msgstr "Nɣel"
 
@@ -1416,9 +1429,6 @@ msgstr "Nɣel ɣer Tecfawit"
 
 msgid "Copy to clipboard"
 msgstr "Nɣel ɣer tecfawit"
-
-msgid "Correct Message"
-msgstr "Seɣti izen"
 
 msgid "Could Not Save File"
 msgstr "Ur izmir ara ad isekles afaylu"
@@ -1612,6 +1622,10 @@ msgstr "Talqayt ɣef uselkin yettwasqedcen sɣur tuqqna-agi"
 msgid "Device \"%s\""
 msgstr "Ibenk \"%s\""
 
+#, fuzzy
+msgid "Device Name"
+msgstr "Ibenkan"
+
 msgid "Devices"
 msgstr "Ibenkan"
 
@@ -1747,6 +1761,10 @@ msgstr "Sers ifuyla dagi"
 
 msgid "Edit"
 msgstr "Ẓreg"
+
+#, fuzzy
+msgid "Edit Last Message"
+msgstr "Izen n waddad"
 
 msgid "Edit Shortcut"
 msgstr "Ẓreg anegzum"
@@ -2109,6 +2127,9 @@ msgstr "Asaḍas n unadi"
 #, python-format
 msgid "Folder: %s"
 msgstr "Akaram: %s"
+
+msgid "Follow the \"Do Not Disturb\" mode of the system"
+msgstr ""
 
 msgid "For example: \"Julia is now online\""
 msgstr "Amedya: \"Julia tura deg uẓeṭṭa\""
@@ -2781,6 +2802,11 @@ msgstr ""
 msgid "Maximum file size for preview downloads"
 msgstr ""
 
+msgid ""
+"Maximum width of chats and search results in pixels. Set to 0 to disable the "
+"width limit."
+msgstr ""
+
 msgid "Me"
 msgstr ""
 
@@ -3235,6 +3261,10 @@ msgstr ""
 
 msgid "Open folder"
 msgstr ""
+
+#, fuzzy
+msgid "Open in Window"
+msgstr "Sfeḍ afaylu"
 
 msgid "OpenGL accelerated"
 msgstr ""
@@ -3923,6 +3953,7 @@ msgid ""
 "Requires:\n"
 "org.freedesktop.ScreenSaver or\n"
 "org.gnome.Mutter.IdleMonitor or\n"
+"pywayland (Wayland) or\n"
 "libxss"
 msgstr ""
 
@@ -3946,6 +3977,14 @@ msgstr ""
 
 msgid "Reset Hints"
 msgstr ""
+
+#, fuzzy
+msgid "Reset Search"
+msgstr "Asaḍas n unadi"
+
+#, fuzzy
+msgid "Reset Search?"
+msgstr "Asaḍas n unadi"
 
 msgid "Reset all chats to the current default value"
 msgstr ""
@@ -4094,9 +4133,6 @@ msgstr "Nadi Imttekkiyen…"
 
 msgid "Search Result"
 msgstr "Agmuḍ n unadi"
-
-msgid "Search all Chats"
-msgstr "Nadi akk idiwenniyen"
 
 #, fuzzy
 msgid "Search all messages"
@@ -4934,6 +4970,9 @@ msgstr ""
 "ad t-sqedcen deg udiwenni-agi, ilaq ad yili war udrig arnu s wudem n "
 "iɛeggalen kan."
 
+msgid "This clears the search query, filters, and results."
+msgstr ""
+
 msgid "This contact does not share their status with you"
 msgstr "Anermis-agi ur ibeṭṭu ara addad-is yid-k"
 
@@ -5022,6 +5061,11 @@ msgid ""
 msgstr "Izen-agi yettwawgelhen s OTR yerna ur yezmir ara ad yettwazmek."
 
 msgid ""
+"This name is sent to the server as human readable name for this device. It "
+"may be utilized as part of device administration procedures."
+msgstr ""
+
+msgid ""
 "This participant will be removed and will be prevented from joining the chat "
 "again. You can specify a reason (optional)."
 msgstr ""
@@ -5083,9 +5127,6 @@ msgid "Three Months"
 msgstr "Kraḍ n wayyuren"
 
 msgid "Time Until Away"
-msgstr ""
-
-msgid "Time Until Not Available"
 msgstr ""
 
 msgid "Time Zone"
@@ -5921,6 +5962,10 @@ msgstr ""
 msgid "_Request"
 msgstr ""
 
+#, fuzzy
+msgid "_Reset"
+msgstr "Iɣewwaṛen uzwiren"
+
 msgid "_Reset Value"
 msgstr ""
 
@@ -6118,6 +6163,10 @@ msgstr ""
 #~ msgid "Audio Preview"
 #~ msgstr "Taskant n umeslaw"
 
+#~ msgid ""
+#~ "Change your status to \"Not Available\" after a certain amount of time"
+#~ msgstr "Snifel addad-ik·im ɣer \"Ulac-it\" seld kra n wakud"
+
 #~ msgid "Choose Emoji"
 #~ msgstr "Fren Imujit"
 
@@ -6133,6 +6182,9 @@ msgstr ""
 #~ msgstr ""
 #~ "Sit ɣef yiznan akken ad ten-tferneḍ\n"
 #~ "(Ctrl + Sit snat tikal i ufran)"
+
+#~ msgid "Correct Message"
+#~ msgstr "Seɣti izen"
 
 #, python-format
 #~ msgid "Do you want to block %(name)s?"
@@ -6200,6 +6252,9 @@ msgstr ""
 
 #~ msgid "Reason (optional)"
 #~ msgstr "Tamentilt (afrayan)"
+
+#~ msgid "Search all Chats"
+#~ msgstr "Nadi akk idiwenniyen"
 
 #~ msgid "Start/stop playback"
 #~ msgstr "Bdu/seḥbes taɣuri"

@@ -16,8 +16,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:49+0000\n"
-"PO-Revision-Date: 2026-12-03 01:20+0000\n"
+"POT-Creation-Date: 2026-12-31 14:12+0000\n"
+"PO-Revision-Date: 2026-12-29 05:20+0000\n"
 "Last-Translator: Footboard3754 <Footboard3754@users.noreply.translate.gajim."
 "org>\n"
 "Language-Team: Chinese (Simplified) <https://translate.gajim.org/projects/"
@@ -645,6 +645,9 @@ msgstr "所有聊天状态"
 msgid "All Chats"
 msgstr "所有聊天"
 
+msgid "All Contacts"
+msgstr "所有联系人"
+
 msgid "All Messages"
 msgstr "所有消息"
 
@@ -828,8 +831,8 @@ msgstr "作者"
 msgid "Auto Away"
 msgstr "自动离开"
 
-msgid "Auto Not Available"
-msgstr "自动不在"
+msgid "Auto DND"
+msgstr ""
 
 msgid "Autodetect"
 msgstr "自动检测"
@@ -868,6 +871,9 @@ msgstr "离开"
 
 msgid "Back"
 msgstr "返回"
+
+msgid "Back to Main Window"
+msgstr "返回主窗口"
 
 msgid "Backup Error"
 msgstr "备份错误"
@@ -955,7 +961,7 @@ msgid "Browse"
 msgstr "浏览"
 
 msgid "Browse history by date"
-msgstr "按日期浏览历史"
+msgstr "按日期浏览记录"
 
 #, python-format
 msgid "Browsing %(address)s using account %(account)s"
@@ -1070,9 +1076,6 @@ msgstr "更改头像"
 msgid "Change your status to \"Away\" after a certain amount of time"
 msgstr "将您的状态在一定时间后更改为“离开”"
 
-msgid "Change your status to \"Not Available\" after a certain amount of time"
-msgstr "将您的状态在一定时间后更改为“不在”"
-
 #, python-format
 msgid "Changed by %s"
 msgstr "由 %s 更改"
@@ -1142,7 +1145,7 @@ msgid "Choose Device"
 msgstr "选择设备"
 
 msgid "Choose History Export Directory"
-msgstr "选择历史导出目录"
+msgstr "选择记录导出目录"
 
 msgid "Choose Secret Key"
 msgstr "选择私钥"
@@ -1182,6 +1185,9 @@ msgstr "点击 Dock 栏中的 Gajim 图标以恢复窗口。"
 
 msgid "Click on contacts you would like to invite to this group chat."
 msgstr "点击要邀请加入此群聊的联系人。"
+
+msgid "Click to enlarge"
+msgstr "点击即可放大"
 
 msgid "Click to view location"
 msgstr "点击即可查看位置"
@@ -1382,6 +1388,9 @@ msgstr "对话不存储在服务器上"
 msgid "Conversations are stored on the server"
 msgstr "对话会存储在服务器上"
 
+msgid "Copied to clipboard"
+msgstr "已复制到剪贴板"
+
 msgid "Copy"
 msgstr "复制"
 
@@ -1418,9 +1427,6 @@ msgstr "复制到剪贴板"
 
 msgid "Copy to clipboard"
 msgstr "复制到剪贴板"
-
-msgid "Correct Message"
-msgstr "更正消息"
 
 msgid "Could Not Save File"
 msgstr "无法保存文件"
@@ -1607,6 +1613,9 @@ msgstr "此连接使用的证书详情"
 msgid "Device \"%s\""
 msgstr "设备“%s”"
 
+msgid "Device Name"
+msgstr "设备名称"
+
 msgid "Devices"
 msgstr "设备"
 
@@ -1745,6 +1754,9 @@ msgstr "将文件拖放到此处"
 
 msgid "Edit"
 msgstr "编辑"
+
+msgid "Edit Last Message"
+msgstr "编辑最后一条消息"
 
 msgid "Edit Shortcut"
 msgstr "编辑快捷键"
@@ -1952,7 +1964,7 @@ msgid "Export Finished"
 msgstr "导出已完成"
 
 msgid "Export History…"
-msgstr "导出历史…"
+msgstr "导出记录…"
 
 msgid "Export settings to a .json file"
 msgstr "将设置导出到 .json 文件"
@@ -1961,7 +1973,7 @@ msgid "Export your chat history from Gajim"
 msgstr "从 Gajim 中导出您的聊天记录"
 
 msgid "Exporting History..."
-msgstr "正在导出历史…"
+msgstr "正在导出记录…"
 
 msgid "Exporting your messages..."
 msgstr "正在导出您的消息…"
@@ -2104,6 +2116,9 @@ msgstr "聚焦搜索"
 #, python-format
 msgid "Folder: %s"
 msgstr "文件夹：%s"
+
+msgid "Follow the \"Do Not Disturb\" mode of the system"
+msgstr ""
 
 msgid "For example: \"Julia is now online\""
 msgstr "例如：“Julia 现在在线”"
@@ -2779,6 +2794,11 @@ msgstr "标记为已读"
 msgid "Maximum file size for preview downloads"
 msgstr "预览下载的最大文件大小"
 
+msgid ""
+"Maximum width of chats and search results in pixels. Set to 0 to disable the "
+"width limit."
+msgstr "聊天和搜索结果的最大宽度（像素）。设置为 0 可禁用宽度限制。"
+
 msgid "Me"
 msgstr "我"
 
@@ -2807,7 +2827,7 @@ msgid "Message"
 msgstr "消息"
 
 msgid "Message History"
-msgstr "消息历史"
+msgstr "消息记录"
 
 msgid "Message Receipts (✔)"
 msgstr "消息回执（✔）"
@@ -3224,6 +3244,9 @@ msgstr "以链接形式打开(_L)"
 
 msgid "Open folder"
 msgstr "打开文件夹"
+
+msgid "Open in Window"
+msgstr "在窗口中打开"
 
 msgid "OpenGL accelerated"
 msgstr "OpenGL 加速"
@@ -3795,7 +3818,7 @@ msgid "Remove Group…"
 msgstr "移除分组…"
 
 msgid "Remove History…"
-msgstr "移除历史…"
+msgstr "移除记录…"
 
 msgid "Remove Proxy"
 msgstr "移除代理"
@@ -3908,11 +3931,13 @@ msgid ""
 "Requires:\n"
 "org.freedesktop.ScreenSaver or\n"
 "org.gnome.Mutter.IdleMonitor or\n"
+"pywayland (Wayland) or\n"
 "libxss"
 msgstr ""
 "需要：\n"
 "org.freedesktop.ScreenSaver 或\n"
 "org.gnome.Mutter.IdleMonitor 或\n"
+"pywayland (Wayland) 或\n"
 "libxss"
 
 msgid "Requires: gnome-keyring or kwallet"
@@ -3935,6 +3960,12 @@ msgstr "重置字体大小"
 
 msgid "Reset Hints"
 msgstr "重置提示"
+
+msgid "Reset Search"
+msgstr "重置搜索"
+
+msgid "Reset Search?"
+msgstr "重置搜索？"
 
 msgid "Reset all chats to the current default value"
 msgstr "将所有聊天重置为当前默认设置"
@@ -4082,9 +4113,6 @@ msgstr "搜索参与者…"
 
 msgid "Search Result"
 msgstr "搜索结果"
-
-msgid "Search all Chats"
-msgstr "搜索所有聊天"
 
 msgid "Search all messages"
 msgstr "搜索所有消息"
@@ -4719,7 +4747,7 @@ msgid "Synchronize Chat History"
 msgstr "同步聊天记录"
 
 msgid "Synchronize History…"
-msgstr "同步历史…"
+msgstr "同步记录…"
 
 msgid "Synchronize group chat block list with other devices"
 msgstr "与其他设备同步群聊屏蔽列表"
@@ -4864,7 +4892,7 @@ msgid "There is no encryption method available for the chosen encryption."
 msgstr "所选加密方式没有可用的加密方法。"
 
 msgid "There is no more history"
-msgstr "没有更多的历史记录"
+msgstr "没有更多记录"
 
 msgid ""
 "There is no service at the address you entered, or it is not responding. "
@@ -4904,6 +4932,9 @@ msgid ""
 msgstr ""
 "此聊天的配置不适合使用 {encryption} 加密。要在此聊天中使用 {encryption}，聊天"
 "应为非匿名且仅成员。"
+
+msgid "This clears the search query, filters, and results."
+msgstr "此操作将清除搜索查询、筛选条件和结果。"
 
 msgid "This contact does not share their status with you"
 msgstr "此联系人未与您分享其状态"
@@ -4988,6 +5019,11 @@ msgid ""
 msgstr "此消息已使用新版 OpenPGP 加密且无法解密。"
 
 msgid ""
+"This name is sent to the server as human readable name for this device. It "
+"may be utilized as part of device administration procedures."
+msgstr "此名称将作为本设备的可读名称发送到服务器，可用于设备管理流程中。"
+
+msgid ""
 "This participant will be removed and will be prevented from joining the chat "
 "again. You can specify a reason (optional)."
 msgstr "此参与者将被移除，并将被禁止再次加入聊天。您可以指定原因（选填）。"
@@ -5047,9 +5083,6 @@ msgstr "三个月"
 
 msgid "Time Until Away"
 msgstr "离开倒计时"
-
-msgid "Time Until Not Available"
-msgstr "不在倒计时"
 
 msgid "Time Zone"
 msgstr "时区"
@@ -5872,6 +5905,9 @@ msgstr "举报垃圾信息(_R)"
 msgid "_Request"
 msgstr "请求(_R)"
 
+msgid "_Reset"
+msgstr "重置(_R)"
+
 msgid "_Reset Value"
 msgstr "重置值(_R)"
 
@@ -6469,6 +6505,9 @@ msgstr "…或将其拖放到此处"
 #~ msgid "Auto Extended Away Settings"
 #~ msgstr "自动延长离开设置"
 
+#~ msgid "Auto Not Available"
+#~ msgstr "自动不在"
+
 #~ msgid "Autojoin"
 #~ msgstr "自动加入"
 
@@ -6504,6 +6543,10 @@ msgstr "…或将其拖放到此处"
 
 #~ msgid "Ch_ange Subject"
 #~ msgstr "更改主题(_A)"
+
+#~ msgid ""
+#~ "Change your status to \"Not Available\" after a certain amount of time"
+#~ msgstr "将您的状态在一定时间后更改为“不在”"
 
 #~ msgid "Chat List"
 #~ msgstr "聊天列表"
@@ -6637,6 +6680,9 @@ msgstr "…或将其拖放到此处"
 
 #~ msgid "Copy info to clipboard"
 #~ msgstr "复制信息到剪贴板"
+
+#~ msgid "Correct Message"
+#~ msgstr "更正消息"
 
 #~ msgid "Correct the last message"
 #~ msgstr "更正最后一条消息"
@@ -7144,9 +7190,6 @@ msgstr "…或将其拖放到此处"
 #~ msgid "Online Status"
 #~ msgstr "在线状态"
 
-#~ msgid "Open Link in Browser"
-#~ msgstr "在浏览器中打开链接"
-
 #~ msgid "Open Path"
 #~ msgstr "打开路径"
 
@@ -7333,6 +7376,9 @@ msgstr "…或将其拖放到此处"
 
 #~ msgid "Save as…"
 #~ msgstr "另存为…"
+
+#~ msgid "Search all Chats"
+#~ msgstr "搜索所有聊天"
 
 #~ msgid "Search your conversation"
 #~ msgstr "搜索您的对话"
@@ -7573,6 +7619,9 @@ msgstr "…或将其拖放到此处"
 #~ msgstr ""
 #~ "此消息已使用 XMPP 专用 OpenPGP 加密且无法解密。您可以安装 OpenPGP 插件来处"
 #~ "理此类消息。"
+
+#~ msgid "Time Until Not Available"
+#~ msgstr "不在倒计时"
 
 #~ msgid "Toggle Menu Bar"
 #~ msgstr "切换菜单栏"

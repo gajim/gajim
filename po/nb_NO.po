@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:49+0000\n"
+"POT-Creation-Date: 2026-12-31 14:12+0000\n"
 "PO-Revision-Date: 2025-04-18 08:12+0000\n"
 "Last-Translator: lovetox <philipp@hoerist.com>\n"
 "Language-Team: Norwegian Bokmål <https://translate.gajim.org/projects/gajim/"
@@ -713,6 +713,10 @@ msgid "All Chats"
 msgstr "Alle samtalestatuser"
 
 #, fuzzy
+msgid "All Contacts"
+msgstr "Kontakter"
+
+#, fuzzy
 msgid "All Messages"
 msgstr "Melding"
 
@@ -923,9 +927,8 @@ msgstr "Utviklere:"
 msgid "Auto Away"
 msgstr "Borte"
 
-#, fuzzy
-msgid "Auto Not Available"
-msgstr "Ikke tilgjengelig"
+msgid "Auto DND"
+msgstr ""
 
 msgid "Autodetect"
 msgstr "Automatisk oppdaging"
@@ -972,6 +975,9 @@ msgstr "Borte"
 #, fuzzy
 msgid "Back"
 msgstr "Straks tilbake"
+
+msgid "Back to Main Window"
+msgstr ""
 
 msgid "Backup Error"
 msgstr ""
@@ -1199,9 +1205,6 @@ msgstr "Endre _kallenavnet ditt (Ctrl+N)"
 msgid "Change your status to \"Away\" after a certain amount of time"
 msgstr ""
 
-msgid "Change your status to \"Not Available\" after a certain amount of time"
-msgstr ""
-
 #, fuzzy, python-format
 msgid "Changed by %s"
 msgstr "Endre kallenavn"
@@ -1330,6 +1333,10 @@ msgstr ""
 #, fuzzy
 msgid "Click on contacts you would like to invite to this group chat."
 msgstr "%(jid)s har blitt invitert til dette rommet"
+
+#, fuzzy
+msgid "Click to enlarge"
+msgstr "Klikk for å sette din avatar"
 
 #, fuzzy
 msgid "Click to view location"
@@ -1553,6 +1560,10 @@ msgid "Conversations are stored on the server"
 msgstr "Denne økta VIL bli arkivert på tjeneren"
 
 #, fuzzy
+msgid "Copied to clipboard"
+msgstr "_Kopier lenke-plassering"
+
+#, fuzzy
 msgid "Copy"
 msgstr "Rom-JID"
 
@@ -1598,10 +1609,6 @@ msgstr "_Kopier lenke-plassering"
 #, fuzzy
 msgid "Copy to clipboard"
 msgstr "_Kopier lenke-plassering"
-
-#, fuzzy
-msgid "Correct Message"
-msgstr "Forvalgt melding"
 
 #, fuzzy
 msgid "Could Not Save File"
@@ -1829,6 +1836,10 @@ msgid "Device \"%s\""
 msgstr ""
 
 #, fuzzy
+msgid "Device Name"
+msgstr "Tjener"
+
+#, fuzzy
 msgid "Devices"
 msgstr "Tjener"
 
@@ -1981,6 +1992,10 @@ msgstr "Sender fil til en kontakt"
 #, fuzzy
 msgid "Edit"
 msgstr "_Rediger"
+
+#, fuzzy
+msgid "Edit Last Message"
+msgstr "Statusmelding"
 
 #, fuzzy
 msgid "Edit Shortcut"
@@ -2401,6 +2416,9 @@ msgstr "Søk"
 #, fuzzy, python-format
 msgid "Folder: %s"
 msgstr "Fil: %s"
+
+msgid "Follow the \"Do Not Disturb\" mode of the system"
+msgstr ""
 
 msgid "For example: \"Julia is now online\""
 msgstr ""
@@ -3183,6 +3201,11 @@ msgstr ""
 msgid "Maximum file size for preview downloads"
 msgstr ""
 
+msgid ""
+"Maximum width of chats and search results in pixels. Set to 0 to disable the "
+"width limit."
+msgstr ""
+
 #, fuzzy
 msgid "Me"
 msgstr "Slem"
@@ -3694,6 +3717,10 @@ msgstr "Åpne som _lenke"
 #, fuzzy
 msgid "Open folder"
 msgstr "Åpne _inneholdende mappe"
+
+#, fuzzy
+msgid "Open in Window"
+msgstr "_Åpne lenke i nettleser"
 
 msgid "OpenGL accelerated"
 msgstr ""
@@ -4485,6 +4512,7 @@ msgid ""
 "Requires:\n"
 "org.freedesktop.ScreenSaver or\n"
 "org.gnome.Mutter.IdleMonitor or\n"
+"pywayland (Wayland) or\n"
 "libxss"
 msgstr ""
 
@@ -4515,6 +4543,14 @@ msgstr "_Brukernavn:"
 #, fuzzy
 msgid "Reset Hints"
 msgstr "Melding sendt"
+
+#, fuzzy
+msgid "Reset Search"
+msgstr "Søk"
+
+#, fuzzy
+msgid "Reset Search?"
+msgstr "Søk"
 
 msgid "Reset all chats to the current default value"
 msgstr ""
@@ -4692,10 +4728,6 @@ msgstr "Deltakere"
 #, fuzzy
 msgid "Search Result"
 msgstr "Søk"
-
-#, fuzzy
-msgid "Search all Chats"
-msgstr "_Søk i databasen"
 
 #, fuzzy
 msgid "Search all messages"
@@ -5659,6 +5691,9 @@ msgid ""
 "use {encryption} in this chat, it should be non-anonymous and members-only."
 msgstr ""
 
+msgid "This clears the search query, filters, and results."
+msgstr ""
+
 msgid "This contact does not share their status with you"
 msgstr ""
 
@@ -5753,6 +5788,11 @@ msgid ""
 msgstr "Meldingen har blitt kryptert med OTR og kunne ikke dekrypteres."
 
 msgid ""
+"This name is sent to the server as human readable name for this device. It "
+"may be utilized as part of device administration procedures."
+msgstr ""
+
+msgid ""
 "This participant will be removed and will be prevented from joining the chat "
 "again. You can specify a reason (optional)."
 msgstr ""
@@ -5818,10 +5858,6 @@ msgstr "Tre måneder"
 
 msgid "Time Until Away"
 msgstr ""
-
-#, fuzzy
-msgid "Time Until Not Available"
-msgstr "Ikke tilgjengelig"
 
 #, fuzzy
 msgid "Time Zone"
@@ -6774,6 +6810,10 @@ msgid "_Request"
 msgstr "_Forespør stemmegratiale"
 
 #, fuzzy
+msgid "_Reset"
+msgstr "Forvalg"
+
+#, fuzzy
 msgid "_Reset Value"
 msgstr "_Tilbakestill til forvalg"
 
@@ -7345,6 +7385,10 @@ msgstr ""
 #~ msgid "Auto Extended Away Settings"
 #~ msgstr "Utvidet fravær"
 
+#, fuzzy
+#~ msgid "Auto Not Available"
+#~ msgstr "Ikke tilgjengelig"
+
 #~ msgid "Autojoin"
 #~ msgstr "Bli med automatisk"
 
@@ -7502,6 +7546,10 @@ msgstr ""
 #, fuzzy
 #~ msgid "Copy info to clipboard"
 #~ msgstr "_Kopier lenke-plassering"
+
+#, fuzzy
+#~ msgid "Correct Message"
+#~ msgstr "Forvalgt melding"
 
 #, fuzzy
 #~ msgid "Correct the last message"
@@ -7909,10 +7957,6 @@ msgstr ""
 #~ msgstr "Status"
 
 #, fuzzy
-#~ msgid "Open Link in Browser"
-#~ msgstr "_Åpne lenke i nettleser"
-
-#, fuzzy
 #~ msgid "Open Path"
 #~ msgstr "Åpne"
 
@@ -8084,6 +8128,10 @@ msgstr ""
 #, fuzzy
 #~ msgid "Save as…"
 #~ msgstr "Lagre _som"
+
+#, fuzzy
+#~ msgid "Search all Chats"
+#~ msgstr "_Søk i databasen"
 
 #, fuzzy
 #~ msgid "Select File…"
@@ -8297,6 +8345,10 @@ msgstr ""
 #~ "Meldingen har blitt kryptert med foreldet OpenPGP, og kunne ikke "
 #~ "dekrypteres. Du kan installere PGP-programtillegget for å håndtere de "
 #~ "meldingene."
+
+#, fuzzy
+#~ msgid "Time Until Not Available"
+#~ msgstr "Ikke tilgjengelig"
 
 #, fuzzy
 #~ msgid "Toggle Menu Bar"

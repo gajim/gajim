@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:49+0000\n"
+"POT-Creation-Date: 2026-12-31 14:12+0000\n"
 "PO-Revision-Date: 2026-05-11 01:20+0000\n"
 "Last-Translator: Ahmed Najmawi <iramosu@protonmail.com>\n"
 "Language-Team: Arabic <https://translate.gajim.org/projects/gajim/master/ar/"
@@ -660,6 +660,10 @@ msgstr "كل حالات الدردشات"
 msgid "All Chats"
 msgstr "كل الدردشات"
 
+#, fuzzy
+msgid "All Contacts"
+msgstr "المتراسلين"
+
 msgid "All Messages"
 msgstr "كل الرسائل"
 
@@ -847,8 +851,8 @@ msgstr "المؤلفون"
 msgid "Auto Away"
 msgstr "الغياب التلقائي"
 
-msgid "Auto Not Available"
-msgstr "«غير متاح» تلقائيًا"
+msgid "Auto DND"
+msgstr ""
 
 msgid "Autodetect"
 msgstr "التعرف تلقائيًا"
@@ -887,6 +891,10 @@ msgstr "غائب"
 
 msgid "Back"
 msgstr "عُد"
+
+#, fuzzy
+msgid "Back to Main Window"
+msgstr "سلوك نافذة التطبيق"
 
 msgid "Backup Error"
 msgstr "خطأ في النسخ الاحتياطي"
@@ -1092,9 +1100,6 @@ msgstr "غيِّر صورة لاحتك"
 msgid "Change your status to \"Away\" after a certain amount of time"
 msgstr "يغير حالتك إلى «غائب» بعد مدة زمنية معينة"
 
-msgid "Change your status to \"Not Available\" after a certain amount of time"
-msgstr "يغير حالتك إلى «غير متاح» بعد مدة زمنية معينة"
-
 #, python-format
 msgid "Changed by %s"
 msgstr "غُيِّر بواسطة %s"
@@ -1206,6 +1211,10 @@ msgstr ""
 
 msgid "Click on contacts you would like to invite to this group chat."
 msgstr "انقر على المتراسلين الذين تود دعوتهم إلى مجموعة الدردشة."
+
+#, fuzzy
+msgid "Click to enlarge"
+msgstr "انقر لعرض الموضع"
 
 msgid "Click to view location"
 msgstr "انقر لعرض الموضع"
@@ -1408,6 +1417,10 @@ msgstr "المحادثات غير مخزنة على الخادوم"
 msgid "Conversations are stored on the server"
 msgstr "المحادثات مخزنة على الخادوم"
 
+#, fuzzy
+msgid "Copied to clipboard"
+msgstr "انسخ إلى الحافظة"
+
 msgid "Copy"
 msgstr "انسخ"
 
@@ -1445,9 +1458,6 @@ msgstr "انسخ إلى الحافظة"
 
 msgid "Copy to clipboard"
 msgstr "انسخ إلى الحافظة"
-
-msgid "Correct Message"
-msgstr "صحِّح الرسالة"
 
 msgid "Could Not Save File"
 msgstr "تعذَّر حفظ الملف"
@@ -1637,6 +1647,10 @@ msgstr "تفاصيل الشهادة المستخدمة من قبل هذا الا
 msgid "Device \"%s\""
 msgstr "الجهاز «%s»"
 
+#, fuzzy
+msgid "Device Name"
+msgstr "الأجهزة"
+
 msgid "Devices"
 msgstr "الأجهزة"
 
@@ -1775,6 +1789,10 @@ msgstr "أفلِت الملفات هنا"
 
 msgid "Edit"
 msgstr "حرِّر"
+
+#, fuzzy
+msgid "Edit Last Message"
+msgstr "رسالة الحالة"
 
 msgid "Edit Shortcut"
 msgstr "حرِّر الاختصار"
@@ -2137,6 +2155,9 @@ msgstr "ركِّز البحث"
 #, python-format
 msgid "Folder: %s"
 msgstr "المجلد: %s"
+
+msgid "Follow the \"Do Not Disturb\" mode of the system"
+msgstr ""
 
 msgid "For example: \"Julia is now online\""
 msgstr "على سبيل المثال: «ياسر الآن مُتَّصِل»"
@@ -2819,6 +2840,11 @@ msgstr "علِّم كمقروءة"
 msgid "Maximum file size for preview downloads"
 msgstr "الحجم الأقصى للملفات لتنزيلات المعاينة"
 
+msgid ""
+"Maximum width of chats and search results in pixels. Set to 0 to disable the "
+"width limit."
+msgstr ""
+
 msgid "Me"
 msgstr "أنا"
 
@@ -3269,6 +3295,10 @@ msgstr "افتح كم_سار"
 
 msgid "Open folder"
 msgstr "افتح المجلد"
+
+#, fuzzy
+msgid "Open in Window"
+msgstr "افتح الوصلة في المتصفح"
 
 msgid "OpenGL accelerated"
 msgstr "مسرَّع بواسطة OpenGL"
@@ -3959,10 +3989,12 @@ msgstr "يطلب نموذج البحث من الخادوم"
 msgid "Required"
 msgstr "مطلوب"
 
+#, fuzzy
 msgid ""
 "Requires:\n"
 "org.freedesktop.ScreenSaver or\n"
 "org.gnome.Mutter.IdleMonitor or\n"
+"pywayland (Wayland) or\n"
 "libxss"
 msgstr ""
 "يتطلب:\n"
@@ -3990,6 +4022,14 @@ msgstr "صفِّر حجم الخط"
 
 msgid "Reset Hints"
 msgstr "تصفير التلميحات"
+
+#, fuzzy
+msgid "Reset Search"
+msgstr "بحث جديد"
+
+#, fuzzy
+msgid "Reset Search?"
+msgstr "بحث جديد"
 
 msgid "Reset all chats to the current default value"
 msgstr "صفِّر كل الدردشات إلى القيمة المبدئية الحالية"
@@ -4138,9 +4178,6 @@ msgstr "ابحث عن مشاركين…"
 
 msgid "Search Result"
 msgstr "نتيجة البحث"
-
-msgid "Search all Chats"
-msgstr "ابحث في كل الدردشات"
 
 #, fuzzy
 msgid "Search all messages"
@@ -4979,6 +5016,9 @@ msgstr ""
 "ضبط هذه الدردشة غير مناسب للتعميَّة باستخدام {encryption}. لاستخدام "
 "{encryption} في هذه الدردشة، يجب أن تكون غير مجهولة ومقتصرة على الأعضاء فقط."
 
+msgid "This clears the search query, filters, and results."
+msgstr ""
+
 msgid "This contact does not share their status with you"
 msgstr "هذا المتراسل لا يشارك حالته معك"
 
@@ -5064,6 +5104,11 @@ msgid ""
 msgstr "عميَّت هذه الرسالة باستخدام OpenPGP ل‍XMPP وتعذَّر فك تعميَّتها."
 
 msgid ""
+"This name is sent to the server as human readable name for this device. It "
+"may be utilized as part of device administration procedures."
+msgstr ""
+
+msgid ""
 "This participant will be removed and will be prevented from joining the chat "
 "again. You can specify a reason (optional)."
 msgstr ""
@@ -5125,9 +5170,6 @@ msgstr "ثلاثة أشهر"
 
 msgid "Time Until Away"
 msgstr "الوقت حتى الغياب"
-
-msgid "Time Until Not Available"
-msgstr "الوقت حتى تغيَّر الحالة"
 
 msgid "Time Zone"
 msgstr "المنطقة الزمنية"
@@ -5955,6 +5997,10 @@ msgstr "أ_بلغ عن رسائل مزعجة"
 msgid "_Request"
 msgstr "ا_طلب"
 
+#, fuzzy
+msgid "_Reset"
+msgstr "صفِّر"
+
 msgid "_Reset Value"
 msgstr "_صفِّر القيمة"
 
@@ -6327,6 +6373,9 @@ msgstr "…أو أفلِت هنا"
 #~ msgid "Auto Extended Away Settings"
 #~ msgstr "إعدادات الغياب التلقائي الممتدة"
 
+#~ msgid "Auto Not Available"
+#~ msgstr "«غير متاح» تلقائيًا"
+
 #~ msgid "Autojoin"
 #~ msgstr "الانضمام آليًا"
 
@@ -6362,6 +6411,10 @@ msgstr "…أو أفلِت هنا"
 
 #~ msgid "Ch_ange Subject"
 #~ msgstr "_غَيِّر الموضوع"
+
+#~ msgid ""
+#~ "Change your status to \"Not Available\" after a certain amount of time"
+#~ msgstr "يغير حالتك إلى «غير متاح» بعد مدة زمنية معينة"
 
 #~ msgid "Chat List"
 #~ msgstr "قائمة الدردشات"
@@ -6486,6 +6539,9 @@ msgstr "…أو أفلِت هنا"
 
 #~ msgid "Copy info to clipboard"
 #~ msgstr "انسخ المعلومات إلى الحافظة"
+
+#~ msgid "Correct Message"
+#~ msgstr "صحِّح الرسالة"
 
 #~ msgid "Correct the last message"
 #~ msgstr "صحِّح الرسالة الأخيرة"
@@ -6723,9 +6779,6 @@ msgstr "…أو أفلِت هنا"
 #~ msgid "Notify of events in the notification area."
 #~ msgstr "نبِّه بالأحداث في منطقة التنبيهات."
 
-#~ msgid "Open Link in Browser"
-#~ msgstr "افتح الوصلة في المتصفح"
-
 #~ msgid "Open _Folder"
 #~ msgstr "افتح الم_جلد"
 
@@ -6808,6 +6861,9 @@ msgstr "…أو أفلِت هنا"
 
 #~ msgid "Save as…"
 #~ msgstr "احفظ باسم…"
+
+#~ msgid "Search all Chats"
+#~ msgstr "ابحث في كل الدردشات"
 
 #~ msgid "Select an emoji"
 #~ msgstr "حدِّد رمزًا تعبيريًا"
@@ -6914,6 +6970,9 @@ msgstr "…أو أفلِت هنا"
 #~ msgstr ""
 #~ "عميَّت هذه الرسالة باستخدام OpenPGP ل‍ XMPP وتعذَّر فك تعميَّتها. يمكنك تنصيب "
 #~ "ملحق OpenPGP لمعالجة تلك الرسائل."
+
+#~ msgid "Time Until Not Available"
+#~ msgstr "الوقت حتى تغيَّر الحالة"
 
 #~ msgid "Toggle Menu Bar"
 #~ msgstr "بدِّل عرض شريط القوائم"

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:49+0000\n"
+"POT-Creation-Date: 2026-12-31 14:12+0000\n"
 "PO-Revision-Date: 2006-06-05 19:14+0100\n"
 "Last-Translator: Giulia Fraboulet <djoulia_at_gmail.com>\n"
 "Language-Team: \n"
@@ -707,6 +707,10 @@ msgid "All Chats"
 msgstr "Stad:"
 
 #, fuzzy
+msgid "All Contacts"
+msgstr "Darempredoù"
+
+#, fuzzy
 msgid "All Messages"
 msgstr "Kemennadenn"
 
@@ -917,9 +921,8 @@ msgstr "_Aotren"
 msgid "Auto Away"
 msgstr "Ezvezant"
 
-#, fuzzy
-msgid "Auto Not Available"
-msgstr "Dihegerz"
+msgid "Auto DND"
+msgstr ""
 
 msgid "Autodetect"
 msgstr ""
@@ -967,6 +970,9 @@ msgstr "Ezvezant"
 #, fuzzy
 msgid "Back"
 msgstr "Distro 'benn nebeut"
+
+msgid "Back to Main Window"
+msgstr ""
 
 msgid "Backup Error"
 msgstr ""
@@ -1194,9 +1200,6 @@ msgstr "Cheñch _lesanv"
 msgid "Change your status to \"Away\" after a certain amount of time"
 msgstr ""
 
-msgid "Change your status to \"Not Available\" after a certain amount of time"
-msgstr ""
-
 #, fuzzy, python-format
 msgid "Changed by %s"
 msgstr "Cheñch _lesanv"
@@ -1322,6 +1325,10 @@ msgstr ""
 #, fuzzy
 msgid "Click on contacts you would like to invite to this group chat."
 msgstr "%(nick)s a zo bet skarzhet gant %(who)s : %(reason)s"
+
+#, fuzzy
+msgid "Click to enlarge"
+msgstr "_Kopiañ chomlec'h an ere"
 
 #, fuzzy
 msgid "Click to view location"
@@ -1550,6 +1557,10 @@ msgid "Conversations are stored on the server"
 msgstr "N'oc'h ket luget d'ar servijer"
 
 #, fuzzy
+msgid "Copied to clipboard"
+msgstr "_Kopiañ chomlec'h an ere"
+
+#, fuzzy
 msgid "Copy"
 msgstr "Webgaoz:"
 
@@ -1595,10 +1606,6 @@ msgstr "_Kopiañ chomlec'h an ere"
 #, fuzzy
 msgid "Copy to clipboard"
 msgstr "_Kopiañ chomlec'h an ere"
-
-#, fuzzy
-msgid "Correct Message"
-msgstr "Titour-stad"
 
 #, fuzzy
 msgid "Could Not Save File"
@@ -1827,6 +1834,10 @@ msgid "Device \"%s\""
 msgstr ""
 
 #, fuzzy
+msgid "Device Name"
+msgstr "Servijer"
+
+#, fuzzy
 msgid "Devices"
 msgstr "Servijer"
 
@@ -1979,6 +1990,10 @@ msgstr "Kas ur restr d'un darempred"
 #, fuzzy
 msgid "Edit"
 msgstr "_Aozañ"
+
+#, fuzzy
+msgid "Edit Last Message"
+msgstr "Titour-stad"
 
 msgid "Edit Shortcut"
 msgstr ""
@@ -2398,6 +2413,9 @@ msgstr "Klask"
 #, fuzzy, python-format
 msgid "Folder: %s"
 msgstr "Restr: %s"
+
+msgid "Follow the \"Do Not Disturb\" mode of the system"
+msgstr ""
 
 msgid "For example: \"Julia is now online\""
 msgstr ""
@@ -3167,6 +3185,11 @@ msgstr ""
 msgid "Maximum file size for preview downloads"
 msgstr ""
 
+msgid ""
+"Maximum width of chats and search results in pixels. Set to 0 to disable the "
+"width limit."
+msgstr ""
+
 #, fuzzy
 msgid "Me"
 msgstr "Hollek"
@@ -3686,6 +3709,10 @@ msgstr ""
 #, fuzzy
 msgid "Open folder"
 msgstr "_Digeriñ ar renkell pal"
+
+#, fuzzy
+msgid "Open in Window"
+msgstr "_Digerién an ere er furcher web"
 
 msgid "OpenGL accelerated"
 msgstr ""
@@ -4482,6 +4509,7 @@ msgid ""
 "Requires:\n"
 "org.freedesktop.ScreenSaver or\n"
 "org.gnome.Mutter.IdleMonitor or\n"
+"pywayland (Wayland) or\n"
 "libxss"
 msgstr ""
 
@@ -4512,6 +4540,14 @@ msgstr "_Anv:"
 #, fuzzy
 msgid "Reset Hints"
 msgstr "Kemennadenn gaset"
+
+#, fuzzy
+msgid "Reset Search"
+msgstr "Klask"
+
+#, fuzzy
+msgid "Reset Search?"
+msgstr "Klask"
 
 msgid "Reset all chats to the current default value"
 msgstr ""
@@ -4687,10 +4723,6 @@ msgstr "Perzhidi"
 #, fuzzy
 msgid "Search Result"
 msgstr "Klask"
-
-#, fuzzy
-msgid "Search all Chats"
-msgstr "_Klask en titourva"
 
 #, fuzzy
 msgid "Search all messages"
@@ -5645,6 +5677,9 @@ msgid ""
 "use {encryption} in this chat, it should be non-anonymous and members-only."
 msgstr ""
 
+msgid "This clears the search query, filters, and results."
+msgstr ""
+
 msgid "This contact does not share their status with you"
 msgstr ""
 
@@ -5734,6 +5769,11 @@ msgid ""
 msgstr ""
 
 msgid ""
+"This name is sent to the server as human readable name for this device. It "
+"may be utilized as part of device administration procedures."
+msgstr ""
+
+msgid ""
 "This participant will be removed and will be prevented from joining the chat "
 "again. You can specify a reason (optional)."
 msgstr ""
@@ -5798,10 +5838,6 @@ msgstr ""
 
 msgid "Time Until Away"
 msgstr ""
-
-#, fuzzy
-msgid "Time Until Not Available"
-msgstr "Dihegerz"
 
 #, fuzzy
 msgid "Time Zone"
@@ -6741,6 +6777,10 @@ msgid "_Request"
 msgstr "Goulenn treuzkas"
 
 #, fuzzy
+msgid "_Reset"
+msgstr "_Bezañs"
+
+#, fuzzy
 msgid "_Reset Value"
 msgstr "_Distreiñ gant al livioù dre-ziouer"
 
@@ -7296,6 +7336,10 @@ msgstr ""
 #~ msgstr "échec lors de la publication de votre vCard"
 
 #, fuzzy
+#~ msgid "Auto Not Available"
+#~ msgstr "Dihegerz"
+
+#, fuzzy
 #~ msgid "Autojoin"
 #~ msgstr "E_barzhiñ"
 
@@ -7441,6 +7485,10 @@ msgstr ""
 #, fuzzy
 #~ msgid "Copy info to clipboard"
 #~ msgstr "_Kopiañ chomlec'h an ere"
+
+#, fuzzy
+#~ msgid "Correct Message"
+#~ msgstr "Titour-stad"
 
 #, fuzzy
 #~ msgid "Correct the last message"
@@ -7797,10 +7845,6 @@ msgstr ""
 #~ msgstr "Stad"
 
 #, fuzzy
-#~ msgid "Open Link in Browser"
-#~ msgstr "_Digerién an ere er furcher web"
-
-#, fuzzy
 #~ msgid "Open Path"
 #~ msgstr "OpenPGP : "
 
@@ -7933,6 +7977,10 @@ msgstr ""
 #, fuzzy
 #~ msgid "Save as…"
 #~ msgstr "Enrollet e-barzh: %s"
+
+#, fuzzy
+#~ msgid "Search all Chats"
+#~ msgstr "_Klask en titourva"
 
 #, fuzzy
 #~ msgid "Select File…"
@@ -8102,6 +8150,10 @@ msgstr ""
 #, fuzzy
 #~ msgid "This is your XMPP address"
 #~ msgstr "_Kopiañ ar JID/Chomlec'h postel"
+
+#, fuzzy
+#~ msgid "Time Until Not Available"
+#~ msgstr "Dihegerz"
 
 #, fuzzy
 #~ msgid "Toggle Menu Bar"

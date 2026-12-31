@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:49+0000\n"
+"POT-Creation-Date: 2026-12-31 14:12+0000\n"
 "PO-Revision-Date: 2024-11-19 21:11+0000\n"
 "Last-Translator: Daniel Brötzmann <mailtrash@posteo.de>\n"
 "Language-Team: Turkish <https://translate.gajim.org/projects/gajim/master/tr/"
@@ -701,6 +701,10 @@ msgid "All Chats"
 msgstr "Bütün sohbet durumlar"
 
 #, fuzzy
+msgid "All Contacts"
+msgstr "Kişiler"
+
+#, fuzzy
 msgid "All Messages"
 msgstr "İleti"
 
@@ -912,9 +916,8 @@ msgstr "AU ayırıcı"
 msgid "Auto Away"
 msgstr "Uzakta"
 
-#, fuzzy
-msgid "Auto Not Available"
-msgstr "Mevcut Değil"
+msgid "Auto DND"
+msgstr ""
 
 #, fuzzy
 msgid "Autodetect"
@@ -961,6 +964,9 @@ msgstr "Uzakta"
 #, fuzzy
 msgid "Back"
 msgstr "Geri Düğme"
+
+msgid "Back to Main Window"
+msgstr ""
 
 msgid "Backup Error"
 msgstr ""
@@ -1197,9 +1203,6 @@ msgstr ""
 msgid "Change your status to \"Away\" after a certain amount of time"
 msgstr ""
 
-msgid "Change your status to \"Not Available\" after a certain amount of time"
-msgstr ""
-
 #, fuzzy, python-format
 msgid "Changed by %s"
 msgstr "Takma Ad Ayarla"
@@ -1326,6 +1329,10 @@ msgstr ""
 #, fuzzy
 msgid "Click on contacts you would like to invite to this group chat."
 msgstr "%s grup sohbete katıldı"
+
+#, fuzzy
+msgid "Click to enlarge"
+msgstr "Tercihlerinizi ayarlayabileceğiniz pencereyi açar"
 
 #, fuzzy
 msgid "Click to view location"
@@ -1555,6 +1562,10 @@ msgid "Conversations are stored on the server"
 msgstr "%s: OID (-o) 0 olamaz\n"
 
 #, fuzzy
+msgid "Copied to clipboard"
+msgstr "Yer:"
+
+#, fuzzy
 msgid "Copy"
 msgstr "Oda JID"
 
@@ -1599,10 +1610,6 @@ msgstr "Yer:"
 #, fuzzy
 msgid "Copy to clipboard"
 msgstr "Yer:"
-
-#, fuzzy
-msgid "Correct Message"
-msgstr "Öntanımlı İlet"
 
 #, fuzzy
 msgid "Could Not Save File"
@@ -1830,6 +1837,10 @@ msgid "Device \"%s\""
 msgstr ""
 
 #, fuzzy
+msgid "Device Name"
+msgstr "_Sunuc:"
+
+#, fuzzy
 msgid "Devices"
 msgstr "_Sunuc:"
 
@@ -1980,6 +1991,10 @@ msgstr "Dosyayı bir kişiye gönderir"
 #, fuzzy
 msgid "Edit"
 msgstr "Düz_en"
+
+#, fuzzy
+msgid "Edit Last Message"
+msgstr "durum ileti"
 
 msgid "Edit Shortcut"
 msgstr ""
@@ -2395,6 +2410,9 @@ msgstr "Ara"
 #, fuzzy, python-format
 msgid "Folder: %s"
 msgstr "Dosya: %s"
+
+msgid "Follow the \"Do Not Disturb\" mode of the system"
+msgstr ""
 
 msgid "For example: \"Julia is now online\""
 msgstr ""
@@ -3163,6 +3181,11 @@ msgstr ""
 msgid "Maximum file size for preview downloads"
 msgstr ""
 
+msgid ""
+"Maximum width of chats and search results in pixels. Set to 0 to disable the "
+"width limit."
+msgstr ""
+
 #, fuzzy
 msgid "Me"
 msgstr "Ortalama"
@@ -3678,6 +3701,10 @@ msgstr "Dosya Farklı Kaydet..."
 
 #, fuzzy
 msgid "Open folder"
+msgstr "Gmail Gelen Kutusunu _Aç"
+
+#, fuzzy
+msgid "Open in Window"
 msgstr "Gmail Gelen Kutusunu _Aç"
 
 msgid "OpenGL accelerated"
@@ -4479,6 +4506,7 @@ msgid ""
 "Requires:\n"
 "org.freedesktop.ScreenSaver or\n"
 "org.gnome.Mutter.IdleMonitor or\n"
+"pywayland (Wayland) or\n"
 "libxss"
 msgstr ""
 
@@ -4509,6 +4537,14 @@ msgstr "_Kullanıcı ismi"
 #, fuzzy
 msgid "Reset Hints"
 msgstr "Ileti alınıyor"
+
+#, fuzzy
+msgid "Reset Search"
+msgstr "Ara"
+
+#, fuzzy
+msgid "Reset Search?"
+msgstr "Ara"
 
 msgid "Reset all chats to the current default value"
 msgstr ""
@@ -4683,10 +4719,6 @@ msgstr "Katılanlar"
 #, fuzzy
 msgid "Search Result"
 msgstr "Ara"
-
-#, fuzzy
-msgid "Search all Chats"
-msgstr "Veritabanı _Ara"
 
 #, fuzzy
 msgid "Search all messages"
@@ -5649,6 +5681,9 @@ msgid ""
 "use {encryption} in this chat, it should be non-anonymous and members-only."
 msgstr ""
 
+msgid "This clears the search query, filters, and results."
+msgstr ""
+
 msgid "This contact does not share their status with you"
 msgstr ""
 
@@ -5734,6 +5769,11 @@ msgid ""
 msgstr ""
 
 msgid ""
+"This name is sent to the server as human readable name for this device. It "
+"may be utilized as part of device administration procedures."
+msgstr ""
+
+msgid ""
 "This participant will be removed and will be prevented from joining the chat "
 "again. You can specify a reason (optional)."
 msgstr ""
@@ -5796,10 +5836,6 @@ msgstr ""
 
 msgid "Time Until Away"
 msgstr ""
-
-#, fuzzy
-msgid "Time Until Not Available"
-msgstr "Mevcut Değil"
 
 #, fuzzy
 msgid "Time Zone"
@@ -6748,6 +6784,10 @@ msgid "_Request"
 msgstr "_Ses"
 
 #, fuzzy
+msgid "_Reset"
+msgstr "_Bulunma"
+
+#, fuzzy
 msgid "_Reset Value"
 msgstr "Öntanımlı değerlerine geri al"
 
@@ -7315,6 +7355,10 @@ msgstr ""
 #~ msgstr "Uzun süreli uzakta"
 
 #, fuzzy
+#~ msgid "Auto Not Available"
+#~ msgstr "Mevcut Değil"
+
+#, fuzzy
 #~ msgid "Autojoin"
 #~ msgstr "Kendiliğinden Katıl"
 
@@ -7470,6 +7514,10 @@ msgstr ""
 #, fuzzy
 #~ msgid "Copy info to clipboard"
 #~ msgstr "Yer:"
+
+#, fuzzy
+#~ msgid "Correct Message"
+#~ msgstr "Öntanımlı İlet"
 
 #, fuzzy
 #~ msgid "Correct the last message"
@@ -7809,10 +7857,6 @@ msgstr ""
 #~ msgstr "Durum"
 
 #, fuzzy
-#~ msgid "Open Link in Browser"
-#~ msgstr "Gmail Gelen Kutusunu _Aç"
-
-#, fuzzy
 #~ msgid "Open Path"
 #~ msgstr "OpenPGP:"
 
@@ -7957,6 +8001,10 @@ msgstr ""
 #, fuzzy
 #~ msgid "Save as…"
 #~ msgstr "Sahip"
+
+#, fuzzy
+#~ msgid "Search all Chats"
+#~ msgstr "Veritabanı _Ara"
 
 #, fuzzy
 #~ msgid "Select File…"
@@ -8124,6 +8172,10 @@ msgstr ""
 #, fuzzy
 #~ msgid "This is your XMPP address"
 #~ msgstr "AIM Adres:"
+
+#, fuzzy
+#~ msgid "Time Until Not Available"
+#~ msgstr "Mevcut Değil"
 
 #, fuzzy
 #~ msgid "Toggle Menu Bar"

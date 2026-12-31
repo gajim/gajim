@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:49+0000\n"
+"POT-Creation-Date: 2026-12-31 14:12+0000\n"
 "PO-Revision-Date: 2025-07-07 16:12+0000\n"
 "Last-Translator: hsfg6 <hsfg6@proton.me>\n"
 "Language-Team: Chinese (Traditional) <https://translate.gajim.org/projects/"
@@ -646,6 +646,10 @@ msgid "All Chats"
 msgstr "所有聊天"
 
 #, fuzzy
+msgid "All Contacts"
+msgstr "聯絡人"
+
+#, fuzzy
 msgid "All Messages"
 msgstr "訊息"
 
@@ -832,8 +836,8 @@ msgstr "作者"
 msgid "Auto Away"
 msgstr "自動離開"
 
-msgid "Auto Not Available"
-msgstr "自動不可用"
+msgid "Auto DND"
+msgstr ""
 
 msgid "Autodetect"
 msgstr "自動偵測"
@@ -872,6 +876,10 @@ msgstr "離開"
 
 msgid "Back"
 msgstr "回來"
+
+#, fuzzy
+msgid "Back to Main Window"
+msgstr "應用程式窗口的行為"
 
 msgid "Backup Error"
 msgstr ""
@@ -1083,9 +1091,6 @@ msgstr "變更您的大頭貼"
 msgid "Change your status to \"Away\" after a certain amount of time"
 msgstr "在一段時間後將您的狀態變更為“離開”"
 
-msgid "Change your status to \"Not Available\" after a certain amount of time"
-msgstr "在一段時間後將您的狀態變更為“不可用”"
-
 #, python-format
 msgid "Changed by %s"
 msgstr "由 %s 變更"
@@ -1206,6 +1211,10 @@ msgstr ""
 #, fuzzy
 msgid "Click on contacts you would like to invite to this group chat."
 msgstr "%(nick)s 已經被從這個聊天室移除(%(reason)s)"
+
+#, fuzzy
+msgid "Click to enlarge"
+msgstr "按一下以設定您的頭像"
 
 #, fuzzy
 msgid "Click to view location"
@@ -1432,6 +1441,10 @@ msgid "Conversations are stored on the server"
 msgstr "本次作業階段將在伺服器上被存檔"
 
 #, fuzzy
+msgid "Copied to clipboard"
+msgstr "複製連結位置(_C)"
+
+#, fuzzy
 msgid "Copy"
 msgstr "聊天室 JID"
 
@@ -1477,10 +1490,6 @@ msgstr "複製連結位置(_C)"
 #, fuzzy
 msgid "Copy to clipboard"
 msgstr "複製連結位置(_C)"
-
-#, fuzzy
-msgid "Correct Message"
-msgstr "預設訊息"
 
 #, fuzzy
 msgid "Could Not Save File"
@@ -1709,6 +1718,10 @@ msgid "Device \"%s\""
 msgstr ""
 
 #, fuzzy
+msgid "Device Name"
+msgstr "伺服器"
+
+#, fuzzy
 msgid "Devices"
 msgstr "伺服器"
 
@@ -1861,6 +1874,10 @@ msgstr "向聯絡人傳送檔案"
 #, fuzzy
 msgid "Edit"
 msgstr "編輯(_E)"
+
+#, fuzzy
+msgid "Edit Last Message"
+msgstr "狀態訊息"
 
 msgid "Edit Shortcut"
 msgstr ""
@@ -2277,6 +2294,9 @@ msgstr "搜尋"
 #, fuzzy, python-format
 msgid "Folder: %s"
 msgstr "檔案:  %s"
+
+msgid "Follow the \"Do Not Disturb\" mode of the system"
+msgstr ""
 
 msgid "For example: \"Julia is now online\""
 msgstr ""
@@ -3057,6 +3077,11 @@ msgstr ""
 msgid "Maximum file size for preview downloads"
 msgstr ""
 
+msgid ""
+"Maximum width of chats and search results in pixels. Set to 0 to disable the "
+"width limit."
+msgstr ""
+
 #, fuzzy
 msgid "Me"
 msgstr "小氣"
@@ -3569,6 +3594,10 @@ msgstr "做為連結開啟(_L)"
 #, fuzzy
 msgid "Open folder"
 msgstr "開啟資料夾(_O)"
+
+#, fuzzy
+msgid "Open in Window"
+msgstr "在瀏覽器中開啟連結(_O)"
 
 msgid "OpenGL accelerated"
 msgstr ""
@@ -4366,6 +4395,7 @@ msgid ""
 "Requires:\n"
 "org.freedesktop.ScreenSaver or\n"
 "org.gnome.Mutter.IdleMonitor or\n"
+"pywayland (Wayland) or\n"
 "libxss"
 msgstr ""
 
@@ -4396,6 +4426,14 @@ msgstr "使用者名稱(_U):"
 #, fuzzy
 msgid "Reset Hints"
 msgstr "訊息已傳送"
+
+#, fuzzy
+msgid "Reset Search"
+msgstr "搜尋"
+
+#, fuzzy
+msgid "Reset Search?"
+msgstr "搜尋"
 
 msgid "Reset all chats to the current default value"
 msgstr ""
@@ -4572,10 +4610,6 @@ msgstr "參與者"
 #, fuzzy
 msgid "Search Result"
 msgstr "搜尋"
-
-#, fuzzy
-msgid "Search all Chats"
-msgstr "搜尋資料庫(_S)"
 
 #, fuzzy
 msgid "Search all messages"
@@ -5540,6 +5574,9 @@ msgid ""
 "use {encryption} in this chat, it should be non-anonymous and members-only."
 msgstr ""
 
+msgid "This clears the search query, filters, and results."
+msgstr ""
+
 msgid "This contact does not share their status with you"
 msgstr ""
 
@@ -5627,6 +5664,11 @@ msgid ""
 msgstr ""
 
 msgid ""
+"This name is sent to the server as human readable name for this device. It "
+"may be utilized as part of device administration procedures."
+msgstr ""
+
+msgid ""
 "This participant will be removed and will be prevented from joining the chat "
 "again. You can specify a reason (optional)."
 msgstr ""
@@ -5692,10 +5734,6 @@ msgstr ""
 
 msgid "Time Until Away"
 msgstr ""
-
-#, fuzzy
-msgid "Time Until Not Available"
-msgstr "離開很久了"
 
 #, fuzzy
 msgid "Time Zone"
@@ -6641,6 +6679,10 @@ msgid "_Request"
 msgstr "要求語音(_R)"
 
 #, fuzzy
+msgid "_Reset"
+msgstr "_Presence"
+
+#, fuzzy
 msgid "_Reset Value"
 msgstr "恢復為預設顏色設定(_R)"
 
@@ -7228,6 +7270,9 @@ msgstr ""
 #~ msgid "Auto Extended Away Settings"
 #~ msgstr "自動擴展離開設置"
 
+#~ msgid "Auto Not Available"
+#~ msgstr "自動不可用"
+
 #, fuzzy
 #~ msgid "Autojoin"
 #~ msgstr "自動聯結(_U)"
@@ -7265,6 +7310,10 @@ msgstr ""
 
 #~ msgid "Ch_ange Subject"
 #~ msgstr "更改主題"
+
+#~ msgid ""
+#~ "Change your status to \"Not Available\" after a certain amount of time"
+#~ msgstr "在一段時間後將您的狀態變更為“不可用”"
 
 #~ msgid "Chat List"
 #~ msgstr "聊天清單"
@@ -7383,6 +7432,10 @@ msgstr ""
 #, fuzzy
 #~ msgid "Copy info to clipboard"
 #~ msgstr "複製連結位置(_C)"
+
+#, fuzzy
+#~ msgid "Correct Message"
+#~ msgstr "預設訊息"
 
 #, fuzzy
 #~ msgid "Correct the last message"
@@ -7798,10 +7851,6 @@ msgstr ""
 #~ msgstr "狀態"
 
 #, fuzzy
-#~ msgid "Open Link in Browser"
-#~ msgstr "在瀏覽器中開啟連結(_O)"
-
-#, fuzzy
 #~ msgid "Open Path"
 #~ msgstr "OpenPGP: "
 
@@ -7961,6 +8010,10 @@ msgstr ""
 #, fuzzy
 #~ msgid "Save as…"
 #~ msgstr "儲存在: %s"
+
+#, fuzzy
+#~ msgid "Search all Chats"
+#~ msgstr "搜尋資料庫(_S)"
 
 #, fuzzy
 #~ msgid "Select File…"
@@ -8143,6 +8196,10 @@ msgstr ""
 #, fuzzy
 #~ msgid "This is your XMPP address"
 #~ msgstr "複製 JID/電子郵件位址(_C)"
+
+#, fuzzy
+#~ msgid "Time Until Not Available"
+#~ msgstr "離開很久了"
 
 #, fuzzy
 #~ msgid "Toggle Menu Bar"

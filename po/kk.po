@@ -6,11 +6,11 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:49+0000\n"
+"POT-Creation-Date: 2026-12-31 14:12+0000\n"
 "PO-Revision-Date: 2026-12-05 19:20+0000\n"
 "Last-Translator: Baurzhan Muftakhidinov <baurthefirst@gmail.com>\n"
-"Language-Team: Kazakh <https://translate.gajim.org/projects/gajim/master/kk/>"
-"\n"
+"Language-Team: Kazakh <https://translate.gajim.org/projects/gajim/master/kk/"
+">\n"
 "Language: kk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -651,6 +651,10 @@ msgstr "Барлық чат күйлері"
 msgid "All Chats"
 msgstr "Барлық чаттар"
 
+#, fuzzy
+msgid "All Contacts"
+msgstr "Контакттар"
+
 msgid "All Messages"
 msgstr "Барлық хабарламалар"
 
@@ -847,8 +851,8 @@ msgstr "Авторлар"
 msgid "Auto Away"
 msgstr "\"Кетіп қалған\" қалып күйін автоматты түрде орнату"
 
-msgid "Auto Not Available"
-msgstr "\"Қол жетімсіз\" қалып-күйін автоматты түрде орнату"
+msgid "Auto DND"
+msgstr ""
 
 msgid "Autodetect"
 msgstr "Авто анықтау"
@@ -887,6 +891,10 @@ msgstr "Кетіп қалған"
 
 msgid "Back"
 msgstr "Артқа"
+
+#, fuzzy
+msgid "Back to Main Window"
+msgstr "Қолданба терезесінің мінез-құлығы"
 
 msgid "Backup Error"
 msgstr "Сақтық көшірме қатесі"
@@ -1090,10 +1098,6 @@ msgid "Change your status to \"Away\" after a certain amount of time"
 msgstr ""
 "Белгілі бір уақыттан кейін қалып-күйіңізді \"Кетіп қалған\" күйіне өзгерту"
 
-msgid "Change your status to \"Not Available\" after a certain amount of time"
-msgstr ""
-"Белгілі бір уақыттан кейін қалып-күйіңізді \"Қолжетімді емес\" күйіне өзгерту"
-
 #, python-format
 msgid "Changed by %s"
 msgstr "%s өзгерткен"
@@ -1209,6 +1213,10 @@ msgstr "Терезені қалпына келтіру үшін Dock ішінд�
 
 msgid "Click on contacts you would like to invite to this group chat."
 msgstr "Осы топтық чатқа шақырғыңыз келетін контакттарға шертіңіз."
+
+#, fuzzy
+msgid "Click to enlarge"
+msgstr "Орналасуын қарау үшін шертіңіз"
 
 msgid "Click to view location"
 msgstr "Орналасуын қарау үшін шертіңіз"
@@ -1413,6 +1421,10 @@ msgstr "Сөйлесулер серверде сақталмайды"
 msgid "Conversations are stored on the server"
 msgstr "Сөйлесулер серверде сақталады"
 
+#, fuzzy
+msgid "Copied to clipboard"
+msgstr "Алмасу буферіне көшіріп алу"
+
 msgid "Copy"
 msgstr "Көшіріп алу"
 
@@ -1449,9 +1461,6 @@ msgstr "Алмасу буферіне көшіру"
 
 msgid "Copy to clipboard"
 msgstr "Алмасу буферіне көшіріп алу"
-
-msgid "Correct Message"
-msgstr "Хабарламаны түзету"
 
 msgid "Could Not Save File"
 msgstr "Файлды сақтау мүмкін емес"
@@ -1638,6 +1647,10 @@ msgstr "Осы қосылым қолданатын сертификат тура
 msgid "Device \"%s\""
 msgstr "Құрылғы \"%s\""
 
+#, fuzzy
+msgid "Device Name"
+msgstr "Құрылғылар"
+
 msgid "Devices"
 msgstr "Құрылғылар"
 
@@ -1780,6 +1793,10 @@ msgstr "Файлдарды осында тартып әкеліңіз"
 
 msgid "Edit"
 msgstr "Түзету"
+
+#, fuzzy
+msgid "Edit Last Message"
+msgstr "Күй хабарламасы"
 
 msgid "Edit Shortcut"
 msgstr "Жарлықты түзету"
@@ -2147,6 +2164,9 @@ msgstr "Іздеуге фокустау"
 #, python-format
 msgid "Folder: %s"
 msgstr "Бума: %s"
+
+msgid "Follow the \"Do Not Disturb\" mode of the system"
+msgstr ""
 
 msgid "For example: \"Julia is now online\""
 msgstr "Мысалы: \"Дариға қазір онлайн\""
@@ -2839,6 +2859,11 @@ msgstr "Оқылған деп белгілеу"
 msgid "Maximum file size for preview downloads"
 msgstr "Жүктеп алуды алдын ала қарау үшін ең үлкен файл өлшемі"
 
+msgid ""
+"Maximum width of chats and search results in pixels. Set to 0 to disable the "
+"width limit."
+msgstr ""
+
 msgid "Me"
 msgstr "Мен"
 
@@ -3285,6 +3310,10 @@ msgstr "Сіл_теме ретінде ашу"
 
 msgid "Open folder"
 msgstr "Буманы ашу"
+
+#, fuzzy
+msgid "Open in Window"
+msgstr "Сілтемені браузерде ашу"
 
 msgid "OpenGL accelerated"
 msgstr "OpenGL арқылы үдетілген"
@@ -3978,10 +4007,12 @@ msgstr "Серверден іздеу формасын сұрау"
 msgid "Required"
 msgstr "Талап етіледі"
 
+#, fuzzy
 msgid ""
 "Requires:\n"
 "org.freedesktop.ScreenSaver or\n"
 "org.gnome.Mutter.IdleMonitor or\n"
+"pywayland (Wayland) or\n"
 "libxss"
 msgstr ""
 "Келесілер қажет:\n"
@@ -4009,6 +4040,14 @@ msgstr "Қаріп өлшемін тастау"
 
 msgid "Reset Hints"
 msgstr "Кеңестерді тастау"
+
+#, fuzzy
+msgid "Reset Search"
+msgstr "Жаңа іздеу"
+
+#, fuzzy
+msgid "Reset Search?"
+msgstr "Жаңа іздеу"
 
 msgid "Reset all chats to the current default value"
 msgstr "Барлық чаттарды ағымдағы әдепкі мәнге тастау"
@@ -4156,9 +4195,6 @@ msgstr "Қатысушыларды іздеу…"
 
 msgid "Search Result"
 msgstr "Іздеу нәтижесі"
-
-msgid "Search all Chats"
-msgstr "Барлық чаттардан іздеу"
 
 msgid "Search all messages"
 msgstr "Барлық хабарламалардан іздеу"
@@ -5002,6 +5038,9 @@ msgstr ""
 "{encryption} пайдалану үшін ол анонимді емес және тек мүшелер үшін болуы "
 "керек."
 
+msgid "This clears the search query, filters, and results."
+msgstr ""
+
 msgid "This contact does not share their status with you"
 msgstr "Бұл контакт сізбен өз күйімен бөліспейді"
 
@@ -5091,6 +5130,11 @@ msgstr ""
 "ашу мүмкін болмады."
 
 msgid ""
+"This name is sent to the server as human readable name for this device. It "
+"may be utilized as part of device administration procedures."
+msgstr ""
+
+msgid ""
 "This participant will be removed and will be prevented from joining the chat "
 "again. You can specify a reason (optional)."
 msgstr ""
@@ -5156,9 +5200,6 @@ msgstr "Үш ай"
 
 msgid "Time Until Away"
 msgstr "\"Кетіп қалған\" қалып-күйді орнатуға дейінгі уақыт"
-
-msgid "Time Until Not Available"
-msgstr "\"Қолжетімсіз\" қалып-күйді орнатуға дейінгі уақыт"
 
 msgid "Time Zone"
 msgstr "Уақыт белдеуі"
@@ -5998,6 +6039,10 @@ msgstr "Спам туралы есеп жібе_ру"
 msgid "_Request"
 msgstr "_Сұрату"
 
+#, fuzzy
+msgid "_Reset"
+msgstr "Тастау"
+
 msgid "_Reset Value"
 msgstr "Мәнді та_стау"
 
@@ -6554,6 +6599,9 @@ msgstr "…немесе оны осында тастаңыз"
 #~ msgid "Auto Extended Away Settings"
 #~ msgstr "Кеңейтілген \"Кетіп қалған\" баптаулары"
 
+#~ msgid "Auto Not Available"
+#~ msgstr "\"Қол жетімсіз\" қалып-күйін автоматты түрде орнату"
+
 #~ msgid "Autojoin"
 #~ msgstr "Автокіру"
 
@@ -6589,6 +6637,12 @@ msgstr "…немесе оны осында тастаңыз"
 
 #~ msgid "Ch_ange Subject"
 #~ msgstr "Тақырыпты ө_згерту"
+
+#~ msgid ""
+#~ "Change your status to \"Not Available\" after a certain amount of time"
+#~ msgstr ""
+#~ "Белгілі бір уақыттан кейін қалып-күйіңізді \"Қолжетімді емес\" күйіне "
+#~ "өзгерту"
 
 #~ msgid "Chat List"
 #~ msgstr "Чаттар тізімі"
@@ -6725,6 +6779,9 @@ msgstr "…немесе оны осында тастаңыз"
 
 #~ msgid "Copy info to clipboard"
 #~ msgstr "Ақпаратты алмасу буферіне көшіріп алу"
+
+#~ msgid "Correct Message"
+#~ msgstr "Хабарламаны түзету"
 
 #~ msgid "Correct the last message"
 #~ msgstr "Соңғы хабарламаны түзету"
@@ -7225,9 +7282,6 @@ msgstr "…немесе оны осында тастаңыз"
 #~ msgid "Online Status"
 #~ msgstr "Желідегі күйі"
 
-#~ msgid "Open Link in Browser"
-#~ msgstr "Сілтемені браузерде ашу"
-
 #~ msgid "Open Path"
 #~ msgstr "Жолды ашу"
 
@@ -7418,6 +7472,9 @@ msgstr "…немесе оны осында тастаңыз"
 
 #~ msgid "Save as…"
 #~ msgstr "Қалайша сақтау…"
+
+#~ msgid "Search all Chats"
+#~ msgstr "Барлық чаттардан іздеу"
 
 #~ msgid "Select File…"
 #~ msgstr "Файлды таңдау…"
@@ -7658,6 +7715,9 @@ msgstr "…немесе оны осында тастаңыз"
 #~ "Бұл хабарлама XMPP үшін OpenPGP көмегімен шифрленген және шифрын шешу "
 #~ "мүмкін емес. Бұл хабарламаларды өңдеу үшін OpenPGP плагинін орнатуға "
 #~ "болады."
+
+#~ msgid "Time Until Not Available"
+#~ msgstr "\"Қолжетімсіз\" қалып-күйді орнатуға дейінгі уақыт"
 
 #, fuzzy
 #~ msgid "Toggle Menu Bar"
