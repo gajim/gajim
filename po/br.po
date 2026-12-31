@@ -1,19 +1,22 @@
 # Copyright (C) Gajim Team
 # This file is distributed under the same license as the Gajim package.
 #
+# Bertrand Jacquin <bertrand@jacquin.bzh>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Gajim\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-31 14:12+0000\n"
-"PO-Revision-Date: 2006-06-05 19:14+0100\n"
-"Last-Translator: Giulia Fraboulet <djoulia_at_gmail.com>\n"
-"Language-Team: \n"
-"Language: \n"
+"PO-Revision-Date: 2026-12-31 22:06+0000\n"
+"Last-Translator: Bertrand Jacquin <bertrand@jacquin.bzh>\n"
+"Language-Team: Breton <https://translate.gajim.org/projects/gajim/master/br/>"
+"\n"
+"Language: br\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+"X-Generator: Weblate 5.0\n"
 "X-Poedit-Language: French\n"
 "X-Poedit-Country: FRANCE\n"
 
@@ -48,6 +51,8 @@ msgid ""
 "%(count)s messages from %(participant)s will be moderated.\n"
 "Why do you want to moderate these messages?"
 msgstr ""
+"%(count)s kemennadenn a-berzh %(participant)s a vo habaskaet.\n"
+"Perak e fell deoc'h habaskaat ar c'hemennadennoù-mañ ?"
 
 #, python-format
 msgid "%(days)s days, %(hours)s hours"
@@ -97,9 +102,9 @@ msgctxt "Group chat name"
 msgid "%(nickname)s and me"
 msgstr "Lesanv:"
 
-#, fuzzy, python-format
+#, python-format
 msgid "%(nickname)s:"
-msgstr "Lesanv:"
+msgstr "%(nickname)s :"
 
 #, python-format
 msgid "%(number)s min ago"
@@ -121,7 +126,7 @@ msgstr "Arsavet eo an treuskas eus %(filename)s digant %(name)s."
 
 #, python-format
 msgid "%(type)s encryption is active %(authenticated)s."
-msgstr ""
+msgstr "Gweredekaet eo an enrinegañ %(type)s %(authenticated)s."
 
 #, fuzzy, python-format
 msgid "%(user)s is now %(role)s of this group chat"
@@ -142,7 +147,7 @@ msgstr ""
 
 #, python-format
 msgid "%s can be joined by invite only."
-msgstr ""
+msgstr "War bedadenn hepken e c'haller emezelañ e %s."
 
 #, fuzzy, python-format
 msgid "%s has been banned"
@@ -182,7 +187,7 @@ msgstr ""
 
 #, python-format
 msgid "%s is not online at this moment"
-msgstr ""
+msgstr "N'emañ ket %s enlinenn er mare-mañ"
 
 #, fuzzy, python-format
 msgid "%s is typing…"
@@ -413,10 +418,9 @@ msgstr "Ment: %s"
 msgid "API Preferences. Possible values: \"http\", \"iq\""
 msgstr ""
 
-#, fuzzy
 msgctxt "User status"
 msgid "A_way"
-msgstr "E_zvezant"
+msgstr "Ez_vezant"
 
 msgid "Abort"
 msgstr ""
@@ -496,9 +500,9 @@ msgstr "Luget eo ar gont \"%s\" d'ar servijer"
 msgid "Account name: "
 msgstr "Kont"
 
-#, fuzzy, python-format
+#, python-format
 msgid "Account: %s"
-msgstr "Kontoù"
+msgstr "Kontoù : %s"
 
 msgid "Accounts"
 msgstr "Kontoù"
@@ -525,9 +529,8 @@ msgstr "Oberiant"
 msgid "Active"
 msgstr "Oberiant"
 
-#, fuzzy
 msgid "Activity Feed"
-msgstr "Oberiant"
+msgstr "Lanvad obererezh"
 
 #, fuzzy
 msgid "Add"
@@ -553,9 +556,8 @@ msgstr "_Ouzhpennañ un darempred..."
 msgid "Add Contact to New Group?"
 msgstr "_Ouzhpennañ un darempred..."
 
-#, fuzzy
 msgid "Add Contact…"
-msgstr "_Ouzhpennañ un darempred..."
+msgstr "Ouzhpennañ un darempred…"
 
 #, fuzzy
 msgid "Add Entry"
@@ -607,9 +609,8 @@ msgstr "Oberiant"
 msgid "Add this certificate to the list of _trusted certificates"
 msgstr ""
 
-#, fuzzy
 msgid "Add to Group"
-msgstr "Kemmañ ar _strolladoù"
+msgstr "Ouzhpennañ d'ur strollad"
 
 #, fuzzy, python-format
 msgid "Added %(count)s contact"
@@ -639,9 +640,8 @@ msgstr "A guzha an nozelennoù er prenestr flapiñ"
 msgid "Admin"
 msgstr "_Merour-ez"
 
-#, fuzzy
 msgid "Administration"
-msgstr "_Merour-ez"
+msgstr "Melestradurezh"
 
 #, fuzzy
 msgctxt "Group chat contact affiliation"
@@ -949,10 +949,9 @@ msgstr "Aotren war-eeun an darempred"
 msgid "Available"
 msgstr "Dihegerz"
 
-#, fuzzy
 msgctxt "User status"
 msgid "Available"
-msgstr "Dihegerz"
+msgstr "Hegerz"
 
 #, fuzzy
 msgid "Available Features"
@@ -1004,7 +1003,7 @@ msgid "Ban %s"
 msgstr "Roll argas"
 
 msgid "Ban…"
-msgstr ""
+msgstr "Forbannañ…"
 
 msgid "Before"
 msgstr ""
@@ -1026,19 +1025,16 @@ msgid "Blindly trust new devices until you verify them"
 msgstr ""
 
 msgid "Block"
-msgstr ""
+msgstr "Stankañ"
 
-#, fuzzy
 msgid "Block Contact?"
-msgstr "Darempredoù"
+msgstr "Stankañ an darempred ?"
 
-#, fuzzy
 msgid "Block Contact…"
-msgstr "Darempredoù"
+msgstr "Stankañ an darempred…"
 
-#, fuzzy
 msgid "Block Participant?"
-msgstr "Perzhiad-ez"
+msgstr "Stankañ ar perzhiad ?"
 
 #, fuzzy
 msgid "Blocked Contacts"
@@ -1052,12 +1048,11 @@ msgstr "Darempredoù"
 msgid "Blocked Participants"
 msgstr "Perzhidi"
 
-#, fuzzy
 msgid "Block…"
-msgstr "Darempredoù"
+msgstr "Stankañ…"
 
 msgid "Bold"
-msgstr ""
+msgstr "Tev"
 
 msgctxt "Configuration type"
 msgid "Boolean"
@@ -1073,7 +1068,7 @@ msgid "Browse"
 msgstr "_Furchal"
 
 msgid "Browse history by date"
-msgstr ""
+msgstr "Furchal en istor dre zeiziad"
 
 #, fuzzy, python-format
 msgid "Browsing %(address)s using account %(account)s"
@@ -1081,7 +1076,7 @@ msgstr "O furchal e-barzh %s oc'h implij ar gont %s"
 
 msgctxt "User status"
 msgid "Busy"
-msgstr ""
+msgstr "Ac'hubet"
 
 #, fuzzy, python-format
 msgid "By closing this chat, you will leave \"%s\"."
@@ -1104,7 +1099,7 @@ msgid "C_opy"
 msgstr ""
 
 msgid "Call"
-msgstr ""
+msgstr "Galv"
 
 msgid "Call Incoming"
 msgstr ""
@@ -1126,9 +1121,8 @@ msgstr ""
 msgid "Calling…"
 msgstr "Oc'h argas..."
 
-#, fuzzy
 msgid "Cancel"
-msgstr "_Nullañ"
+msgstr "Nullañ"
 
 #, fuzzy
 msgid "Cancel Download"
@@ -1175,9 +1169,8 @@ msgstr "Cheñch _lesanv"
 msgid "Change Nickname"
 msgstr "Cheñch _lesanv"
 
-#, fuzzy
 msgid "Change Nickname…"
-msgstr "Cheñch _lesanv"
+msgstr "Kemmañ al lesanv…"
 
 msgid "Change Password"
 msgstr "Cheñch ar ger-kuzh"
